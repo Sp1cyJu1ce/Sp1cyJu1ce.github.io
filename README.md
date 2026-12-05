@@ -10,7 +10,7 @@ Serve this directory over HTTP with `python -m http.server 8000`, then open loca
 
 ## Scene and editing
 
-- `index.html` contains the stories, experience entries and project shelf. The four project articles live under `work/`.
+- `index.html` contains the stories, experience and award entries, and project index. The project articles and illustrated notebook live under `work/`.
 - `site.js` maps the story anchors to the camera timeline. `scene/studio.js` renders the scene, gaze response and camera moves. The Three.js library and loader are self-hosted in `scene/vendor/`.
 - `scene/portrait.webp` is the first paint and static fallback. It also supplies the color texture for the depth-relief model. `scene/portrait-relief.glb` contains the front surface, camera and named focus points. `tools/build_portrait_relief.py` builds the relief offline. `scene/model.js` defines the separate all-angle sculpt.
 - The sunset portrait, FPGA board, hackathon images and project figures are in `assets/work/`. To add more photographs to an experience, place image files here and add their relative paths, alt text and optional captions to the corresponding entries in `photos.js`.

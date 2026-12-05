@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mohit Garg and Ivan Zou used a camera above a Georgia Tech dining-hall bin to study which foods people threw away.">
+  <meta name="theme-color" content="#faf7ed">
+  <title>Counting dining-hall food waste · Mohit Garg</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../case.css">
+</head>
+<body data-project="food-waste">
+  <a class="skip" href="#main">Skip to project</a>
+  <header class="sheet masthead">
+    <a class="signature" href="../index.html">Mohit Garg</a>
+    <a class="back" href="../index.html#work"><span class="list-mark" aria-hidden="true"><i></i><i></i><i></i></span>All work</a>
+  </header>
+  <main class="sheet" id="main">
+    <article aria-labelledby="project-title">
+      <header class="opening">
+        <div>
+          <p class="contextline">Georgia Tech dining halls<span class="rule" aria-hidden="true"></span>2021</p>
+          <h1 id="project-title">What goes into <em>the bin?</em></h1>
+          <p class="deck">Ivan Zou and I wanted to give campus kitchens a record of the food students left behind. We set up a camera over a dining-hall bin and taught a model to count what it saw.</p>
+        </div>
+        <figure class="cover">
+          <div class="picture"><img src="../assets/work/waste-prediction.webp" width="395" height="271" fetchpriority="high" alt="The model has marked rice and vegetables with coloured masks inside a dining-hall waste bin."></div>
+          <figcaption>Rice and vegetables in a Mask R-CNN prediction. Cropped from our 2021 project report.</figcaption>
+        </figure>
+      </header>
+      <dl class="facts">
+        <div><dt>Team</dt><dd>Ivan Zou and Mohit Garg</dd></div>
+        <div><dt>Fieldwork</dt><dd>One week, 116 labelled frames</dd></div>
+        <div><dt>Food classes</dt><dd>Nine, from beef to bread</dd></div>
+      </dl>
+      <div class="notes">
+        <nav class="contents" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#camera">A camera above the bin</a></li>
+            <li><a href="#count">Counting leftovers</a></li>
+            <li><a href="#test">What the trial showed</a></li>
+          </ol>
+        </nav>
+        <div class="story">
+          <section id="camera">
+            <h2>A camera above the bin</h2>
+            <p>If rice keeps coming back on plates, a kitchen might reconsider how much to serve. The first step is knowing how often it happens. With permission from Georgia Tech dining staff and campus police, we recorded one week of food disposal and selected 116 frames to label.</p>
+            <p>A frame could include the floor, the rim of the bin and a passing shoe as well as the food. We used a Hough circle transform to locate the bin opening, then blacked out everything outside it before feeding the image to our counting model.</p>
+            <figure class="supplement">
+              <img src="../assets/work/waste-camera.webp" width="664" height="749" loading="lazy" decoding="async" style="width:min(100%, 24rem)" alt="A small overhead camera points down into a yellow waste bin against a tiled dining-hall wall.">
+              <figcaption>Our camera setup at Georgia Tech. Photograph from the joint project presentation.</figcaption>
+            </figure>
+          </section>
+          <section id="count">
+            <h2>Counting leftovers</h2>
+            <p>For each image, we wanted a count for each of nine foods, from pizza and pasta to servings of rice and beans. A VGG-inspired convolutional network learned to estimate all nine counts directly from the image.</p>
+            <p>We also fine-tuned a Mask R-CNN with pretrained COCO weights. That model produced a separate outline and class label for each item it found. Its coloured masks let us inspect individual predictions alongside the original frame.</p>
+          </section>
+          <section id="test">
+            <h2>What the trial showed</h2>
+            <p>We rotated four groups through training and validation. Each run of the counting model used 87 training images and 29 validation images. It averaged about 39% on our count-agreement measure, which takes into account both the mix of food types and their quantities.</p>
+            <p>The segmentation model reached about 40% mean average precision on its test set. That score evaluates detection and segmentation, so the two percentages answer different questions. We saw the segmentation model fit the training images much better than unfamiliar ones.</p>
+            <p>Ivan later continued working on dining-hall food waste with the Raccoon Eyes team. Their system also asked diners why they threw something away, giving the kitchen context our camera alone could never capture.</p>
+          </section>
+          <section class="sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Project sources</h2>
+            <div class="source-links">
+              <a href="https://github.com/Sp1cyJu1ce/Waste_Detection">My early video-tracking experiments</a>
+              <a href="https://coe.gatech.edu/news/2022/12/reducing-food-waste-solving-sponsor-problems-shine-fall-capstone-expo">Georgia Tech on Raccoon Eyes</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="sheet colophon">
+    <a href="../index.html#work" class="signature">Mohit Garg</a>
+    <a href="./caltech.html">Next project · Radio pulsars</a>
+  </footer>
+</body>
+</html>

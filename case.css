@@ -30,6 +30,10 @@ body[data-project="thesis"] { --accent: #e9cf66; }
 body[data-project="vicgov"] { --accent: #f3a18b; }
 body[data-project="moku"] { --accent: #99c9ae; }
 body[data-project="palabrar"] { --accent: #d1bce5; }
+body[data-project="food-waste"], body[data-project="fir"] { --accent: #cfda9a; }
+body[data-project="caltech"], body[data-project="vulkanai"], body[data-project="whenever"] { --accent: #cbb7e6; }
+body[data-project="hytech"], body[data-project="docksys"] { --accent: #e9cf66; }
+body[data-project="uwm"], body[data-project="notebook"] { --accent: #a9d2c0; }
 a { color: var(--blue); text-underline-offset: .23em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
@@ -86,6 +90,7 @@ h1 em { font-weight: 400; }
 .supplement, .photo-figure { margin: 1.5rem 0 0; }
 .supplement img, .photo-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); }
 .supplement figcaption, .photo-figure figcaption { margin-top: .5rem; }
+.chip-photo { max-width: 24rem; }
 .sources { padding-top: 1.6rem; border-top: 1px solid var(--rule); }
 .sources h2 { font: .875rem/1.5 var(--mono); letter-spacing: 0; color: var(--muted); }
 .source-links { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin-top: .5rem; }

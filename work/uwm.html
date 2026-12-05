@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ed">
+  <meta name="description" content="Mohit Garg’s undergraduate work with Sarah Vigeland at the University of Wisconsin–Milwaukee, using Bayesian sampling to study signals in noisy data.">
+  <title>Finding a signal in noise · Mohit Garg</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../case.css">
+</head>
+<body data-project="uwm">
+  <a href="#main" class="skip">Skip to project</a>
+  <header class="sheet masthead">
+    <a class="signature" href="../index.html">Mohit Garg</a>
+    <a class="back" href="../index.html#work"><span class="list-mark" aria-hidden="true"><i></i><i></i><i></i></span>All work</a>
+  </header>
+  <main id="main" class="sheet">
+    <article aria-labelledby="project-title">
+      <header class="opening">
+        <div>
+          <p class="contextline">Undergraduate research<span class="rule" aria-hidden="true"></span>2020</p>
+          <h1 id="project-title">Finding a signal <em>in noise</em></h1>
+          <p class="deck">At Wisconsin–Milwaukee, I worked with physicist Sarah Vigeland on Bayesian methods used in pulsar timing. One of my notebooks asks how to locate a spectral line in 64 noisy measurements.</p>
+        </div>
+        <figure class="cover">
+          <div class="picture"><img src="../assets/work/uwm-spectrum.webp" alt="A noisy simulated spectrum above three Gaussian trial lines of different strengths, all centred at channel 24." width="1275" height="885" fetchpriority="high"></div>
+          <figcaption>The 64 measurements and three trial profiles from my spectral-line notebook, redrawn from the original data.</figcaption>
+        </figure>
+      </header>
+      <dl class="facts">
+        <div><dt>Where</dt><dd>University of Wisconsin–Milwaukee</dd></div>
+        <div><dt>When</dt><dd>March–August 2020</dd></div>
+        <div><dt>Mentor</dt><dd>Sarah Vigeland</dd></div>
+      </dl>
+      <div class="notes">
+        <nav class="contents" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#question">Timing pulsars</a></li>
+            <li><a href="#experiment">Recovering a spectral line</a></li>
+            <li><a href="#guide">Writing the guide</a></li>
+          </ol>
+        </nav>
+        <div class="story">
+          <section id="question">
+            <h2>What can a small timing shift tell us?</h2>
+            <p>Pulsars send us remarkably regular pulses. By comparing their arrival times across many pulsars, astronomers can search for the tiny shifts produced by low-frequency gravitational waves. My undergraduate research focused on the statistical methods used to extract a signal in the presence of noise.</p>
+            <p>I compared Markov chain Monte Carlo samplers, including emcee and BayesHopper. These methods explore combinations of model parameters and estimate which values are consistent with the observations.</p>
+          </section>
+          <section id="experiment">
+            <h2>Recovering a spectral line</h2>
+            <p>I used a simulated spectrum to work through the sampling process on a problem I could check. Each of its 64 frequency channels had a measured signal. I modelled a spectral line as a Gaussian peak and let the sampler vary its strength and centre.</p>
+            <p>The highest individual measurement is at channel 23. Fitting the shape across the neighbouring channels placed the line near channel 24, with an estimated strength of about two millikelvin. The spread of the sampled values showed how much uncertainty the noise left in both estimates.</p>
+          </section>
+          <section id="guide">
+            <h2>Writing the guide</h2>
+            <p>I turned the exercise into a worked guide. It follows a proposed change to the line parameters through the prior, the likelihood calculation and the decision to accept or reject the change. The final plots show the sequence of accepted values and the range the sampler spent most of its time exploring.</p>
+          </section>
+          <section class="sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Research context</h2>
+            <div class="source-links">
+              <a href="https://uwm.edu/physics/about/directory/vigeland-sarah/">Sarah Vigeland’s research at UWM</a>
+              <a href="https://bpb-us-w2.wpmucdn.com/sites.uwm.edu/dist/5/615/files/2024/08/Vigeland_CV_2024Aug.pdf#page=2">Undergraduate research supervision</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="sheet colophon">
+    <a class="signature" href="../index.html">Mohit Garg</a>
+    <a href="../index.html#experience">Back to experience</a>
+  </footer>
+</body>
+</html>

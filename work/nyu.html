@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="At NYU Abu Dhabi, I studied whether a coding assistant would repeat mistakes that developers had already made with Python data-science libraries.">
+  <meta name="theme-color" content="#faf7ed">
+  <title>NYU Abu Dhabi · Mohit Garg</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../case.css">
+  <script src="../photos.js" defer></script>
+</head>
+<body data-project="nyu">
+  <a class="skip" href="#main">Skip to project</a>
+  <header class="sheet masthead">
+    <a class="signature" href="../index.html">Mohit Garg</a>
+    <a class="back" href="../index.html#work"><span class="list-mark" aria-hidden="true"><i></i><i></i><i></i></span>All work</a>
+  </header>
+  <main id="main" class="sheet">
+    <article aria-labelledby="project-title">
+      <header class="opening">
+        <div>
+          <p class="contextline">NYU Abu Dhabi<span class="rule" aria-hidden="true"></span>2024–25</p>
+          <h1 id="project-title">When a coding assistant <em>misuses an API</em></h1>
+          <p class="deck">At NYU Abu Dhabi, I studied whether a coding assistant would repeat mistakes that developers had already made with Python data-science libraries.</p>
+        </div>
+        <figure class="cover">
+          <div class="picture"><img src="../assets/work/nyu-prompt-worksheet.webp" width="1000" height="637" alt="Three neutral prompts from the research worksheet, about clustering with a custom distance, configuring grid colours and adding a legend for a single series." fetchpriority="high"></div>
+          <figcaption>Three original prompts from my January 2025 worksheet, reformatted for readability.</figcaption>
+        </figure>
+      </header>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Research associate</dd></div>
+        <div><dt>When</dt><dd>December 2024–March 2025</dd></div>
+        <div><dt>Tools</dt><dd>Python, Jupyter, data-science libraries</dd></div>
+      </dl>
+      <div class="notes">
+        <nav class="contents" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#cases">Starting with known mistakes</a></li>
+            <li><a href="#prompt">Asking the same question differently</a></li>
+            <li><a href="#checking">Checking the answer</a></li>
+          </ol>
+        </nav>
+        <div class="story">
+          <section id="cases">
+            <h2>Starting with known mistakes</h2>
+            <p>We started from a published collection of API misuses in data-science libraries. It paired code containing a mistake with a correction. That gave us a specific behaviour to look for in a model’s answer.</p>
+          </section>
+          <section id="prompt">
+            <h2>Asking the same question differently</h2>
+            <p>I worked on prompts that described a task at different levels of experience. A neutral version stated what the user wanted. Another gave the model an example containing the known mistake. My January worksheet includes 29 neutral prompts, from specifying a distance function for clustering to placing date labels on a plot.</p>
+          </section>
+          <section id="checking">
+            <h2>Checking the answer</h2>
+            <p>The experiment kept a first answer and a second answer after the user reported a problem. Its evaluation workflow extracted the code and recorded what happened when it ran. With a plotting task, a program can finish successfully and still put the wrong labels on the axis. The intended output matters as much as the absence of an exception.</p>
+          </section>
+          <section class="sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Project source</h2>
+            <div class="source-links"><a href="https://arxiv.org/abs/2408.15853">The baseline study of data-centric API misuses</a></div>
+          </section>
+          <div data-photos="nyu"></div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="sheet colophon">
+    <a href="../index.html#work" class="signature">Mohit Garg</a>
+    <a href="./thesis.html">Next project · FPGA neural decoders</a>
+  </footer>
+</body>
+</html>

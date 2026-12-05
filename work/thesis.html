@@ -51,6 +51,7 @@
           </section>
           <section id="board">
             <h2>Fitting the model on a board</h2>
+            <figure class="supplement chip-photo"><img src="../assets/work/arty-chip-detail.webp" width="1136" height="1150" loading="lazy" alt="The Artix-7 chip, adjacent memory and pin headers on my Arty board."><figcaption>The Artix-7 100T at the centre of my board. I took this photo in October 2025.</figcaption></figure>
             <p>I changed how a small FPGA stored the data and scheduled the calculations. At code distance five, my 100 MHz spatial design needed 4,377 clock cycles for neural computation. An earlier shared-schedule design took 22,632 cycles.</p>
             <figure class="measure">
               <div class="meter"><span>Earlier design</span><span class="meter-track" aria-hidden="true"><i></i></span><b>22,632</b></div>
@@ -58,6 +59,7 @@
               <figcaption>Clock cycles for the neural stage on the Arty, distance five.</figcaption>
             </figure>
             <p>Moving data and completing the correction takes additional time. I tested the spatial design on the physical board through code distance 33 and used simulation to study larger designs.</p>
+            <figure class="supplement"><img src="../assets/work/ibm-decoder-comparison.webp" loading="lazy" alt="The logical failure rates of several decoders on measurements from IBM quantum hardware."><figcaption>I also compared the corrections against measurements from IBM quantum hardware. Each setting in this thesis figure used 8,192 shots.</figcaption></figure>
           </section>
           <section id="scale">
             <h2>Scaling beyond one device</h2>

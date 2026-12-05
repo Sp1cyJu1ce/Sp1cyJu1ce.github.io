@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mohit Garg’s project notebook, from a motion-controlled pirate game and an interactive FPGA course to sensor drift, time series and mathematical puzzles.">
+  <meta name="theme-color" content="#faf7ed">
+  <title>Project notebook · Mohit Garg</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../case.css">
+</head>
+<body data-project="notebook">
+  <a class="skip" href="#main">Skip to notebook</a>
+  <header class="sheet masthead">
+    <a class="signature" href="../index.html">Mohit Garg</a>
+    <a class="back" href="../index.html#work"><span class="list-mark" aria-hidden="true"><i></i><i></i><i></i></span>All work</a>
+  </header>
+  <main class="sheet" id="main">
+    <article aria-labelledby="project-title">
+      <header class="opening">
+        <div>
+          <p class="contextline">Games, courses and experiments<span class="rule" aria-hidden="true"></span>2023–2026</p>
+          <h1 id="project-title">My project <em>notebook.</em></h1>
+          <p class="deck">I wanted a pirate game I could play by moving, a hardware course where I could check every waveform, and a way to tell when a sensor had stopped behaving like itself.</p>
+        </div>
+        <figure class="cover">
+          <div class="picture"><img src="../assets/work/notebook-booty-dash.webp" width="1240" height="698" fetchpriority="high" alt="A pirate captain and a translucent replay runner face a harbour course in the Booty Dash prototype."></div>
+          <figcaption>Booty Dash. My captain enters the harbour course beside a replay of an earlier run.</figcaption>
+        </figure>
+      </header>
+      <div class="notes">
+        <nav class="contents" aria-label="Projects on this page">
+          <p>In this notebook</p>
+          <ol>
+            <li><a href="#booty-dash">Booty Dash</a></li>
+            <li><a href="#posedge">Posedge FPGA course</a></li>
+            <li><a href="#gas-sensors">Electronic noses</a></li>
+            <li><a href="#structural-breaks">Detecting a change</a></li>
+            <li><a href="#puzzles">IBM Ponder This</a></li>
+            <li><a href="#backtester">A C++ backtester</a></li>
+          </ol>
+        </nav>
+        <div class="story">
+          <section id="booty-dash">
+            <h2>Booty Dash</h2>
+            <p>In this Unity runner, a pirate captain escapes along a jetty. Moving sideways changes lanes, jumping clears obstacles, and ducking gets you under a low sail. I built the Android prototype around the player’s movements, with touch and keyboard controls for playing at a desk.</p>
+            <p>The phone estimates a pose from its camera on the device. A Kotlin plug-in turns those estimates into actions for Unity. A held squat was one small detail that mattered. The player can stay low across successive camera frames, and the game has to register a single duck. Replaying the same motion sequence let me check that behaviour across builds.</p>
+          </section>
+          <section id="posedge">
+            <h2>Posedge, a hands-on FPGA course</h2>
+            <p>In Posedge you can stop at a clock edge, predict the output and then check your answer. I wanted the code and the trace to agree down to that tick, so the waveforms come from simulations of the Verilog printed in the lesson.</p>
+            <figure class="supplement">
+              <a href="https://posedge-course.github.io/learn/level-2/the-clock-and-the-d-flip-flop/" aria-label="Try the D flip-flop exercise on Posedge"><img src="../assets/work/notebook-logic.webp" width="954" height="238" loading="lazy" alt="Posedge's flip-flop exercise shows the clock and input above six missing output values."></a>
+              <figcaption>In this exercise, <code>q</code> takes the value of <code>d</code> at each rising clock edge and holds it until the next one.</figcaption>
+            </figure>
+            <p>The early lessons cover gates and registers. Later ones connect an actual timing report to a design running on an FPGA, then work through examples from my quantum-error-correction thesis. <a href="https://posedge-course.github.io/">Explore Posedge.</a></p>
+          </section>
+          <section id="gas-sensors">
+            <h2>When an electronic nose drifts</h2>
+            <p>Manish Ghoshal, Keyur Gohel and I studied readings from an array of 16 gas sensors collected over roughly three years. Would a classifier have more trouble recognising a familiar gas months later, or recognising it at an unfamiliar concentration?</p>
+            <p>We split 13,910 measurements by time or by concentration and tested the two conditions separately. In our experiments, the best accuracy was about 93% across time and 82% across concentration. Features that described the shape of the response helped some models handle changes in dose.</p>
+            <figure class="supplement">
+              <a href="../assets/work/notebook-gas-drift.webp" aria-label="Open the full gas-classification comparison"><img src="../assets/work/notebook-gas-drift.webp" width="1400" height="457" loading="lazy" alt="Two grouped bar charts from the team study. Accuracy stays near 0.9 across time and varies more widely across unseen concentrations."></a>
+              <figcaption>Our team’s model comparison on the <a href="https://doi.org/10.24432/C5MK6M">UCI Gas Sensor Array Drift dataset</a>.</figcaption>
+            </figure>
+          </section>
+          <section id="structural-breaks">
+            <h2>One strange point or a lasting change?</h2>
+            <p>The 2026 ADIA Lab challenge gave me an initial stretch of a time series, then revealed new observations one at a time. After each point I had to score how likely it was that the underlying behaviour had changed. Waiting made the decision easier, but it also delayed detection.</p>
+            <p>I used old stretches with no known breaks to train memory models. I kept some intact and altered the size of the fluctuations in others. Because I picked the instant of the change, I knew the correct label for every subsequent point. My final combination of trees and memory models scored 64.71% on the challenge’s public TS-AUC measure.</p>
+            <figure class="supplement">
+              <a href="../assets/work/notebook-break.webp" aria-label="Open the training-series example from my poster"><img src="../assets/work/notebook-break.webp" width="1400" height="361" loading="lazy" alt="Two example time series from my poster. The lower series switches to a higher-amplitude segment at a marked point."></a>
+              <figcaption>A training example from my poster for the <a href="https://www.adialab.ae/adia-lab-x-crunch-the-structural-break-challenge-2026">ADIA Lab Structural Break Challenge</a>.</figcaption>
+            </figure>
+          </section>
+          <section id="puzzles">
+            <h2>IBM Ponder This</h2>
+            <p>How often does a number contain the digit 7? The answer depends on where you stop counting. For the December 2024 puzzle, I tracked that fraction for each digit from 1 to 9 and looked for places where it hit one half or three quarters.</p>
+            <figure class="supplement">
+              <a href="https://github.com/Sp1cyJu1ce/IBM-Ponder-Solutions/blob/main/December2024/ibm-ponder-dec-2024.ipynb" aria-label="Open the digit-counting notebook"><img src="../assets/work/notebook-digits.webp" width="702" height="500" loading="lazy" alt="Nine coloured digit-frequency curves peak at different count limits; two horizontal lines mark one half and three quarters."></a>
+              <figcaption>My digit-frequency plot, out to 100 million, from the <a href="https://github.com/Sp1cyJu1ce/IBM-Ponder-Solutions/blob/main/December2024/ibm-ponder-dec-2024.ipynb">December notebook</a>.</figcaption>
+            </figure>
+            <p>January’s puzzle sent me in a different direction. With jugs that hold √5, √3 and √2 units, I searched through the possible fills, pours and empties. The notebook finds a 39-move route to within 0.0003 of one unit. <a href="https://github.com/Sp1cyJu1ce/IBM-Ponder-Solutions/blob/main/January2025/ibm_ponder_jan_2025.ipynb">See the sequence of pours.</a></p>
+          </section>
+          <section id="backtester">
+            <h2>A C++ backtester</h2>
+            <p>In 2023 I built a small backtester around a question I could check in a spreadsheet. Is today’s closing price higher or lower than it was ten trading sessions ago? The example strategy waits until it has ten sessions of history before it generates its first signal.</p>
+            <figure class="supplement"><img src="../assets/work/notebook-backtester.webp" width="1188" height="594" loading="lazy" alt="The sample closing-price series and the same series shifted forward ten trading sessions."><figcaption>The two inputs to the momentum rule, plotted from the first 65 rows of the repository’s sample data.</figcaption></figure>
+            <p>The strategy, the simulated portfolio and the code that records its daily value are separate classes. That lets me try a different decision rule using the same price file. <a href="https://github.com/Sp1cyJu1ce/AlphaBacktestingSystem">Read the C++ implementation.</a></p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="sheet colophon">
+    <a href="../index.html#work" class="signature">Mohit Garg</a>
+    <a href="./thesis.html">Read my FPGA research</a>
+  </footer>
+</body>
+</html>
