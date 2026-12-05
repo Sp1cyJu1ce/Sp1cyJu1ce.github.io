@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Spanish learner brings a passage they already want to read. Palabrar uses its topic to suggest vocabulary and resources for their next study session.">
+  <meta name="theme-color" content="#faf7ed">
+  <title>Palabrar vocabulary selection · Mohit Garg</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../case.css">
+
+</head>
+<body data-project="palabrar">
+  <a href="#main" class="skip">Skip to project</a>
+  <header class="sheet masthead">
+    <a class="signature" href="../index.html">Mohit Garg</a>
+    <a class="back" href="../index.html#work"><span class="list-mark" aria-hidden="true"><i></i><i></i><i></i></span>All work</a>
+  </header>
+  <main id="main" class="sheet">
+    <article aria-labelledby="project-title">
+      <header class="opening">
+        <div>
+          <p class="contextline">Natural language processing<span class="rule" aria-hidden="true"></span>2023</p>
+          <h1 id="project-title"><em>Palabrar</em></h1>
+          <p class="deck">A Spanish learner brings a passage they already want to read. Palabrar uses its topic to suggest vocabulary and resources for their next study session.</p>
+        </div>
+        <figure class="cover">
+          <div class="picture"><img src="../assets/work/palabrar-model.webp" width="1020" height="739" alt="Results table from the Palabrar report showing the topic classifier’s accuracy, precision, recall and F1 score." fetchpriority="high"></div>
+          <figcaption>Topic classification results from the Palabrar project report.</figcaption>
+        </figure>
+      </header>
+      <dl class="facts">
+        <div><dt>Course</dt><dd>Georgia Tech CS 4650</dd></div>
+        <div><dt>When</dt><dd>January–May 2023</dd></div>
+        <div><dt>Method</dt><dd>BERT topic classification</dd></div>
+      </dl>
+      <div class="notes">
+        <nav class="contents" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#question">Starting from a reader’s interests</a></li>
+            <li><a href="#selection">Turning a topic into study material</a></li>
+            <li><a href="#evaluation">Testing the classifier</a></li>
+          </ol>
+        </nav>
+        <div class="story">
+          <section id="question">
+            <h2>Starting from a reader’s interests</h2>
+            <p>A fixed vocabulary list makes the same choices for every learner. For my Georgia Tech natural language processing project, I explored how a passage chosen by the reader could shape the words they practise next.</p>
+          </section>
+          <section id="selection">
+            <h2>Turning a topic into study material</h2>
+            <p>Palabrar uses a fine-tuned BERT model to identify a topic in Spanish input text. The project links that topic with vocabulary from flashcard material and suggests related resources, including articles, podcasts and videos.</p>
+          </section>
+          <section id="evaluation">
+            <h2>Testing the classifier</h2>
+            <p>The final report records 77.64% accuracy and a 46.89% F1 score for topic classification. These describe the model’s ability to assign a topic. Measuring how much a learner remembers after studying would require a separate experiment.</p>
+            <p>The public project includes the final report, Python scripts, processed data and Spanish sentence decks.</p>
+          </section>
+          <section class="sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Project sources</h2>
+            <div class="source-links">
+              <a href="https://github.com/Sp1cyJu1ce/PalabrarNLPVocabSelection/blob/master/FinalReport.pdf">Read the final report</a>
+              <a href="https://github.com/Sp1cyJu1ce/PalabrarNLPVocabSelection">Project repository</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="sheet colophon">
+    <a href="../index.html#work" class="signature">Mohit Garg</a>
+    <a href="./thesis.html">Next project · FPGA neural decoders</a>
+  </footer>
+</body>
+</html>

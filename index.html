@@ -2,116 +2,110 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090e17">
-  <meta name="description" content="Explore Mohit Garg’s interactive portfolio of quantum computing research, FPGA engineering, and award-winning civic technology work.">
-  <meta property="og:title" content="Mohit Garg · Field Atlas">
-  <meta property="og:description" content="A 3D tour through quantum error correction, FPGA engineering and civic technology.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#c2b6f1">
+  <meta name="description" content="Mohit Garg’s illustrated portfolio. Meet the person behind the FPGA decoders, Fourier experiments and a winning VicGov Hackathon pitch.">
+  <meta property="og:title" content="Mohit Garg · A personal portfolio">
+  <meta property="og:description" content="Quantum hardware, machine learning and a few good stories. Scroll through Mohit’s 3D portrait and project notebook.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sp1cyju1ce.github.io/">
-  <meta property="og:image" content="https://sp1cyju1ce.github.io/assets/illustrations/field-atlas.jpg">
-  <meta property="og:image:alt" content="Mohit Garg’s Field Atlas, with a cobalt wireframe mountain range and an orange trail.">
+  <meta property="og:image" content="https://sp1cyju1ce.github.io/assets/portfolio-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Mohit Garg · Field Atlas</title>
+  <title>Mohit Garg · A personal portfolio</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script defer src="./site.js"></script>
-  <script defer src="./terrain.js"></script>
-  <script defer src="./artwork.js"></script>
   <script defer src="./photos.js"></script>
+  <script type="module" src="./scene/studio.js"></script>
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to content</a>
-  <svg xmlns="http://www.w3.org/2000/svg" class="icon-defs" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.07c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1-.68.08-.67.08-.67 1.11.08 1.69 1.14 1.69 1.14.99 1.69 2.6 1.2 3.23.92.1-.71.39-1.2.7-1.47-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.12-.28-.49-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.04-1.14 3.04-1.14.61 1.53.24 2.66.12 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.59 5.19-5.07 5.47.4.35.75 1.02.75 2.06v3.03c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></symbol>
-    <symbol id="i-contact" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
-    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
-    <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-32 12 12)"/><circle cx="12" cy="12" r="6.7"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5.5 8.5a7.7 7.7 0 1 1-1 6M5.5 3.8v4.9h5"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6.6M11 17.1v-6.6m0 3.4c0-4.2 5.4-4.7 5.4-.5v3.7"/><circle cx="7.5" cy="7.2" r=".8" fill="currentColor" stroke="none"/></symbol>
-  </svg>
-  <header class="site-header">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#overview" aria-label="Field Atlas home"><img src="./assets/mark.svg" width="34" height="34" alt="">Field Atlas<span class="brand-divider"></span><span class="brand-name">Mohit Garg</span></a>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#overview" aria-current="location">Overview</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a>
-      </nav>
-      <a class="contact-nav" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-contact"/></svg> Contact</a>
-      <button class="menu-toggle icon-button" aria-label="Navigation menu" aria-expanded="false" aria-controls="main-nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
-    </div>
+  <a class="skip" href="#work">Skip the 3D story</a>
+  <header class="mast">
+    <a class="signature" href="#overview" aria-label="Mohit Garg home">mg<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#story">Story</a><a href="#work">Work</a><a href="#about">About</a></nav>
+    <a href="#contact" class="hello-link">Say hello<span class="hello-mark" aria-hidden="true">✳</span></a>
   </header>
   <main id="main">
-    <section class="hero" id="overview" aria-labelledby="hero-title">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow hero-kicker"><span class="rule"></span>Interactive portfolio</p>
-          <h1 id="hero-title">Mohit Garg<span>.</span></h1>
-          <p class="hero-role">Researcher &amp; engineer</p>
-          <p class="hero-bio">I build hardware for quantum error correction and find new ways to put machine learning to work on FPGAs.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="./tour.html"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Explore in 3D</a>
-            <a class="button quiet" href="https://github.com/Sp1cyJu1ce"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-          </div>
+    <div class="story-world" id="overview">
+      <div class="studio-sticky">
+        <div class="studio-back"></div>
+        <div class="paper-grain"></div>
+        <div class="name-poster" aria-hidden="true"><span>Mohit</span><span>Garg</span></div>
+        <div class="scene-space">
+          <img class="stand-in" src="./scene/portrait.webp" alt="" width="1180" height="1291" fetchpriority="high">
+          <canvas data-career-scene role="img" aria-label="Interactive sculpt of Mohit. In orbit mode, drag or use the arrow keys to turn the model, Home to reset and Escape to return."></canvas>            <nav class="pin-links" hidden aria-label="Project pins on the portrait">
+              <a href="#thesis" data-x=".283" data-y=".527" aria-label="Explore the FPGA pin"><span>FPGA thesis</span></a>
+              <a href="#vicgov" data-x=".69" data-y=".489" aria-label="Explore the award rosette"><span>VicGov win</span></a>
+              <a href="#liquid" data-x=".657" data-y=".620" aria-label="Explore the oscilloscope pin"><span>Moku tutorial</span></a>
+            </nav>
         </div>
-        <div class="terrain-stage">
-          <div class="stage-grid" aria-hidden="true"></div>
-          <div class="terrain-plot">
-            <canvas data-terrain tabindex="0" role="img" aria-label="Interactive three-dimensional mountain terrain with a trail linking three projects. Drag or use the arrow keys to rotate."></canvas>
-            <div class="map-landmarks" aria-label="Project waypoints">
-              <a href="./work/thesis.html" class="landmark" data-pin="0">Thesis</a>
-              <a href="./work/vicgov.html" class="landmark" data-pin="1">VicGov</a>
-              <a href="./work/moku.html" class="landmark" data-pin="2">Moku</a>
-            </div>
+        <div class="paper-grain over"></div>
+      </div>
+      <section class="opening" aria-labelledby="intro-name">
+        <h1 id="intro-name" class="sr-only">Mohit Garg</h1>
+        <div class="opening-inner">
+          <div class="hello-note" aria-hidden="true">Hey, I’m
+            <svg viewBox="0 0 95 50" fill="none"><path d="M2 3c18 0 35 3 40 15 5 14-12 16-13 5-2-10 17-13 28-10 12 3 20 12 27 23m-14-9 15 10 2-15"/></svg>
           </div>
-          <div class="scene-controls"><span><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg>Drag to rotate</span><button type="button" data-terrain-action="reset" class="reset-scene" title="Reset view" aria-label="Reset terrain view"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button></div>
-          <svg class="axis" viewBox="0 0 55 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2"><path d="M23 32V9m0 23 18 7m-18-7L6 40"/></g><g fill="currentColor" font-size="7" font-family="monospace"><text x="20" y="7">Z</text><text x="43" y="43">X</text><text x="0" y="45">Y</text></g></svg>
+          <svg class="glints" viewBox="0 0 66 80" aria-hidden="true"><path d="M37 0c-1 23-3 28-20 33 17 2 19 7 21 29 2-22 5-27 21-30C43 30 40 23 37 0ZM9 51c-1 8-2 10-8 12 7 0 8 3 9 12 1-9 2-11 9-13-7-1-8-2-10-11Z"/></svg>
+          <div class="hero-blurb"><p class="hand">Researcher &amp; engineer</p><p>I make neural networks fit on little chips. Lately, I’ve been teaching them to spot errors in quantum computers.</p></div>
+          <button class="orbit-toggle" hidden type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.3" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="6.5"/></svg><span>Turn the sculpt</span></button><a class="scroll-link" href="#story"><span class="scroll-icon" aria-hidden="true"></span>Scroll my story</a>
+        </div>
+      </section>
+      <div class="story-section" id="story" aria-label="Three stories behind the portrait">
+        <section class="story-stop decoder-stop" id="thesis" data-point="focus-1" aria-labelledby="s1">
+          <div class="story-copy"><p class="dateline"><span class="key chip-key" aria-hidden="true"></span>University of Melbourne · 2026</p>
+            <h2 id="s1">A quantum problem,<br><i>one little chip.</i></h2>
+            <p>For my master’s thesis, I got two neural decoders running on the FPGA on my desk. The hard part was figuring out which pieces of the calculation could share the same hardware.</p>
+            <a class="ink-link" href="./work/thesis.html">Inside the thesis</a>
+          </div>
+        </section>
+        <section class="story-stop award-stop" id="vicgov" data-point="focus-2" aria-labelledby="s2">
+          <div class="story-copy"><p class="dateline"><span class="key prize-key" aria-hidden="true"></span>VicGov Hackathon · 2025</p>
+            <h2 id="s2">Eleven pitches.<br><i>Ours was Ask Policy.</i></h2>
+            <p>Our team wanted frontline staff to be able to find another department’s policy right inside Teams. I worked out what it would cost. We won the interdepartmental productivity category.</p>
+            <a class="ink-link" href="./work/vicgov.html">Meet the winning team</a>
+          </div>
+        </section>
+        <section class="story-stop moku-stop" id="liquid" data-point="focus-3" aria-labelledby="s3">
+          <div class="story-copy"><p class="dateline"><span class="key wave-key" aria-hidden="true"></span>Liquid Instruments · 2025</p>
+            <h2 id="s3">Can a network<br><i>hear a frequency?</i></h2>
+            <p>I wrote a notebook that teaches one layer of neurons to compute Fourier coefficients. Then I put the model on a Moku instrument so you could feed it a signal and see the answer.</p>
+            <a class="ink-link" href="./work/moku.html">Open the experiment</a>
+          </div>
+        </section>
+      </div>
+      <nav class="story-rail" hidden aria-label="Jump to a story"><a href="#overview" aria-label="Portrait"></a><a href="#thesis" aria-label="Thesis"></a><a href="#vicgov" aria-label="VicGov Hackathon"></a><a href="#liquid" aria-label="Liquid Instruments"></a></nav>
+    </div>
+    <section class="work paper" id="work" aria-labelledby="work-title">
+      <div class="page-width">
+        <div class="work-head"><h2 id="work-title">Project <i>notes.</i></h2><p><a class="ink-link" href="https://github.com/Sp1cyJu1ce">More on GitHub</a></p></div>
+        <div class="project-shelf">
+          <a class="project pcb" href="./work/thesis.html"><figure><img src="./assets/work/arty-board.webp" loading="lazy" width="1280" height="720" alt="The Arty board, powered up and connected by USB."></figure><div class="project-line"><span>Research / 2026</span><span>Master’s thesis</span></div><h3>Decoding quantum errors</h3></a>
+          <a class="project team" href="./work/vicgov.html"><figure><img src="./assets/work/vicgov-team.webp" loading="lazy" width="1400" height="901" alt="The VicGov Hackathon winners with their medals."></figure><div class="project-line"><span>Civic technology / 2025</span><span>Team award</span></div><h3>Ask Policy</h3></a>
+          <a class="project fourier" href="./work/moku.html"><figure><img src="./assets/work/moku-fourier.webp" loading="lazy" width="989" height="788" alt="Signal and frequency plots from my Moku tutorial."></figure><div class="project-line"><span>Engineering / 2025</span><span>Liquid Instruments</span></div><h3>Fourier on Moku</h3></a>
+          <a class="project vocab" href="./work/palabrar.html"><figure class="type-cover"><span lang="es" aria-hidden="true">¡Hola!</span><span lang="es" aria-hidden="true">palabrar</span><span aria-hidden="true">NLP × español</span></figure><div class="project-line"><span>Language &amp; learning</span><span>Georgia Tech</span></div><h3>Palabrar</h3></a>
         </div>
       </div>
     </section>
-    <section class="work-section" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow"><span class="rule"></span>Project index</p><h2 id="work-title">Selected work<span class="accent">.</span></h2></div>
-          <div class="filters" role="group" aria-label="Filter selected work" hidden><button type="button" data-filter="all" aria-pressed="true">All work</button><button type="button" data-filter="research" aria-pressed="false">Research</button><button type="button" data-filter="awards" aria-pressed="false">Awards</button><button type="button" data-filter="engineering" aria-pressed="false">Engineering</button></div>
-        </div>
-        <p class="sr-only" aria-live="polite" id="filter-result"></p>
-        <div class="project-grid">
-          <a class="project-card" href="./work/thesis.html" data-category="research">
-            <div class="card-cover decoder"><canvas data-art="decoder" aria-hidden="true"></canvas></div>
-            <div class="card-body"><div class="card-meta"><span class="category research">Research</span><span>2026</span></div><h3>FPGA neural decoders</h3><p>My master’s thesis on running quantum error correction models on a small FPGA.</p></div>
-          </a>
-          <a class="project-card" href="./work/vicgov.html" data-category="awards">
-            <div class="card-cover hackathon"><canvas data-art="hackathon" aria-hidden="true"></canvas></div>
-            <div class="card-body"><div class="card-meta"><span class="category awards">Award</span><span>2025</span></div><h3>VicGov Hackathon</h3><p>Ask Policy, our winning proposal for finding Victorian government guidance in Microsoft Teams.</p></div>
-          </a>
-          <a class="project-card" href="./work/moku.html" data-category="engineering">
-            <div class="card-cover moku"><canvas data-art="moku" aria-hidden="true"></canvas></div>
-            <div class="card-body"><div class="card-meta"><span class="category engineering">Engineering</span><span>2025</span></div><h3>Neural networks on Moku</h3><p>A hands-on guide to using neural hardware to compute a discrete Fourier transform.</p></div>
-          </a>
-        </div>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-inner page-width">
+        <figure class="candid"><img src="./assets/work/mohit-candid.webp" alt="Mohit smiling on a bridge at sunset in a red puffer jacket." loading="lazy" width="1024" height="768"><figcaption>Yes, that’s the jacket.</figcaption></figure>
+        <div class="about-copy"><h2 id="about-title">A little <i>about me.</i></h2><p>I studied computer science and physics at Georgia Tech, then brought the two together in a master’s at the University of Melbourne.</p><p>I also solve IBM’s Ponder This puzzles. One of my notebooks is devoted entirely to pouring water between three jugs with irrational capacities.</p><a class="ink-link" href="https://github.com/Sp1cyJu1ce/IBM-Ponder-Solutions">My puzzle notebooks</a></div>
       </div>
     </section>
-    <section class="lower-section" id="experience" aria-labelledby="experience-title"><div class="wrap section-split">
-      <div class="section-intro"><p class="eyebrow"><span class="rule"></span>Career</p><h2 id="experience-title">Experience<span class="accent">.</span></h2></div>
-      <div class="timeline">
-        <details open><summary><span class="date">Mar 2026 – present</span><span class="role"><strong>Graduate Researcher</strong><span>IBM Quantum Lab</span></span></summary><div class="entry-detail"><p>I investigate how to run neural decoders for surface codes on FPGA hardware, with a focus on memory layout, parallelism and timing.</p><a class="text-link" href="./work/thesis.html">Explore the thesis</a><div data-photos="ibm"></div></div></details>
-        <details><summary><span class="date">Oct – Dec 2025</span><span class="role"><strong>FPGA / ML Engineer Intern</strong><span>Liquid Instruments</span></span></summary><div class="entry-detail"><p>I tested features of the Moku Python API and wrote practical guides to deploying neural networks on the instrument’s FPGA.</p><a class="text-link" href="./work/moku.html">Read about the Moku tutorial</a><div data-photos="liquid"></div></div></details>
-        <details><summary><span class="date">Dec 2024 – Mar 2025</span><span class="role"><strong>Research Associate</strong><span>NYU Abu Dhabi</span></span></summary><div class="entry-detail"><p>I studied how prompts affect generated code and catalogued 49 common ways models misuse APIs.</p><div data-photos="nyu"></div></div></details>
-        <details><summary><span class="date">Sep 2023 – Oct 2024</span><span class="role"><strong>Machine Learning Engineer</strong><span>VulkanAI</span></span></summary><div class="entry-detail"><p>I fine-tuned a language model to identify website content and developed a system to detect interface elements in HTML.</p><div data-photos="vulkan"></div></div></details>
-        <details><summary><span class="date">Mar 2022 – Aug 2023</span><span class="role"><strong>CTO &amp; Chief Relations Officer</strong><span>Docksys</span></span></summary><div class="entry-detail"><p>I built tools to classify legal documents and developed API integrations for the platform.</p><div data-photos="docksys"></div></div></details>
-      </div>
-    </div></section>
-    <section class="lower-section about-section" id="about" aria-labelledby="about-title"><div class="wrap section-split">
-      <div class="section-intro"><p class="eyebrow"><span class="rule"></span>Background</p><h2 id="about-title">About me<span class="accent">.</span></h2></div>
-      <div class="about-copy"><p class="about-lead">My route into quantum computing started with two degrees at Georgia Tech, one in computer science and one in physics.</p><p>At the University of Melbourne, I brought those subjects together by building neural decoders for quantum error correction. I like the part where an idea leaves the simulator and has to work on a real board.</p>
-        <div class="about-columns"><div><h3>Education</h3><p><strong>University of Melbourne</strong><br>Master of Computer Science · 2026</p><p><strong>Georgia Institute of Technology</strong><br>BS Computer Science &amp; BS Physics · 2023</p></div>
-        <div><h3>Recognition</h3><p><a class="text-link" href="./work/vicgov.html">VicGov Hackathon</a><br>Winning team · 2025</p><p><strong>Hypatia Mathematics Contest</strong><br>Top 0.8% · University of Waterloo</p><div data-photos="hypatia"></div><p><strong>Formula SAE Michigan</strong><br>Third place overall · Team result</p><div data-photos="formula"></div></div></div>
-      </div>
-    </div></section>
-    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-inner"><div><p class="eyebrow"><span class="rule"></span>Contact</p><h2 id="contact-title">Get in touch<span class="accent">.</span></h2></div><div class="contact-links"><a class="button primary" href="https://www.linkedin.com/in/mohitgarg545/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>Connect on LinkedIn</a><a class="button quiet" href="https://github.com/Sp1cyJu1ce"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div></div></section>
+    <section class="experience paper" id="experience" aria-labelledby="exp-title">
+      <div class="page-width experience-grid"><div><h2 id="exp-title">Along<br><i>the way.</i></h2></div><div class="exp-list">
+        <details id="ibm"><summary><span class="time">Mar 2026 – present</span><span><b>IBM Quantum Lab</b><small>Graduate Researcher</small></span></summary><div><p>I study how to run surface-code neural decoders on FPGA hardware, with a focus on memory and scheduling.</p><a class="ink-link" href="./work/thesis.html">Thesis notes</a><div data-photos="ibm"></div></div></details>
+        <details id="moku-role"><summary><span class="time">Oct – Dec 2025</span><span><b>Liquid Instruments</b><small>FPGA / ML Engineer Intern</small></span></summary><div><p>I tested the Moku Python API and wrote examples that take a neural network from a notebook to an instrument.</p><a class="ink-link" href="./work/moku.html">Fourier tutorial</a><div data-photos="liquid"></div></div></details>
+        <details id="nyu"><summary><span class="time">Dec 2024 – Mar 2025</span><span><b>NYU Abu Dhabi</b><small>Research Associate</small></span></summary><div><p>I studied how prompts change generated code and catalogued 49 common ways language models misuse APIs.</p><div data-photos="nyu"></div></div></details>
+        <details id="vulkanai"><summary><span class="time">Sep 2023 – Oct 2024</span><span><b>VulkanAI</b><small>Machine Learning Engineer</small></span></summary><div><p>I fine-tuned a language model to identify website content and built detection for elements such as alerts and pop-ups in HTML.</p><div data-photos="vulkan"></div></div></details>
+        <details id="docksys"><summary><span class="time">Mar 2022 – Aug 2023</span><span><b>Docksys</b><small>CTO &amp; Chief Relations Officer</small></span></summary><div><p>I built document recognition for legal software and wrote API endpoints to connect it to the web app.</p><div data-photos="docksys"></div></div></details>
+        <details id="awards"><summary><span class="time">Recognition</span><span><b>Awards &amp; competitions</b><small>VicGov, Hypatia &amp; Formula SAE</small></span></summary><div><p>My team won the Interdepartmental or Agency Productivity category at the 2025 VicGov Hackathon. I also placed in the top 0.8% in the Hypatia Mathematics Contest, and my Formula SAE Michigan team placed third overall.</p><a class="ink-link" href="./work/vicgov.html">VicGov team story</a><div data-photos="hypatia"></div><div data-photos="formula"></div></div></details>
+      </div></div>
+    </section>
   </main>
-  <footer><div class="wrap footer-inner"><span>© 2026 Mohit Garg</span><a href="#overview">Back to top</a></div></footer>
+  <footer id="contact"><div class="page-width"><h2>Say <i>hello.</i></h2><div class="footer-links"><a href="https://www.linkedin.com/in/mohitgarg545/">LinkedIn</a><a href="https://github.com/Sp1cyJu1ce">GitHub</a><a href="https://www.kaggle.com/mohitgarg545">Kaggle</a></div><div class="colophon"><span>© Mohit Garg · 2026</span><a href="https://github.com/dayinji/sen-3d-resume">3D scroll code adapted from Sen Zheng</a><a href="#overview">Back to top</a></div></div></footer>
 </body>
 </html>

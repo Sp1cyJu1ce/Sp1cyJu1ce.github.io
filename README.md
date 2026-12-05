@@ -1,19 +1,25 @@
-# Mohit Garg · Field Atlas
+# Mohit Garg · Personal portfolio
 
-A static portfolio with a scroll-responsive 3D terrain map. The three homepage waypoints open project pages. The career tour follows seven stops through work and research, moving the camera as visitors scroll. All pages, scripts, fonts and illustrations ship directly from this repository.
+[Open the portfolio](https://sp1cyju1ce.github.io/)
 
-## Local preview
+Scrolling moves the camera from Mohit’s portrait to the chip, award rosette and oscilloscope pinned to his jacket. The pins also link directly to their stories. “Turn the sculpt” opens a separate, fully modeled version that can be rotated with a pointer or arrow keys. Home resets the view and Escape returns to the portrait.
 
-Run `python -m http.server 8000` from the repository and open `http://localhost:8000`. The site can also be opened from `index.html`.
+## Run locally
 
-## Update the portfolio
+Serve this directory over HTTP with `python -m http.server 8000`, then open localhost on port 8000. There is no build step or remote rendering service. GitHub Pages publishes the root of `main`.
 
-Edit `index.html` for the introduction, selected projects, roles, education and awards. The career tour entries and navigation live in `tour.html`. Each project in `work/` has its own shareable page.
+## Scene and editing
 
-To add photos, place the selected image files under `assets/photos/` and add entries to the matching gallery in `photos.js`. Put the team or victory photo first in the `vicgov` gallery. Give each photo descriptive alt text and an optional caption. The galleries stay hidden until photos are added.
+- `index.html` contains the stories, experience entries and project shelf. The four project articles live under `work/`.
+- `site.js` maps the story anchors to the camera timeline. `scene/studio.js` renders the scene, gaze response and camera moves. The Three.js library and loader are self-hosted in `scene/vendor/`.
+- `scene/portrait.webp` is the first paint and static fallback. It also supplies the color texture for the depth-relief model. `scene/portrait-relief.glb` contains the front surface, camera and named focus points. `tools/build_portrait_relief.py` builds the relief offline. `scene/model.js` defines the separate all-angle sculpt.
+- The sunset portrait, FPGA board, hackathon images and project figures are in `assets/work/`. To add more photographs to an experience, place image files here and add their relative paths, alt text and optional captions to the corresponding entries in `photos.js`.
+- `tour.html` preserves links to the previous career tour and points them to the matching homepage chapters.
 
-## GitHub Pages
+## Credits
 
-The publishing source is the root of the `main` branch. Push changes to that branch to publish. Relative asset and navigation paths also support GitHub Pages project sites.
+The scroll anchor interpolation and dwell timing in `site.js`, and the camera scrubbing, damping, quaternion parallax and projected gaze in `scene/studio.js`, are adapted from [Sen Zheng’s sen-3d-resume](https://github.com/dayinji/sen-3d-resume/tree/c9a9fe373cde72c77ff7f2dabde17fb79dce89b3). The intro fade and the paper-grain hash also draw on that source. The [MIT license](licenses/Sen-3D-Resume-LICENSE.txt) and [asset notice](licenses/Sen-3D-Resume-NOTICE.txt) accompany the adaptation. The character and its pins are original to this portfolio.
 
-The typography uses DM Sans and IBM Plex Mono. Their licenses are in `assets/fonts/`.
+The portrait study was generated with the built-in ImageGen tool from Mohit’s red-jacket bridge photograph. The brief was a smiling hand-sculpted portrait with his windswept hair, wire glasses, raspberry puffer and cream hoodie, with a chip, rosette and oscilloscope as raised jacket pins. The reference photograph appears in About. The relief depth was estimated locally.
+
+The case studies link to the original board test, competition recap, Moku notebook and Palabrar report. The Moku example license is in `assets/work/`. Font licenses for Bricolage Grotesque, DM Sans, Mansalva and IBM Plex Mono are in `assets/fonts/`. Three.js attribution is in `scene/vendor/`.
