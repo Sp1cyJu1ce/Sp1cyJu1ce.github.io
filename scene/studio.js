@@ -3,10 +3,17 @@ import { GLTFLoader } from "./vendor/GLTFLoader.js";
 
 // Camera clip scrubbing, delta-time damping, focus-centered quaternion
 // parallax, and projected gaze are adapted from dayinji/sen-3d-resume,
-// web/src/scene/Scene.tsx (MIT). The two models and four shots are original.
+// web/src/scene/Scene.tsx (MIT). The portrait and jacket shots are original.
 const clamp = THREE.MathUtils.clamp;
 const vec = (x=0,y=0,z=0) => new THREE.Vector3(x,y,z);
 const basePortraitFov = THREE.MathUtils.radToDeg(2*Math.atan(1.6/8));
+const jacketShots = {
+  "focus-1": {node:"DecoderFocus", offset:[-.275,.08,2.43]},
+  "focus-2": {node:"VicGovFocus", offset:[.32,.13,2.42]},
+  "focus-3": {node:"MokuFocus", offset:[.26,-.07,2.32]},
+  "focus-4": {node:"FoodWasteFocus", offset:[-.16,.09,1.90]},
+  "focus-5": {node:"CaltechFocus", offset:[.18,.11,1.95]}
+};
 
 function installEyeTracking(material, gaze) {
   // Displace a few texels inside each painted iris. The feathered ellipse
@@ -29,23 +36,48 @@ function installEyeTracking(material, gaze) {
   material.customProgramCacheKey = () => "portrait-gaze-1";
 }
 
-function cameraTimeline(model) {
-  const nodes = ["DecoderFocus","VicGovFocus","MokuFocus"];
-  const targets = [vec(0,1.6,0),...nodes.map(name => model.getObjectByName(name).getWorldPosition(vec()))];
-  const offsets = [[0,0,8],[-.275,.08,2.43],[.32,.13,2.42],[.26,-.07,2.32]];
+function cameraTimeline(model, chapters, pinLinks, poster) {
+  const targets = [vec(0,1.6,0)];
+  const positions = [vec(0,1.6,8)];
+  for (const chapter of chapters) {
+    const shot = jacketShots[chapter.dataset.point];
+    const landmark = model.getObjectByName(shot.node);
+    let target;
+    if (landmark) {
+      target = landmark.getWorldPosition(vec());
+    } else {
+      // An older cached GLB may still lack a pin landmark. Follow the same
+      // camera ray as its image hot spot to pick the jacket's actual surface.
+      const pin = pinLinks.find(link => link.hash === "#" + chapter.id);
+      const aspect = poster.naturalWidth / poster.naturalHeight || 1180 / 1291;
+      const origin = positions[0];
+      const front = vec((Number(pin.dataset.x)-.5)*3.2*aspect, (.5-Number(pin.dataset.y))*3.2+1.6, 0);
+      const ray = new THREE.Raycaster(origin,front.clone().sub(origin).normalize());
+      target = ray.intersectObject(model,true)[0]?.point || front;
+    }
+    targets.push(target);
+    positions.push(target.clone().add(vec(...shot.offset)));
+  }
   const eyes = model.getObjectByName("GazeFocus").getWorldPosition(vec());
-  const positions = targets.map((point,i)=>point.clone().add(vec(...offsets[i])));
+  const times = targets.map((_,index) => index);
+  const length = chapters.length;
+  const travel = targets.slice(1).map((point,index) => Math.min(.9,point.distanceTo(targets[index])*.7));
   const rig = new THREE.Group(), aim = new THREE.Group(), root = new THREE.Group();
   rig.name="CameraPosition"; aim.name="Focus"; root.add(rig,aim);
   const tracks = [];
   for(const [name,points] of [["CameraPosition",positions],["Focus",targets]]) {
-    tracks.push(new THREE.VectorKeyframeTrack(name+".position",[0,1,2,3],
-      points.flatMap(point=>point.toArray()),THREE.InterpolateSmooth));
+    tracks.push(new THREE.VectorKeyframeTrack(name+".position",times,points.flatMap(point=>point.toArray())));
   }
   const mixer=new THREE.AnimationMixer(root);
-  const action=mixer.clipAction(new THREE.AnimationClip("CameraAction",3,tracks));
+  const action=mixer.clipAction(new THREE.AnimationClip("CameraAction",length,tracks));
   action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();action.paused=true;
-  return { rig,aim,eyes,sample(t){action.time=t;mixer.update(0);} };
+  return {rig,aim,eyes,sample(t){
+    action.time=t;mixer.update(0);
+    // Pull out a little while crossing the jacket so the viewer sees the
+    // path to the next pin. Both close-ups keep their precise framing.
+    const from=Math.floor(t);
+    return from>0 && from<length ? Math.sin(Math.PI*(t-from))**2*travel[from] : 0;
+  }};
 }
 
 export function mountStudio(canvas) {
@@ -75,6 +107,9 @@ export function mountStudio(canvas) {
   const lastGaze=new THREE.Vector2(), desiredGaze=new THREE.Vector2(), projectedEye=vec();
   const tmp=vec(),center=vec(), orbitEuler=new THREE.Euler(0,0,0,"YXZ"), orbitQuat=new THREE.Quaternion();
   const poster=canvas.parentElement.querySelector(".stand-in");
+  const world=canvas.closest(".story-world");
+  const chapters=[...world.querySelectorAll("[data-point]")];
+  const pinLinks=[...world.querySelectorAll(".pin-links a")];
   let mode="story",requestedMode="story", orbit,orbitPromise, relief,timeline,referenceImage;
   let time=0, targetTime=Number(canvas.dataset.studioPosition)||0, previous=0, frame=0,visible=true;
   let hasAuthoritativeProgress=false,hasPointer=false,width=0,height=0;
@@ -96,16 +131,20 @@ export function mountStudio(canvas) {
     const follow=!reduce.matches&&!coarse.matches&&hasPointer;
     let offsetX=0,offsetY=0;
     if(mode==="story"){
-      timeline.sample(clamp(time,0,3));
+      const pullback=timeline.sample(clamp(time,0,chapters.length));
       const intro=1-THREE.MathUtils.smoothstep(time,0,1);
       const frontFov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(basePortraitFov/2))/posterFraction));
-      camera.fov=THREE.MathUtils.lerp(26,frontFov,intro);
+      const mobileScale=Number(canvas.dataset.studioFraming)||1;
+      const detailFov=2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(13))/mobileScale));
+      camera.fov=THREE.MathUtils.lerp(detailFov,frontFov,intro);
       offsetX=posterX*intro;offsetY=posterY*intro;
       const parallax=follow?THREE.MathUtils.degToRad(1.35):0;
       orbitEuler.set(-smoothedMouse.y*parallax,-smoothedMouse.x*parallax,0);
       orbitQuat.setFromEuler(orbitEuler);
       center.copy(timeline.aim.position);
-      tmp.copy(timeline.rig.position).sub(center).applyQuaternion(orbitQuat);
+      tmp.copy(timeline.rig.position).sub(center);
+      tmp.z+=pullback;
+      tmp.applyQuaternion(orbitQuat);
       camera.position.copy(tmp).add(center);camera.lookAt(center);
       projectedEye.copy(timeline.eyes);
     } else {
@@ -144,9 +183,18 @@ export function mountStudio(canvas) {
         posterY=1-2*(box.top+box.height/2-rect.top)/height;
       }
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(width,height,false);requestFrame();
+    const density=Math.min(devicePixelRatio||1,1.7);
+    const resized=canvas.width!==Math.floor(width*density)||canvas.height!==Math.floor(height*density);
+    if(resized){
+      if(renderer.getPixelRatio()!==density)renderer.setPixelRatio(density);
+      renderer.setSize(width,height,false);
+      // Resizing clears the WebGL buffer. Draw into its new size before
+      // paint when a phone goes from the short hero to a full-height shot.
+      if(timeline&&visible&&!document.hidden){cancelAnimationFrame(frame);render(performance.now());return;}
+    }
+    requestFrame();
   }
-  function setTime(value){if(Number.isFinite(value)){targetTime=clamp(value,0,3);requestFrame();}}
+  function setTime(value){if(Number.isFinite(value)){targetTime=clamp(value,0,chapters.length);requestFrame();}}
   canvas.addEventListener("studio:progress",event=>{hasAuthoritativeProgress=true;setTime(event.detail?.position);});
   canvas.addEventListener("studio:focus",event=>{if(!hasAuthoritativeProgress)setTime(event.detail?.index);});
   const shots=Array.from(document.querySelectorAll("[data-studio-shot]"));
@@ -214,13 +262,13 @@ export function mountStudio(canvas) {
       if(!mesh.isMesh)return;
       for(const material of Array.isArray(mesh.material)?mesh.material:[mesh.material]){
         material.toneMapped=false;
-        if(material.map){
+        if(mesh.name==="PortraitRelief" && material.map){
           installEyeTracking(material,gaze);
           referenceImage??=material.map.image;
         }
       }
     });
-    timeline=cameraTimeline(relief);scene.add(relief);lights.visible=false;
+    timeline=cameraTimeline(relief,chapters,pinLinks,poster);scene.add(relief);lights.visible=false;
     time=targetTime;resize();
   },undefined,()=>canvas.dispatchEvent(new CustomEvent("studio:error",{bubbles:true})));
 }

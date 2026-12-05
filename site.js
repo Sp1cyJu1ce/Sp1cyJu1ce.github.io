@@ -13,32 +13,56 @@
   const rail = world.querySelector(".story-rail");
   const pinLinks = world.querySelector(".pin-links");
   const poster = scene.querySelector(".stand-in");
+  const chapterColors = {
+    thesis: "#c2c8f4", "food-waste": "#dce7a7", "caltech-research": "#c8c2ed",
+    vicgov: "#ffbd9a", liquid: "#b9dfc5"
+  };
+  // Keep the hot spots, fallback close-ups, and background colours in chapter order.
+  const colors = ["#c2b6f1", ...stops.map(stop => stop.dataset.wash || chapterColors[stop.id])];
+  const anchors = [[.5, .5], ...stops.map(stop => {
+    const pin = [...pinLinks.children].find(link => link.hash === "#" + stop.id);
+    return [Number(pin.dataset.x), Number(pin.dataset.y)];
+  })];
   function positionPins() {
-    const bounds = scene.getBoundingClientRect();
-    const art = poster.getBoundingClientRect();
+    // Use the portrait's layout box. Its bounding rectangle also includes
+    // the previous chapter's zoom when returning to the top without WebGL.
+    const width = poster.offsetWidth;
+    const left = poster.offsetLeft - width / 2;
     for (const link of pinLinks.children) {
-      link.style.left = (art.x - bounds.x + art.width * Number(link.dataset.x)) + "px";
-      link.style.top = (art.y - bounds.y + art.height * Number(link.dataset.y)) + "px";
-      link.style.setProperty("--target", Math.max(37, Math.min(90, art.width * .10)) + "px");
+      link.style.left = (left + width * Number(link.dataset.x)) + "px";
+      link.style.top = (poster.offsetTop + poster.offsetHeight * Number(link.dataset.y)) + "px";
+      link.style.setProperty("--target", Math.max(37, Math.min(90, width * .10)) + "px");
     }
   }
   const buttons = [...rail.querySelectorAll("a")];
-  const nav = [...header.querySelectorAll("nav a")];
-  const work = document.getElementById("work");
-  const about = document.getElementById("about");
+  const sectionLinks = [...header.querySelectorAll('nav a[href^="#"]')].map(link => ({
+    link, section: document.getElementById(link.hash.slice(1))
+  })).filter(item => item.section);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = matchMedia("(max-width: 670px)");
-  const colors = ["#c2b6f1","#c2c8f4","#ffbd9a","#b9dfc5"];
   const clamp = value => Math.max(0, Math.min(value, 1));
   let geometry, frame = 0, lastShot = -1;
 
   function measure() {
     positionPins();
+    const inner = world.querySelector(".studio-sticky").offsetHeight;
+    const mastHeight = header.offsetHeight;
     geometry = {
       tops: stops.map(el => el.getBoundingClientRect().top + scrollY + el.offsetHeight * 0.32),
-      work: work.getBoundingClientRect().top + scrollY,
-      about: about.getBoundingClientRect().top + scrollY,
-      inner: world.querySelector(".studio-sticky").offsetHeight
+      end: world.getBoundingClientRect().bottom + scrollY,
+      sections: sectionLinks.map(item => ({
+        link: item.link, top: item.section.getBoundingClientRect().top + scrollY
+      })).sort((a,b) => a.top - b.top),
+      inner,
+      mobileFrames: [{lift:0, scale:1}, ...stops.map(stop => {
+        const cardTop = inner - parseFloat(getComputedStyle(stop).paddingBottom) - stop.querySelector(".story-copy").offsetHeight;
+        // Centre a pin in the space between the sticky mast and its chapter
+        // card, pulling back when long copy leaves less than a pin's height.
+        return {
+          lift:(mastHeight + cardTop - inner) / 2,
+          scale:Math.max(.55, Math.min(1, (cardTop - mastHeight - 20) / (inner * .42)))
+        };
+      })]
     };
     schedule();
   }
@@ -91,28 +115,34 @@
     world.style.setProperty("--poster-shift", (reduce.matches ? 0 : -42 * entering) + "px");
     world.style.setProperty("--caption-opacity", (1 - clamp(y / (height * .23))).toFixed(3));
     world.style.setProperty("--scene-shift", (narrow.matches ? 0 : -21 * storyProgress).toFixed(3) + "%");
-    world.style.setProperty("--mobile-lift", (narrow.matches ? -10 * storyProgress : 0).toFixed(3) + "svh");
-    if (lastShot !== shot) {
+    const frameA=geometry.mobileFrames[first], frameB=geometry.mobileFrames[Math.min(first+1, stops.length)];
+    const lift=narrow.matches ? frameA.lift + (frameB.lift-frameA.lift)*mix : 0;
+    const scale=narrow.matches ? frameA.scale + (frameB.scale-frameA.scale)*mix : 1;
+    world.style.setProperty("--mobile-lift", lift.toFixed(2) + "px");
+    if (lastShot !== shot || canvas.dataset.studioFraming !== scale.toFixed(3)) {
+      canvas.dataset.studioFraming = scale.toFixed(3);
       canvas.dataset.studioPosition = String(shot);
       canvas.dispatchEvent(new CustomEvent("studio:progress", {detail:{position:shot}}));
       lastShot = shot;
     }
     if (scene.classList.contains("unavailable")) {
-      const anchors = [[.50,.5],[.282,.525],[.688,.489],[.66,.618]];
       const next = anchors[Math.min(first + 1, anchors.length - 1)];
       const x = anchors[first][0] + (next[0] - anchors[first][0]) * mix;
       const yy = anchors[first][1] + (next[1] - anchors[first][1]) * mix;
-      scene.style.setProperty("--fallback-scale", (1 + 1.9 * storyProgress).toFixed(3));
-      scene.style.setProperty("--fallback-x", ((.5 - x) * 160) + "%");
-      scene.style.setProperty("--fallback-y", ((.5 - yy) * 160) + "%");
+      const magnification = (1 + 1.9 * storyProgress) * scale;
+      scene.style.setProperty("--fallback-scale", magnification.toFixed(3));
+      scene.style.setProperty("--fallback-x", ((.5 - x) * magnification * 100) + "%");
+      scene.style.setProperty("--fallback-y", ((.5 - yy) * magnification * 100) + "%");
     }
     const active = Math.round(shot);
     buttons.forEach((btn, index) => setCurrent(btn, index === active, "step"));
-    pinLinks.hidden = y > height * .08 || world.classList.contains("orbiting");
-    rail.hidden = y < height * .47 || y > geometry.work - height * .5;
+    const hidePins = y > height * .08 || world.classList.contains("orbiting");
+    if (!hidePins) positionPins();
+    pinLinks.hidden = hidePins;
+    rail.hidden = y < height * .47 || y > geometry.end - height * .5;
     header.classList.toggle("pinned", y > 75);
-    const section = y + height * .4 >= geometry.about ? 2 : y + height * .4 >= geometry.work ? 1 : y > height * .45 ? 0 : -1;
-    nav.forEach((item, index) => setCurrent(item, section === index, "location"));
+    const activeSection = geometry.sections.filter(item => item.top <= y + height * .52).at(-1);
+    for (const item of sectionLinks) setCurrent(item.link, item.link === activeSection?.link, "location");
   }
 
   function setCurrent(node, active, value) {
@@ -161,8 +191,16 @@
   canvas.addEventListener("webglcontextlost", showPoster);
   function openDeepLink() {
     const raw = location.hash.slice(1);
-    const match = raw && document.getElementById(raw);
-    if (match instanceof HTMLDetailsElement) match.open = true;
+    const match = document.getElementById(raw);
+    if (!match) return;
+    let expanded = false;
+    for (let item = match; item; item = item.parentElement) {
+      if (item instanceof HTMLDetailsElement && !item.open) {
+        item.open = true;
+        expanded = true;
+      }
+    }
+    if (expanded) match.scrollIntoView({behavior:"instant", block:"start"});
   }
   window.addEventListener("scroll",schedule,{passive:true});
   window.addEventListener("resize",measure);
@@ -171,7 +209,13 @@
   reduce.addEventListener("change",schedule);
   poster.addEventListener("load", measure);
   document.fonts?.ready.then(measure);
-  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(world);
+  if ("ResizeObserver" in window) {
+    const layout = new ResizeObserver(measure);
+    layout.observe(world);
+    layout.observe(document.body);
+    new ResizeObserver(positionPins).observe(poster);
+  }
+  document.addEventListener("toggle", measure, true);
   openDeepLink();
   measure();
 })();

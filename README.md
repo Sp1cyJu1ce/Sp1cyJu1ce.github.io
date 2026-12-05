@@ -2,7 +2,7 @@
 
 [Open the portfolio](https://sp1cyju1ce.github.io/)
 
-Scrolling moves the camera from Mohit’s portrait to the chip, award rosette and oscilloscope pinned to his jacket. The pins also link directly to their stories. “Turn the sculpt” opens a separate, fully modeled version that can be rotated with a pointer or arrow keys. Home resets the view and Escape returns to the portrait.
+Scrolling moves the camera from Mohit’s portrait to five pins. The apple core introduces his food-waste project, the radio dish his Caltech pulsar research, the chip his thesis, the rosette the VicGov win, and the oscilloscope his Moku tutorial. Each jacket pin links directly to its chapter. “Turn the sculpt” opens a separate, fully modeled version that can be rotated with a pointer or arrow keys. Home resets the view and Escape returns to the portrait.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ Serve this directory over HTTP with `python -m http.server 8000`, then open loca
 
 - `index.html` contains the stories, experience and award entries, and project index. The project articles and illustrated notebook live under `work/`.
 - `site.js` maps the story anchors to the camera timeline. `scene/studio.js` renders the scene, gaze response and camera moves. The Three.js library and loader are self-hosted in `scene/vendor/`.
-- `scene/portrait.webp` is the first paint and static fallback. It also supplies the color texture for the depth-relief model. `scene/portrait-relief.glb` contains the front surface, camera and named focus points. `tools/build_portrait_relief.py` builds the relief offline. `scene/model.js` defines the separate all-angle sculpt.
+- `scene/portrait.webp` supplies the texture for the depth-relief model. The static fallback layers `scene/jacket-pins.webp` over it. `scene/portrait-relief.glb` contains the front surface, pins, camera and named focus points. `tools/build_portrait_relief.py` builds the relief offline. After editing the two enamel designs in `scene/jacket-pins.js`, run `python tools/attach_jacket_pins.py` from the site root to update the GLB and fallback overlay. The orbit sculpt uses the same designs.
 - The sunset portrait, FPGA board, hackathon images and project figures are in `assets/work/`. To add more photographs to an experience, place image files here and add their relative paths, alt text and optional captions to the corresponding entries in `photos.js`.
 - `tour.html` preserves links to the previous career tour and points them to the matching homepage chapters.
 

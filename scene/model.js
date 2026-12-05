@@ -1,4 +1,5 @@
 import * as THREE from "./vendor/three.module.min.js";
+import { jacketPins } from "./jacket-pins.js";
 
 const TAU = Math.PI * 2;
 const PI = Math.PI;
@@ -521,6 +522,15 @@ function badges(head,body) {
     oval(instrument,"Instrument knob",copper,[.124,y,.059],[.023,.023,.009]);
     strand(instrument,"Knob index",black,[[.124,y,.069],[.129,y+.011,.069]],.0026,1,false,3);
   }
+  const extraPins = jacketPins.map((design, i) => {
+    const pin = design.create();
+    const [x, y, scale] = i === 0 ? [-.61,.57,.0035] : [.63,.20,.00355];
+    pin.position.set(x, y, fabricFront(x,y)+.090);
+    pin.scale.setScalar(scale);
+    pin.rotation.set(-.06, x < 0 ? -.24 : .26, design.tilt[2]);
+    body.add(pin);
+    return pin;
+  });
   const atom=group("Atom sticker",head);
   atom.position.set(.424,.591,front(.424,.591)+.009);atom.rotation.set(-.06,.55,.08);
   enamel(atom,"Atom die cut",flower(.094,6,.12),enamelWhite,0,.003,.003);
@@ -533,7 +543,7 @@ function badges(head,body) {
     strand(atom,"Electron orbit",black,orbit,.004,1,false,30);
   }
   oval(atom,"Nucleus",orange,[0,0,.013],[.017,.017,.005]);
-  return [circuit,award,instrument];
+  return [circuit,award,instrument,...extraPins];
 }
 
 // Reproject the studio illustration onto the shaped face. Sampling in skull

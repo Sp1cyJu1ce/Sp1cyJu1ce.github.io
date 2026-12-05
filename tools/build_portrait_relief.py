@@ -1,6 +1,6 @@
 """Rebuild the camera-projected portrait locally.
 
-Requires Python 3, Pillow, NumPy, SciPy and ONNX Runtime. Supply the public
+Requires Python 3, Pillow, NumPy, SciPy, ONNX Runtime and Node.js. Supply the public
 onnx/model.onnx from onnx-community/depth-anything-v2-small, revision
 4472b7362082ad9968fee890ca0f1e5aca36b93d (Depth Anything V2 Small, Apache 2.0).
 No network requests are made. Run from the site root:
@@ -21,6 +21,7 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image
 from scipy import ndimage
+from attach_jacket_pins import attach as attach_jacket_pins
 
 
 HEIGHT = 3.2
@@ -217,7 +218,9 @@ def main():
     image = Image.open(args.portrait).convert("RGBA")
     depth, distance = estimate_relief(image, args.model)
     surface = create_surface(depth, distance)
-    write_glb(args.portrait.with_name("portrait-relief.glb"), args.portrait, depth, surface)
+    output = args.portrait.with_name("portrait-relief.glb")
+    write_glb(output, args.portrait, depth, surface)
+    attach_jacket_pins(output)
 
 
 if __name__ == "__main__":
