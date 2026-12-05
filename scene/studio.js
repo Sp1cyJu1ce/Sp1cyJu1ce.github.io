@@ -8,7 +8,7 @@ const clamp = THREE.MathUtils.clamp;
 const vec = (x=0,y=0,z=0) => new THREE.Vector3(x,y,z);
 const basePortraitFov = THREE.MathUtils.radToDeg(2*Math.atan(1.6/8));
 const jacketShots = {
-  "focus-1": {node:"DecoderFocus", offset:[-.275,.08,2.43]},
+  "focus-1": {node:"DecoderFocus", offset:[-.16,.08,1.64]},
   "focus-2": {node:"VicGovFocus", offset:[.32,.13,2.42]},
   "focus-3": {node:"MokuFocus", offset:[.26,-.07,2.32]},
   "focus-4": {node:"FoodWasteFocus", offset:[-.16,.09,1.90]},

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#c2b6f1">
-  <meta name="description" content="Mohit Garg’s project notebook. A dining-hall food waste experiment, pulsar research with Caltech and UWM, FPGA decoders, and a winning VicGov Hackathon pitch.">
+  <meta name="description" content="Mohit Garg’s work at the University of Melbourne’s IBM Quantum Hub, a dining-hall food waste project that continues today, pulsar research and engineering projects.">
   <meta property="og:title" content="Mohit Garg · A personal portfolio">
   <meta property="og:description" content="Quantum hardware, machine learning and a few good stories. Scroll through Mohit’s 3D portrait and project notebook.">
   <meta property="og:type" content="website">
@@ -38,9 +38,9 @@
           <img class="stand-in pin-overlay" src="./scene/jacket-pins.webp" width="1180" height="1291" alt="" aria-hidden="true">
           <canvas data-career-scene role="img" aria-label="Interactive sculpt of Mohit. In orbit mode, drag or use the arrow keys to turn the model, Home to reset and Escape to return."></canvas>
             <nav class="pin-links" hidden aria-label="Story pins on the jacket">
+              <a href="#thesis" data-x=".283" data-y=".527" aria-label="Explore the IBM Quantum Hub chip pin"><span>IBM Quantum Hub</span></a>
               <a href="#food-waste" data-x=".29746" data-y=".63129" aria-label="Explore the food waste apple-core pin"><span>Food waste</span></a>
               <a href="#caltech-research" data-x=".64153" data-y=".72889" aria-label="Explore the Caltech radio dish pin"><span>Caltech pulsars</span></a>
-              <a href="#thesis" data-x=".283" data-y=".527" aria-label="Explore the FPGA pin"><span>FPGA thesis</span></a>
               <a href="#vicgov" data-x=".69" data-y=".489" aria-label="Explore the award rosette"><span>VicGov win</span></a>
               <a href="#liquid" data-x=".657" data-y=".620" aria-label="Explore the oscilloscope pin"><span>Moku tutorial</span></a>
             </nav>
@@ -59,10 +59,17 @@
         </div>
       </section>
       <div class="story-section" id="story" aria-label="Five stories from my jacket">
+        <section class="story-stop decoder-stop" id="thesis" data-point="focus-1" aria-labelledby="s1">
+          <div class="story-copy"><p class="dateline"><span class="key chip-key" aria-hidden="true"></span>University of Melbourne · Quantum error correction</p>
+            <h2 id="s1">At the IBM <br><i>Quantum Hub.</i></h2>
+            <p>I joined the Hub as a research assistant after my master’s thesis. I’d built two neural decoders for the FPGA on my desk and tested their predictions against measurements from IBM quantum hardware.</p>
+            <a class="ink-link" href="./work/thesis.html">See the decoders on my bench</a>
+          </div>
+        </section>
         <section class="story-stop" id="food-waste" data-point="focus-4" data-wash="#d9e7b5" aria-labelledby="food-story-title">
           <div class="story-copy"><p class="dateline"><span class="key apple-key" aria-hidden="true"></span>Food waste · Georgia Tech</p>
             <h2 id="food-story-title">A week above<br><i>the dining-hall bin.</i></h2>
-            <p>Ivan Zou and I wanted to know which foods students kept throwing away. We hung a camera over the bin, labelled 116 frames by hand and trained a model to pick out the leftovers.</p>
+            <p>Ivan Zou and I hung a camera over a dining-hall bin to see which foods students threw away. Ivan carried the work forward with Raccoon Eyes. Today, Georgia State’s dining team uses its data to adjust portion sizes.</p>
             <a class="ink-link" href="./work/food-waste.html">See what the camera saw</a>
           </div>
         </section>
@@ -71,13 +78,6 @@
             <h2 id="caltech-story-title">Is that the<br><i>same pulsar?</i></h2>
             <p>A bright spot on a radio map can sit close to a known pulsar by chance. I overlaid catalogue positions on ASKAP images to see which matches held up when I looked more closely.</p>
             <a class="ink-link" href="./work/caltech.html">See the radio maps and my talk</a>
-          </div>
-        </section>
-        <section class="story-stop decoder-stop" id="thesis" data-point="focus-1" aria-labelledby="s1">
-          <div class="story-copy"><p class="dateline"><span class="key chip-key" aria-hidden="true"></span>University of Melbourne · 2026</p>
-            <h2 id="s1">A quantum problem,<br><i>one little chip.</i></h2>
-            <p>For my master’s thesis, I got two neural decoders running on the FPGA on my desk. The hard part was figuring out which pieces of the calculation could share the same hardware.</p>
-            <a class="ink-link" href="./work/thesis.html">Inside the thesis</a>
           </div>
         </section>
         <section class="story-stop award-stop" id="vicgov" data-point="focus-2" aria-labelledby="s2">
@@ -95,7 +95,7 @@
           </div>
         </section>
       </div>
-      <nav class="story-rail" hidden aria-label="Jump to a story"><a href="#overview" aria-label="Portrait"></a><a href="#food-waste" aria-label="Food waste"></a><a href="#caltech-research" aria-label="Caltech pulsar research"></a><a href="#thesis" aria-label="Thesis"></a><a href="#vicgov" aria-label="VicGov Hackathon"></a><a href="#liquid" aria-label="Liquid Instruments"></a></nav>
+      <nav class="story-rail" hidden aria-label="Jump to a story"><a href="#overview" aria-label="Portrait"></a><a href="#thesis" aria-label="IBM Quantum Hub"></a><a href="#food-waste" aria-label="Food waste"></a><a href="#caltech-research" aria-label="Caltech pulsar research"></a><a href="#vicgov" aria-label="VicGov Hackathon"></a><a href="#liquid" aria-label="Liquid Instruments"></a></nav>
     </div>
     <section class="work paper" id="work" aria-labelledby="work-title">
       <div class="page-width">
@@ -106,7 +106,7 @@
               <figure class="camera-print"><img src="./assets/work/waste-camera.webp" width="664" height="749" loading="lazy" alt="Our camera mounted above the dining-hall bin."><figcaption>Our bin camera</figcaption></figure>
               <figure class="mask-print"><img src="./assets/work/waste-prediction.webp" width="395" height="271" loading="lazy" alt="The model’s coloured masks over rice and vegetables in the bin."><figcaption>A prediction</figcaption></figure>
             </div>
-            <div class="project-caption"><h3 id="food-feature-title">Counting food waste</h3><p>A dining-hall camera and nine kinds of leftovers.</p></div>
+            <div class="project-caption"><h3 id="food-feature-title">Counting food waste</h3><p>We started with one camera and nine kinds of leftovers. The work continues today through Raccoon Eyes.</p></div>
           </a>
           <a class="project-note policy-note" href="./work/vicgov.html">
             <img src="./assets/work/vicgov-team.webp" width="1400" height="901" loading="lazy" alt="VicGov Hackathon winners with their medals.">
@@ -121,6 +121,7 @@
           <summary id="index-title">More projects</summary>
           <nav aria-label="More projects"><ul>
             <li><a href="./work/notebook.html#posedge">Posedge <small>Hands-on FPGA course</small></a></li>
+            <li><a id="ares" href="./work/notebook.html#ares">ARES Rocketry <small>Radio receiver experiments</small></a></li>
             <li><a href="./work/palabrar.html">Palabrar <small>Spanish vocabulary</small></a></li>
             <li><a href="./work/notebook.html#booty-dash">Booty Dash <small>Motion-controlled pirate runner</small></a></li>
             <li><a href="./work/whenever.html">Whenever <small>Making plans nearby</small></a></li>
@@ -137,40 +138,37 @@
         <h2 id="exp-title">Work &amp;<br><i>research.</i></h2>
         <div class="entries">
           <div class="exp-list">
-        <details id="caltech"><summary><span><b>Caltech GROWTH SURF</b><small>Summer undergraduate research fellow</small></span><span class="time">Summer 2020</span></summary><div>
-          <p>I matched the positions of known pulsars to bright spots in ASKAP radio maps. Looking at the individual images helped me decide which matches were worth a closer look.</p>
-          <figure class="entry-photo portrait-print"><img src="./assets/work/caltech-fellow.webp" width="278" height="220" loading="lazy" alt="Mohit in the portrait published with his GROWTH fellowship profile."><figcaption>My photo on the <a href="https://www.growth.caltech.edu/internship-students.html">GROWTH student roster</a>.</figcaption></figure>
-          <a class="ink-link" href="./work/caltech.html">See the maps and my talk</a></div></details>
-        <details id="ibm"><summary><span><b>IBM Quantum Hub, University of Melbourne</b><small>Research assistant</small></span><span class="time">From Nov 2026</span></summary><div>
-          <p>I joined the Hub as a research assistant after my master’s thesis. From March to November I worked on getting neural decoders to run on an FPGA, then compared how often the different decoders failed on measurements from IBM quantum hardware.</p>
-          <figure class="entry-photo"><img src="./assets/work/arty-chip-detail.webp" width="1136" height="1150" loading="lazy" alt="Close-up of the square Artix-7 100T FPGA and the memory chip mounted beside it on the Arty board."><figcaption>The chip I later used for my thesis, photographed in October 2025.</figcaption></figure>
-          <a class="ink-link" href="./work/thesis.html">Inside the thesis</a></div></details>
-        <details id="moku-role"><summary><span><b>Liquid Instruments</b><small>FPGA and machine learning intern</small></span><span class="time">Oct – Dec 2025</span></summary><div>
-          <p>I wrote a Fourier tutorial for Moku and tested its Python API. To check the model on the instrument, I added noise to the input and watched what came out on the oscilloscope.</p>
-          <figure class="entry-photo"><img src="./assets/work/moku-oscilloscope.webp" loading="lazy" alt="The Moku display shows pulse-shaped peaks and a noisy waveform on its oscilloscope channels."><figcaption>The oscilloscope view from my Moku tutorial.</figcaption></figure>
-          <a class="ink-link" href="./work/moku.html">Open the experiment</a></div></details>
+            <details id="ibm"><summary><span><b>IBM Quantum Hub, University of Melbourne</b><small>Research assistant</small></span><span class="time">From Nov 2026</span></summary><div>
+              <p>I joined the Hub as a research assistant after my master’s thesis. From March to November I worked on getting neural decoders to run on an FPGA, then compared how often the different decoders failed on measurements from IBM quantum hardware.</p>
+              <figure class="entry-photo"><img src="./assets/work/arty-chip-detail.webp" width="1136" height="1150" loading="lazy" alt="Close-up of the square Artix-7 100T FPGA and the memory chip mounted beside it on the Arty board."><figcaption>The chip I later used for my thesis, photographed in October 2025.</figcaption></figure>
+              <a class="ink-link" href="./work/thesis.html">Inside the thesis</a></div></details>
+            <details id="moku-role"><summary><span><b>Liquid Instruments</b><small>FPGA and machine learning intern</small></span><span class="time">Oct – Dec 2025</span></summary><div>
+              <p>I wrote a Fourier tutorial for Moku and tested its Python API. To check the model on the instrument, I added noise to the input and watched what came out on the oscilloscope.</p>
+              <figure class="entry-photo"><img src="./assets/work/moku-oscilloscope.webp" loading="lazy" alt="The Moku display shows pulse-shaped peaks and a noisy waveform on its oscilloscope channels."><figcaption>The oscilloscope view from my Moku tutorial.</figcaption></figure>
+              <a class="ink-link" href="./work/moku.html">Open the experiment</a></div></details>
+            <details id="nyu"><summary><span><b>NYU Abu Dhabi</b><small>Research associate</small></span><span class="time">Dec 2024 – Mar 2025</span></summary><div>
+              <p>I tested whether coding assistants repeated known mistakes in Python data-science libraries. I tried asking for the same thing in different ways, then checked the code each answer produced.</p>
+              <figure class="entry-photo"><img src="./assets/work/nyu-prompt-worksheet.webp" loading="lazy" alt="Three Python prompts from the January research worksheet."><figcaption>Three prompts from my January 2025 worksheet, retypeset for the page.</figcaption></figure>
+              <a class="ink-link" href="./work/nyu.html">Read the prompts</a></div></details>
           </div>
-          <details class="more-group"><summary>More experience</summary>
+          <details class="more-group"><summary>Earlier experience</summary>
             <div class="exp-list">
-        <details id="docksys"><summary><span><b>Docksys</b><small>Co-founder and CTO</small></span><span class="time">Mar 2022 – Aug 2023</span></summary><div>
-          <p>We built a document wallet for trucking companies. I wrote the recogniser that sorted incoming paperwork and the API that put it in a driver’s hands.</p>
-          <figure class="entry-photo"><img src="./assets/work/docksys-mobile.webp" loading="lazy" alt="The Dock mobile prototype showing insurance, permits, registration and agreements."><figcaption>An early Docksys screen from August 2022, when we called it Dock.</figcaption></figure>
-          <a class="ink-link" href="./work/docksys.html">See the prototype</a></div></details>
-        <details id="nyu"><summary><span><b>NYU Abu Dhabi</b><small>Research associate</small></span><span class="time">Dec 2024 – Mar 2025</span></summary><div>
-          <p>I tested whether coding assistants repeated known mistakes in Python data-science libraries. I tried asking for the same thing in different ways, then checked the code each answer produced.</p>
-          <figure class="entry-photo"><img src="./assets/work/nyu-prompt-worksheet.webp" loading="lazy" alt="Three Python prompts from the January research worksheet."><figcaption>Three prompts from my January 2025 worksheet, retypeset for the page.</figcaption></figure>
-          <a class="ink-link" href="./work/nyu.html">Read the prompts</a></div></details>
-        <details id="uwm"><summary><span><b>University of Wisconsin–Milwaukee</b><small>Undergraduate physics research</small></span><span class="time">Mar – Aug 2020</span></summary><div>
-          <p>With Sarah Vigeland, I studied the statistics behind pulsar timing. I wrote a guide that walks through one problem by hand, starting with 64 noisy measurements and a spectral line buried in them.</p>
-          <figure class="entry-photo"><img src="./assets/work/uwm-spectrum.webp" loading="lazy" alt="The 64-channel spectrum and three trial line profiles from the UWM notebook."><figcaption>My simulated spectrum and trial profiles, replotted from the notebook data.</figcaption></figure>
-          <a class="ink-link" href="./work/uwm.html">Read the notebook story</a></div></details>
-        <details id="vulkanai"><summary><span><b>VulkanAI</b><small>Machine learning engineer</small></span><span class="time">Sep 2023 – Oct 2024</span></summary><div>
-          <p>A pop-up and an article can contain the same words. I worked on teaching our search system to tell which part of the HTML those words came from.</p>
-          <figure class="entry-photo"><img src="./assets/work/vulkan-search.webp" loading="lazy" alt="The original VulkanAI prototype search interface."><figcaption>Our search page, rendered from the December 2023 prototype.</figcaption></figure>
-          <a class="ink-link" href="./work/vulkanai.html">Inside VulkanAI</a></div></details>
-        <details id="ares"><summary><span><b>ARES Rocketry</b><small>Avionics team · Radio receivers</small></span><span class="time">Aug 2025 – Nov 2026</span></summary><div>
-          <p>I worked on radio receivers with the avionics team. In September I put together a parts list for three experiments, from a crystal radio through to a direct-conversion receiver.</p>
-          <figure class="entry-photo"><img src="./assets/work/ares-radio-notes.webp" width="1368" height="554" loading="lazy" alt="Excerpts from the project notes for three radio receiver experiments."><figcaption>From my September 2025 receiver notes.</figcaption></figure></div></details>
+              <details id="vulkanai"><summary><span><b>VulkanAI</b><small>Machine learning engineer</small></span><span class="time">Sep 2023 – Oct 2024</span></summary><div>
+                <p>A pop-up and an article can contain the same words. I worked on teaching our search system to tell which part of the HTML those words came from.</p>
+                <figure class="entry-photo"><img src="./assets/work/vulkan-search.webp" loading="lazy" alt="The original VulkanAI prototype search interface."><figcaption>Our search page, rendered from the December 2023 prototype.</figcaption></figure>
+                <a class="ink-link" href="./work/vulkanai.html">Inside VulkanAI</a></div></details>
+              <details id="docksys"><summary><span><b>Docksys</b><small>Co-founder and CTO</small></span><span class="time">Mar 2022 – Aug 2023</span></summary><div>
+                <p>We built a document wallet for trucking companies. I wrote the recogniser that sorted incoming paperwork and the API that put it in a driver’s hands.</p>
+                <figure class="entry-photo"><img src="./assets/work/docksys-mobile.webp" loading="lazy" alt="The Dock mobile prototype showing insurance, permits, registration and agreements."><figcaption>An early Docksys screen from August 2022, when we called it Dock.</figcaption></figure>
+                <a class="ink-link" href="./work/docksys.html">See the prototype</a></div></details>
+              <details id="caltech"><summary><span><b>Caltech GROWTH SURF</b><small>Summer undergraduate research fellow</small></span><span class="time">Summer 2020</span></summary><div>
+                <p>I matched the positions of known pulsars to bright spots in ASKAP radio maps. Looking at the individual images helped me decide which matches were worth a closer look.</p>
+                <figure class="entry-photo portrait-print"><img src="./assets/work/caltech-fellow.webp" width="278" height="220" loading="lazy" alt="Mohit in the portrait published with his GROWTH fellowship profile."><figcaption>My photo on the <a href="https://www.growth.caltech.edu/internship-students.html">GROWTH student roster</a>.</figcaption></figure>
+                <a class="ink-link" href="./work/caltech.html">See the maps and my talk</a></div></details>
+              <details id="uwm"><summary><span><b>University of Wisconsin–Milwaukee</b><small>Undergraduate physics research</small></span><span class="time">Mar – Aug 2020</span></summary><div>
+                <p>With Sarah Vigeland, I studied the statistics behind pulsar timing. I wrote a guide that walks through one problem by hand, starting with 64 noisy measurements and a spectral line buried in them.</p>
+                <figure class="entry-photo"><img src="./assets/work/uwm-spectrum.webp" loading="lazy" alt="The 64-channel spectrum and three trial line profiles from the UWM notebook."><figcaption>My simulated spectrum and trial profiles, replotted from the notebook data.</figcaption></figure>
+                <a class="ink-link" href="./work/uwm.html">Read the notebook story</a></div></details>
             </div>
           </details>
         </div>

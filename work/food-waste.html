@@ -19,9 +19,9 @@
     <article aria-labelledby="project-title">
       <header class="opening">
         <div>
-          <p class="contextline">Georgia Tech dining halls<span class="rule" aria-hidden="true"></span>2021</p>
+          <p class="contextline">Georgia Tech dining halls<span class="rule" aria-hidden="true"></span>Started in 2021</p>
           <h1 id="project-title">What goes into <em>the bin?</em></h1>
-          <p class="deck">Ivan Zou and I wanted to give campus kitchens a record of the food students left behind. We set up a camera over a dining-hall bin and taught a model to count what it saw.</p>
+          <p class="deck">Ivan Zou and I set up a camera over a dining-hall bin to count the food students left behind. The work is still active today through Raccoon Eyes, which Ivan went on to co-found.</p>
         </div>
         <figure class="cover">
           <div class="picture"><img src="../assets/work/waste-prediction.webp" width="395" height="271" fetchpriority="high" alt="The model has marked rice and vegetables with coloured masks inside a dining-hall waste bin."></div>
@@ -40,6 +40,7 @@
             <li><a href="#camera">A camera above the bin</a></li>
             <li><a href="#count">Counting leftovers</a></li>
             <li><a href="#test">What the trial showed</a></li>
+            <li><a href="#today">How dining halls use it today</a></li>
           </ol>
         </nav>
         <div class="story">
@@ -61,13 +62,18 @@
             <h2>What the trial showed</h2>
             <p>We rotated four groups through training and validation. Each run of the counting model used 87 training images and 29 validation images. It averaged about 39% on our count-agreement measure, which takes into account both the mix of food types and their quantities.</p>
             <p>The segmentation model reached about 40% mean average precision on its test set. That score evaluates detection and segmentation, so the two percentages answer different questions. We saw the segmentation model fit the training images much better than unfamiliar ones.</p>
-            <p>Ivan later continued working on dining-hall food waste with the Raccoon Eyes team. Their system also asked diners why they threw something away, giving the kitchen context our camera alone could never capture.</p>
+          </section>
+          <section id="today">
+            <h2>How dining halls use it today</h2>
+            <p>Ivan, Nathanael Koh and Bruce Tan built Raccoon Eyes to give kitchens another piece of the picture. Alongside the images of leftovers, diners can tell staff why they left something on their plates.</p>
+            <p>At Georgia State, the dining team uses those measurements to adjust portions. In spring 2024, for example, chicken topped its list of wasted foods. That’s the kind of question Ivan and I hoped our first bin camera could answer.</p>
           </section>
           <section class="sources" aria-labelledby="sources-title">
             <h2 id="sources-title">Project sources</h2>
             <div class="source-links">
               <a href="https://github.com/Sp1cyJu1ce/Waste_Detection">My early video-tracking experiments</a>
               <a href="https://coe.gatech.edu/news/2022/12/reducing-food-waste-solving-sponsor-problems-shine-fall-capstone-expo">Georgia Tech on Raccoon Eyes</a>
+              <a href="https://dining.gsu.edu/sustainability-initiatives/">How Georgia State uses Raccoon Eyes</a>
             </div>
           </section>
         </div>
