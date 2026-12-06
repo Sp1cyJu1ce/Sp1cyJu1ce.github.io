@@ -6,41 +6,57 @@
   <meta name="description" content="As a GROWTH SURF fellow, Mohit Garg compared known pulsar positions with total-intensity and circular-polarisation observations from ASKAP.">
   <meta name="theme-color" content="#faf7ed">
   <title>Matching pulsars in ASKAP radio maps · Mohit Garg</title>
+  <link rel="canonical" href="https://sp1cyju1ce.github.io/work/caltech.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Matching pulsars in ASKAP radio maps · Mohit Garg">
+  <meta property="og:description" content="As a GROWTH SURF fellow, Mohit Garg compared known pulsar positions with total-intensity and circular-polarisation observations from ASKAP.">
+  <meta property="og:url" content="https://sp1cyju1ce.github.io/work/caltech.html">
+  <meta property="og:image" content="https://sp1cyju1ce.github.io/assets/previews/caltech.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="“Matching pulsars in radio maps” by Mohit Garg. A radio map around pulsar J0437 showing nearly overlapping catalogue, total-intensity and circular-polarisation positions.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <script defer src="../case-nav.js"></script>
 </head>
 <body data-project="caltech">
   <a class="skip" href="#main">Skip to project</a>
   <header class="sheet masthead">
     <a class="signature" href="../index.html">Mohit Garg</a>
-    <a class="back" href="../index.html#experience"><span class="list-mark" aria-hidden="true"><i></i><i></i><i></i></span>Work &amp; research</a>
+    <a class="back" href="../index.html#research"><span class="list-mark" aria-hidden="true"><i></i><i></i><i></i></span>Research notes</a>
   </header>
   <main class="sheet" id="main">
     <article aria-labelledby="project-title">
       <header class="opening">
         <div>
-          <p class="contextline">Caltech GROWTH SURF<span class="rule" aria-hidden="true"></span>2020</p>
+          <p class="contextline">Caltech GROWTH SURF<span class="rule" aria-hidden="true"></span>Summer 2020</p>
           <h1 id="project-title">Matching pulsars <em>in radio maps</em></h1>
           <p class="deck">A bright spot on a radio map sits near a known pulsar. How close should the two positions be before I call them a match? I spent the summer testing that question with the Rapid ASKAP Continuum Survey.</p>
+          <a class="opening-source" href="https://sfp.caltech.edu/documents/17678/Final_Abstract_Book_for_Posting.pdf#page=27">Read my SURF abstract</a>
         </div>
         <figure class="cover">
           <div class="picture"><img src="../assets/work/caltech-crossmatch.webp" width="625" height="416" fetchpriority="high" alt="A radio map around pulsar J0437 showing nearly overlapping catalogue, total-intensity and circular-polarisation positions."></div>
-          <figcaption>At J0437 the three markers land almost on top of one another. Red is the catalogue position, green is total intensity and blue is circular polarisation. <a href="https://youtu.be/srFkPjJcZ2s?t=430">See the overlay at 7:10.</a></figcaption>
+          <figcaption>At J0437, the red catalogue cross, green total-intensity marker and blue circular-polarisation triangle land almost on top of one another. <a href="https://youtu.be/srFkPjJcZ2s?t=430">See the overlay at 7:10.</a></figcaption>
         </figure>
       </header>
       <dl class="facts">
         <div><dt>Fellowship</dt><dd>GROWTH Summer Undergraduate Research Fellowship</dd></div>
-        <div><dt>When</dt><dd>Summer 2020</dd></div>
+        <div><dt>Candidates to inspect</dt><dd>About 70 in circular polarisation and 177 in total intensity</dd></div>
         <div><dt>Mentors</dt><dd>David Kaplan and Tara Murphy</dd></div>
       </dl>
       <div class="notes">
         <nav class="contents" aria-label="On this page">
-          <p>On this page</p>
-          <ol>
-            <li><a href="#catalogue">Starting from known pulsars</a></li>
-            <li><a href="#offsets">How close is close?</a></li>
-            <li><a href="#results">The shortlist</a></li>
-          </ol>
+          <details open>
+            <summary>On this page</summary>
+            <ol>
+              <li><a href="#catalogue">Starting from known pulsars</a></li>
+              <li><a href="#offsets">How close is close?</a></li>
+              <li><a href="#results">The shortlist</a></li>
+              <li><a href="#sources-title">Talk and abstract</a></li>
+            </ol>
+          </details>
         </nav>
         <div class="story">
           <section id="catalogue">
@@ -59,13 +75,30 @@
           <section id="results">
             <h2>The shortlist</h2>
             <p>By the time I gave my talk, about 70 circular-polarisation matches and 177 total-intensity matches to known pulsars were inside my distance limits. That was my shortlist. I was still comparing catalogues and checking the images to decide which associations to keep.</p>
-            <figure class="supplement">
-              <a href="../assets/work/caltech-source-checks.webp" aria-label="Open the three radio-source cutouts at full resolution"><img src="../assets/work/caltech-source-checks.webp" width="1479" height="322" loading="lazy" decoding="async" alt="Radio cutouts of J1833, J1901 and J1726. The catalogue position and survey markers coincide in the first example and separate progressively in the next two."></a>
-              <figcaption>Read these left to right. The markers meet on J1833, begin to separate on J1901 and land visibly apart on J1726.</figcaption>
-            </figure>
+            <fieldset class="map-reader">
+              <legend>Compare the catalogue and survey positions</legend>
+              <div class="figure-options">
+                <label><input type="radio" name="radio-source" id="select-j1833" aria-controls="map-j1833" checked> J1833</label>
+                <label><input type="radio" name="radio-source" id="select-j1901" aria-controls="map-j1901"> J1901</label>
+                <label><input type="radio" name="radio-source" id="select-j1726" aria-controls="map-j1726"> J1726</label>
+              </div>
+              <figure class="map-panel" id="map-j1833">
+                <img src="../assets/work/caltech-source-checks.webp" width="1479" height="322" loading="lazy" decoding="async" alt="The red cross, green marker and blue triangle coincide at the centre of the bright source in J1833.">
+                <figcaption><b>J1833</b> All three positions agree at the bright centre of this source.</figcaption>
+              </figure>
+              <figure class="map-panel" id="map-j1901">
+                <img src="../assets/work/caltech-source-checks.webp" width="1479" height="322" loading="lazy" decoding="async" alt="The red cross sits just above the overlapping green and blue survey markers in J1901.">
+                <figcaption><b>J1901</b> The catalogue cross sits just above the two survey measurements.</figcaption>
+              </figure>
+              <figure class="map-panel" id="map-j1726">
+                <img src="../assets/work/caltech-source-checks.webp" width="1479" height="322" loading="lazy" decoding="async" alt="The red catalogue cross is visibly to the right of the survey markers in J1726.">
+                <figcaption><b>J1726</b> Here the catalogue cross falls to the right of the bright patch. This is the kind of offset I wanted to inspect.</figcaption>
+              </figure>
+              <a class="original-figure" href="../assets/work/caltech-source-checks.webp">Open the original three-panel figure</a>
+            </fieldset>
           </section>
           <section class="sources" aria-labelledby="sources-title">
-            <h2 id="sources-title">Project sources</h2>
+            <h2 id="sources-title">Talk and abstract</h2>
             <div class="source-links">
               <a href="https://youtu.be/srFkPjJcZ2s">Watch my research talk</a>
               <a href="https://sfp.caltech.edu/documents/17678/Final_Abstract_Book_for_Posting.pdf#page=27">Read my Caltech SURF abstract</a>
@@ -76,7 +109,7 @@
     </article>
   </main>
   <footer class="sheet colophon">
-    <a href="../index.html#experience" class="signature" aria-label="Mohit Garg, back to work and research">Mohit Garg</a>
+    <a href="../index.html#research" class="signature" aria-label="Mohit Garg, back to research notes">Mohit Garg</a>
     <a href="./uwm.html">More pulsar research at Wisconsin–Milwaukee</a>
   </footer>
 </body>

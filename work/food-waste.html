@@ -6,8 +6,20 @@
   <meta name="description" content="Mohit Garg and Ivan Zou used a camera above a Georgia Tech dining-hall bin to study which foods people threw away.">
   <meta name="theme-color" content="#faf7ed">
   <title>Counting dining-hall food waste · Mohit Garg</title>
+  <link rel="canonical" href="https://sp1cyju1ce.github.io/work/food-waste.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Counting dining-hall food waste · Mohit Garg">
+  <meta property="og:description" content="Mohit Garg and Ivan Zou used a camera above a Georgia Tech dining-hall bin to study which foods people threw away.">
+  <meta property="og:url" content="https://sp1cyju1ce.github.io/work/food-waste.html">
+  <meta property="og:image" content="https://sp1cyju1ce.github.io/assets/previews/food-waste.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="“What goes into the bin?” by Mohit Garg. The model has marked rice and vegetables with coloured masks inside a dining-hall waste bin.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <script defer src="../case-nav.js"></script>
 </head>
 <body data-project="food-waste">
   <a class="skip" href="#main">Skip to project</a>
@@ -22,10 +34,25 @@
           <p class="contextline">Georgia Tech dining halls<span class="rule" aria-hidden="true"></span>Started in 2021</p>
           <h1 id="project-title">What goes into <em>the bin?</em></h1>
           <p class="deck">Ivan Zou and I set up a camera over a dining-hall bin to count the food students left behind. The work is still active today through Raccoon Eyes, which Ivan went on to co-found.</p>
+          <a class="opening-source" href="https://dining.gsu.edu/sustainability-initiatives/">See how Georgia State uses the system</a>
         </div>
-        <figure class="cover">
-          <div class="picture"><img src="../assets/work/waste-prediction.webp" width="395" height="271" fetchpriority="high" alt="The model has marked rice and vegetables with coloured masks inside a dining-hall waste bin."></div>
-          <figcaption>Each coloured patch is one of the model’s guesses. Rice is marked in blue near the bottom of this frame from our 2021 report.</figcaption>
+        <figure class="cover bin-cover">
+          <fieldset class="bin-reader">
+            <legend class="reader-label">Compare the dining-hall camera frame and the model’s prediction</legend>
+            <div class="figure-options">
+              <label><input type="radio" name="bin-view" id="select-frame" aria-controls="bin-frame"> Camera frame</label>
+              <label><input type="radio" name="bin-view" id="select-mask" aria-controls="bin-mask" checked> Model prediction</label>
+            </div>
+            <figure class="bin-view" id="bin-frame">
+              <div class="bin-window"><img src="../assets/work/waste-frame-2021.jpg" width="282" height="241" alt="Two plates and loose portions of rice and vegetables in the black dining-hall bin."></div>
+              <figcaption>Camera frame</figcaption>
+            </figure>
+            <figure class="bin-view" id="bin-mask">
+              <div class="bin-window"><img src="../assets/work/waste-mask-2021.jpg" width="312" height="246" fetchpriority="high" alt="The same frame with coloured segmentation masks and confidence scores. A blue rice mask sits below the lower plate."></div>
+              <figcaption>Model prediction</figcaption>
+            </figure>
+          </fieldset>
+          <figcaption>Look just below the lower plate. The model marked the rice in blue. Both views come from Figure 13 of our 2021 report and show the same part of the frame.</figcaption>
         </figure>
       </header>
       <dl class="facts">
@@ -35,23 +62,30 @@
       </dl>
       <div class="notes">
         <nav class="contents" aria-label="On this page">
-          <p>On this page</p>
-          <ol>
-            <li><a href="#camera">A camera above the bin</a></li>
-            <li><a href="#count">Counting leftovers</a></li>
-            <li><a href="#test">What the trial showed</a></li>
-            <li><a href="#today">How dining halls use it today</a></li>
-          </ol>
+          <details open>
+            <summary>On this page</summary>
+            <ol>
+              <li><a href="#camera">A camera above the bin</a></li>
+              <li><a href="#count">Counting leftovers</a></li>
+              <li><a href="#test">What the trial showed</a></li>
+              <li><a href="#today">How dining halls use it today</a></li>
+              <li><a href="#sources-title">Early code and dining-hall reports</a></li>
+            </ol>
+          </details>
         </nav>
         <div class="story">
           <section id="camera">
             <h2>A camera above the bin</h2>
-            <p>Once a plate has been scraped, it’s hard for the kitchen to tell what came back. With permission from Georgia Tech dining staff and campus police, Ivan and I filmed the bin for a week. We picked 116 frames and labelled the food by hand.</p>
-            <p>A frame could include the floor, the rim of the bin and a passing shoe as well as the food. We used a Hough circle transform to locate the bin opening, then blacked out everything outside it before feeding the image to our counting model.</p>
-            <figure class="supplement">
-              <img src="../assets/work/waste-camera.webp" width="664" height="749" loading="lazy" decoding="async" style="width:min(100%, 24rem)" alt="A small overhead camera points down into a yellow waste bin against a tiled dining-hall wall.">
-              <figcaption>Our camera at Georgia Tech is the little black box above the yellow bin. We used this photo in our project presentation.</figcaption>
-            </figure>
+            <div class="field-setup">
+              <div>
+                <p>Once a plate has been scraped, it’s hard for the kitchen to tell what came back. With permission from Georgia Tech dining staff and campus police, Ivan and I filmed the bin for a week. We picked 116 frames and labelled the food by hand.</p>
+                <p>A frame could include the floor, the rim of the bin and a passing shoe as well as the food. We used a Hough circle transform to locate the bin opening, then blacked out everything outside it before feeding the image to our counting model.</p>
+              </div>
+              <figure class="supplement">
+                <a href="../assets/work/waste-camera.webp" aria-label="Open the photograph of our camera setup at full size"><img src="../assets/work/waste-camera.webp" width="664" height="749" loading="lazy" decoding="async" alt="A small overhead camera points down into a yellow waste bin against a tiled dining-hall wall."></a>
+                <figcaption>Our camera is the little black box above the yellow bin. From our Georgia Tech project presentation.</figcaption>
+              </figure>
+            </div>
           </section>
           <section id="count">
             <h2>Counting leftovers</h2>
@@ -69,7 +103,7 @@
             <p>At Georgia State, the dining team uses those measurements to adjust portions. In spring 2024, for example, chicken topped its list of wasted foods. That’s the kind of question Ivan and I hoped our first bin camera could answer.</p>
           </section>
           <section class="sources" aria-labelledby="sources-title">
-            <h2 id="sources-title">Project sources</h2>
+            <h2 id="sources-title">Early code and dining-hall reports</h2>
             <div class="source-links">
               <a href="https://github.com/Sp1cyJu1ce/Waste_Detection">My early video-tracking experiments</a>
               <a href="https://coe.gatech.edu/news/2022/12/reducing-food-waste-solving-sponsor-problems-shine-fall-capstone-expo">Georgia Tech on Raccoon Eyes</a>

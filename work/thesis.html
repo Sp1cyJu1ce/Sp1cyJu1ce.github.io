@@ -5,43 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="I built two neural decoders on a small FPGA to study how quickly a classical processor can interpret errors in a quantum computer.">
   <meta name="theme-color" content="#faf7ed">
-  <title>FPGA neural decoders · Mohit Garg</title>
+  <title>FPGA neural decoders for quantum errors · Mohit Garg</title>
+  <link rel="canonical" href="https://sp1cyju1ce.github.io/work/thesis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FPGA neural decoders for quantum errors · Mohit Garg">
+  <meta property="og:description" content="I built two neural decoders on a small FPGA to study how quickly a classical processor can interpret errors in a quantum computer.">
+  <meta property="og:url" content="https://sp1cyju1ce.github.io/work/thesis.html">
+  <meta property="og:image" content="https://sp1cyju1ce.github.io/assets/previews/thesis.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="“Decoding quantum errors on an FPGA” by Mohit Garg. Powered Arty A7-100T FPGA test board connected to a computer by USB.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <script defer src="../case-nav.js"></script>
   <script src="../photos.js" defer></script>
 </head>
 <body data-project="thesis">
   <a href="#main" class="skip">Skip to project</a>
   <header class="sheet masthead">
     <a class="signature" href="../index.html">Mohit Garg</a>
-    <a class="back" href="../index.html#experience"><span class="list-mark" aria-hidden="true"><i></i><i></i><i></i></span>Work &amp; research</a>
+    <a class="back" href="../index.html#research"><span class="list-mark" aria-hidden="true"><i></i><i></i><i></i></span>Research notes</a>
   </header>
   <main id="main" class="sheet">
     <article aria-labelledby="project-title">
       <header class="opening">
         <div>
-          <p class="contextline">Master’s thesis<span class="rule" aria-hidden="true"></span>2026</p>
+          <p class="contextline">University of Melbourne · Master’s thesis<span class="rule" aria-hidden="true"></span>2026</p>
           <h1 id="project-title">Decoding quantum errors <em>on an FPGA</em></h1>
           <p class="deck">I built two neural decoders on a small FPGA to study how quickly a classical processor can interpret errors in a quantum computer.</p>
+          <a class="opening-source" href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders">Explore the code and board designs</a>
         </div>
         <figure class="cover">
           <div class="picture"><img src="../assets/work/arty-board.webp" width="1280" height="720" alt="Powered Arty A7-100T FPGA test board connected to a computer by USB." fetchpriority="high"></div>
-          <figcaption>My test bench. The white board beside the laptop is an Arty A7-100T. It runs the classical part of the experiment.</figcaption>
+          <figcaption>My test bench. The white board beside the laptop runs the classical part of the experiment. <a href="../assets/work/arty-board-demo.mp4">Watch an early distance-five board run.</a></figcaption>
         </figure>
       </header>
       <dl class="facts">
-        <div><dt>Institution</dt><dd>University of Melbourne</dd></div>
-        <div><dt>Field</dt><dd>Quantum error correction</dd></div>
-        <div><dt>Tools</dt><dd>Verilog, SystemVerilog, Python</dd></div>
+        <div><dt>Hardware</dt><dd>Arty A7-100T at 100 MHz</dd></div>
+        <div><dt>Neural-stage timing</dt><dd>4,377 cycles at code distance five</dd></div>
+        <div><dt>Languages</dt><dd>Verilog, SystemVerilog and Python</dd></div>
       </dl>
       <div class="notes">
         <nav class="contents" aria-label="On this page">
-          <p>On this page</p>
-          <ol>
-            <li><a href="#question">Reading the error pattern</a></li>
-            <li><a href="#board">Fitting the model on a board</a></li>
-            <li><a href="#scale">Scaling beyond one device</a></li>
-          </ol>
+          <details open>
+            <summary>On this page</summary>
+            <ol>
+              <li><a href="#question">Reading the error pattern</a></li>
+              <li><a href="#board">Fitting the model on a board</a></li>
+              <li><a href="#scale">Scaling beyond one device</a></li>
+              <li><a href="#sources-title">Code and measurements</a></li>
+            </ol>
+          </details>
         </nav>
         <div class="story">
           <section id="question">
@@ -52,13 +68,16 @@
           </section>
           <section id="board">
             <h2>Fitting the model on a board</h2>
-            <figure class="supplement chip-photo"><img src="../assets/work/arty-chip-detail.webp" width="1136" height="1150" loading="lazy" alt="The Artix-7 chip, adjacent memory and pin headers on my Arty board."><figcaption>The Artix-7 100T at the centre of my board. I took this photo in October 2025.</figcaption></figure>
-            <p>The board runs at 100 MHz. To get an answer sooner, I changed where the spatial decoder kept its data and when it did each calculation. At code distance five, that brought the neural computation down from 22,632 clock cycles on the earlier shared schedule to 4,377.</p>
-            <figure class="measure">
-              <div class="meter"><span>Earlier design</span><span class="meter-track" aria-hidden="true"><i></i></span><b>22,632</b></div>
-              <div class="meter"><span>Revised design</span><span class="meter-track" aria-hidden="true"><i></i></span><b>4,377</b></div>
-              <figcaption>Clock cycles for the neural stage on the Arty, distance five.</figcaption>
-            </figure>
+            <p>To get an answer sooner, I changed where the spatial decoder kept its data and when it did each calculation. At code distance five, the revised schedule took about a fifth as many clock cycles for the neural computation.</p>
+            <div class="bench-reading">
+              <figure class="measure">
+                <figcaption>Neural-stage clock cycles <span>Arty A7-100T · distance five</span></figcaption>
+                <div class="meter"><span>Earlier schedule</span><span class="meter-track" aria-hidden="true"><i></i></span><b>22,632</b></div>
+                <div class="meter"><span>Revised schedule</span><span class="meter-track" aria-hidden="true"><i></i></span><b>4,377</b></div>
+                <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#physical-arty-measurements">Check the board measurements</a>
+              </figure>
+              <figure class="supplement chip-photo"><img src="../assets/work/arty-chip-detail.webp" width="1136" height="1150" loading="lazy" alt="The Artix-7 chip, adjacent memory and pin headers on my Arty board."><figcaption>The Artix-7 100T on my board, October 2025.</figcaption></figure>
+            </div>
             <p>Those timings cover the neural computation alone. Moving the data and finishing the correction take additional time. I tested the spatial decoder on the Arty through code distance 33. For larger designs, I used simulation.</p>
             <figure class="supplement"><img src="../assets/work/ibm-decoder-comparison.webp" loading="lazy" alt="The logical failure rates of several decoders on measurements from IBM quantum hardware."><figcaption>How often did the decoders fail on measurements from IBM quantum hardware? Each setting in these six plots used 8,192 shots. <a href="../assets/work/ibm-decoder-comparison.webp">Enlarge the comparison.</a></figcaption></figure>
           </section>
@@ -68,7 +87,7 @@
             <p>My thesis is titled <cite>Resource-Constrained FPGA Implementations of Surface-Code Neural Decoders: Verification, Experimental Evaluation and Scalable Integration</cite>. Its companion repository includes the board designs, reproducible simulations and measured results.</p>
           </section>
           <section class="sources" aria-labelledby="sources-title">
-            <h2 id="sources-title">Project sources</h2>
+            <h2 id="sources-title">Code and measurements</h2>
             <div class="source-links">
               <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders">Thesis repository</a>
               <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md">Measurements and scope</a>
@@ -80,7 +99,7 @@
     </article>
   </main>
   <footer class="sheet colophon">
-    <a href="../index.html#experience" class="signature" aria-label="Mohit Garg, back to work and research">Mohit Garg</a>
+    <a href="../index.html#research" class="signature" aria-label="Mohit Garg, back to research notes">Mohit Garg</a>
     <a href="./moku.html">The Fourier model I ran on a Moku</a>
   </footer>
 </body>

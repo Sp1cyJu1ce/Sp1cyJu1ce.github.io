@@ -13,6 +13,28 @@
   const rail = world.querySelector(".story-rail");
   const pinLinks = world.querySelector(".pin-links");
   const poster = scene.querySelector(".stand-in");
+  const studio = world.querySelector(".studio-sticky");
+  const printProfile = document.querySelector("[data-print-profile]");
+  if (printProfile) {
+    printProfile.hidden = false;
+    printProfile.addEventListener("click", () => window.print());
+  }
+  const playBench = document.querySelector("[data-play-bench]");
+  const benchVideo = playBench?.closest(".bench-screen")?.querySelector("video");
+  if (benchVideo?.canPlayType("video/mp4")) {
+    benchVideo.controls = false;
+    playBench.hidden = false;
+    playBench.addEventListener("click", () => {
+      benchVideo.controls = true;
+      playBench.hidden = true;
+      benchVideo.tabIndex = 0;
+      benchVideo.focus({preventScroll:true});
+      // Native controls stay available if the browser rejects the play request.
+      benchVideo.play().catch(() => {});
+    }, {once:true});
+  }
+  // The two poster layers already contain all five jacket pins.
+  scene.classList.add("unavailable");
   const chapterColors = {
     thesis: "#c2c8f4", "food-waste": "#dce7a7", "caltech-research": "#c8c2ed",
     vicgov: "#ffbd9a", liquid: "#b9dfc5"
@@ -41,15 +63,27 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = matchMedia("(max-width: 670px)");
   const clamp = value => Math.max(0, Math.min(value, 1));
-  let geometry, frame = 0, lastShot = -1;
+  let geometry, frame = 0, lastShot = -1, waitingForStudio = false;
+  let lastScroll = window.scrollY;
 
   function measure() {
     positionPins();
-    const inner = world.querySelector(".studio-sticky").offsetHeight;
+    const inner = studio.offsetHeight;
+    if (!inner) return;
+    const previous = geometry;
+    const worldBox = world.getBoundingClientRect();
+    const end = worldBox.bottom + scrollY;
+    const starts = stops.map(stop => stop.getBoundingClientRect().top + scrollY);
     const mastHeight = header.offsetHeight;
+    const rootStyle = document.documentElement.style;
+    if (rootStyle.getPropertyValue("--mast-height") !== mastHeight + "px") {
+      rootStyle.setProperty("--mast-height", mastHeight + "px");
+    }
     geometry = {
-      tops: stops.map(el => el.getBoundingClientRect().top + scrollY + el.offsetHeight * 0.32),
-      end: world.getBoundingClientRect().bottom + scrollY,
+      tops: starts.map((top, i) => top + stops[i].offsetHeight * .32),
+      boundaries: [worldBox.top + scrollY, ...starts, end],
+      width: innerWidth,
+      end,
       sections: sectionLinks.map(item => ({
         link: item.link, top: item.section.getBoundingClientRect().top + scrollY
       })).sort((a,b) => a.top - b.top),
@@ -64,6 +98,18 @@
         };
       })]
     };
+    if (previous && (previous.width !== innerWidth || previous.inner !== inner) && lastScroll > 0 &&
+        lastScroll < previous.end - previous.inner * .25) {
+      // The same scroll offset can mean another pin after rotating a phone.
+      // Keep the reader's place inside their current chapter.
+      const next = previous.boundaries.findIndex(top => top > lastScroll);
+      if (next > 0) {
+        const start = previous.boundaries[next - 1];
+        const fraction = (lastScroll - start) / Math.max(1, previous.boundaries[next] - start);
+        const newStart = geometry.boundaries[next - 1];
+        window.scrollTo({top:newStart + fraction * (geometry.boundaries[next] - newStart), behavior:"instant"});
+      }
+    }
     schedule();
   }
 
@@ -87,9 +133,27 @@
 
   function render() {
     frame = 0;
+    if (!geometry) return;
     const y = Math.max(0, window.scrollY);
+    lastScroll = y;
     const height = geometry.inner;
-    if (y > height * .16 && world.classList.contains("orbiting")) {
+    // The sticky canvas can extend underneath the following research section.
+    // Use the tour's actual end to decide when its rendering is useful.
+    const tourVisible = y + height * .25 < geometry.end;
+    if (canvas.dataset.studioVisible !== String(tourVisible)) {
+      canvas.dataset.studioVisible = String(tourVisible);
+      canvas.dispatchEvent(new CustomEvent("studio:visibility", {detail:{visible:tourVisible}}));
+    }
+    if (waitingForStudio && tourVisible) {
+      waitingForStudio = false;
+      enhancePortrait();
+    }
+    header.classList.toggle("pinned", y > 75);
+    const activeSection = geometry.sections.filter(item => item.top <= y + height * .52).at(-1);
+    for (const item of sectionLinks) setCurrent(item.link, item.link === activeSection?.link, "location");
+    rail.hidden = y < height * .47 || y > geometry.end - height * .5;
+    if (y >= geometry.end && lastShot === stops.length) return;
+    if (y > height * .16 && (world.classList.contains("orbiting") || orbit?.hasAttribute("aria-busy"))) {
       canvas.dispatchEvent(new CustomEvent("studio:mode", {detail:{mode:"story"}}));
     }
     const raw = cameraPosition(y);
@@ -139,10 +203,6 @@
     const hidePins = y > height * .08 || world.classList.contains("orbiting");
     if (!hidePins) positionPins();
     pinLinks.hidden = hidePins;
-    rail.hidden = y < height * .47 || y > geometry.end - height * .5;
-    header.classList.toggle("pinned", y > 75);
-    const activeSection = geometry.sections.filter(item => item.top <= y + height * .52).at(-1);
-    for (const item of sectionLinks) setCurrent(item.link, item.link === activeSection?.link, "location");
   }
 
   function setCurrent(node, active, value) {
@@ -154,20 +214,32 @@
   const orbit = document.querySelector(".orbit-toggle");
   if (orbit) {
     let mode = "story";
+    const orbitLabel = orbit.querySelector("span");
     orbit.addEventListener("click", () => {
-      canvas.dispatchEvent(new CustomEvent("studio:mode", {detail:{mode:mode === "story" ? "orbit" : "story"}}));
+      const entering = mode === "story" && !orbit.hasAttribute("aria-busy");
+      if (entering) {
+        orbit.setAttribute("aria-busy", "true");
+        orbitLabel.textContent = "Cancel opening";
+      }
+      canvas.dispatchEvent(new CustomEvent("studio:mode", {detail:{mode:entering ? "orbit" : "story"}}));
+    });
+    canvas.addEventListener("studio:modeerror", () => {
+      orbit.removeAttribute("aria-busy");
+      orbitLabel.textContent = "Retry 3D portrait";
     });
     canvas.addEventListener("studio:modechange", event => {
       mode = event.detail.mode;
+      orbit.removeAttribute("aria-busy");
       orbit.setAttribute("aria-pressed", String(mode === "orbit"));
-      orbit.querySelector("span").textContent = mode === "orbit" ? "Back to story" : "Turn the portrait";
+      orbitLabel.textContent = mode === "orbit" ? "Back to story" : "Turn the portrait";
       world.classList.toggle("orbiting", mode === "orbit");
       schedule();
       canvas.tabIndex = mode === "orbit" ? 0 : -1;
       if (mode === "orbit") canvas.focus({preventScroll:true});
+      else if (document.activeElement === canvas) canvas.blur();
     });
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && mode === "orbit") {
+      if (event.key === "Escape" && (mode === "orbit" || orbit.hasAttribute("aria-busy"))) {
         canvas.dispatchEvent(new CustomEvent("studio:mode", {detail:{mode:"story"}}));
         orbit.focus({preventScroll:true});
       }
@@ -182,40 +254,92 @@
   }
   canvas.addEventListener("studio:ready", ready);
   function showPoster() {
+    const hadFocus = document.activeElement === canvas || document.activeElement === orbit;
+    if (world.classList.contains("orbiting") || orbit?.hasAttribute("aria-busy")) {
+      canvas.dispatchEvent(new CustomEvent("studio:mode", {detail:{mode:"story"}}));
+    }
     scene.classList.add("unavailable");
     scene.classList.remove("scene-ready");
     if (orbit) orbit.hidden = true;
+    if (hadFocus) world.querySelector(".scroll-link").focus({preventScroll:true});
     schedule();
   }
   canvas.addEventListener("studio:error", showPoster);
-  canvas.addEventListener("webglcontextlost", showPoster);
-  function openDeepLink() {
-    const raw = location.hash.slice(1);
-    const match = document.getElementById(raw);
-    if (!match) return;
+
+  function enhancePortrait() {
+    let context;
+    try {
+      context = canvas.getContext("webgl2", {alpha:true, antialias:true, powerPreference:"low-power"});
+    } catch { return; }
+    if (!context) return;
+    import("./scene/studio.js").then(({mountStudio}) => {
+      // A reader can skip ahead while the module downloads. In that case,
+      // keep the heaviest request (the model) until they revisit the jacket.
+      if (canvas.dataset.studioVisible === "true") mountStudio(canvas, context);
+      else waitingForStudio = true;
+    }).catch(showPoster);
+  }
+  function watchPortrait() {
+    // Give the poster its first paint before enhancing the portion in view.
+    requestAnimationFrame(() => { waitingForStudio = true; schedule(); });
+  }
+  if (document.readyState === "complete") watchPortrait();
+  else window.addEventListener("load", watchPortrait, {once:true});
+  function revealDetails(target) {
     let expanded = false;
-    for (let item = match; item; item = item.parentElement) {
+    for (let item = target; item; item = item.parentElement) {
       if (item instanceof HTMLDetailsElement && !item.open) {
         item.open = true;
         expanded = true;
       }
     }
-    if (expanded) match.scrollIntoView({behavior:"instant", block:"start"});
+    return expanded;
   }
+  function openDeepLink(align = false) {
+    const match = document.getElementById(location.hash.slice(1));
+    if (!match) return;
+    const expanded = revealDetails(match);
+    if (expanded || align) match.scrollIntoView({behavior:"instant", block:"start"});
+  }
+  // A fresh document on Back can lose open disclosures and keyboard focus
+  // even when the browser restores the scroll position.
+  const cases = [...document.querySelectorAll('a[href^="./work/"]')];
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a");
+    const index = cases.indexOf(link);
+    if (index >= 0 && !link.target) {
+      history.replaceState({...history.state, caseReturn:{index, href:link.href, keyboard:event.detail === 0}}, "");
+    }
+  });
+  window.addEventListener("pageshow", event => {
+    if (!history.state?.caseReturn) return;
+    const {caseReturn, ...rest} = history.state;
+    history.replaceState(Object.keys(rest).length ? rest : null, "");
+    if (event.persisted || performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return;
+    const link = cases[caseReturn.index];
+    if (link?.href === caseReturn.href) {
+      revealDetails(link);
+      if (caseReturn.keyboard) link.focus({preventScroll:true});
+    }
+  });
   window.addEventListener("scroll",schedule,{passive:true});
   window.addEventListener("resize",measure);
   window.addEventListener("pageshow",measure);
-  window.addEventListener("hashchange",openDeepLink);
+  window.addEventListener("hashchange",() => openDeepLink());
   reduce.addEventListener("change",schedule);
   poster.addEventListener("load", measure);
   document.fonts?.ready.then(measure);
   if ("ResizeObserver" in window) {
     const layout = new ResizeObserver(measure);
+    layout.observe(header);
     layout.observe(world);
     layout.observe(document.body);
     new ResizeObserver(positionPins).observe(poster);
   }
   document.addEventListener("toggle", measure, true);
-  openDeepLink();
+  // A delayed script can start after the browser has followed a fragment
+  // in the compact static layout. Re-align fresh arrivals in the tour layout.
+  openDeepLink(performance.getEntriesByType("navigation")[0]?.type === "navigate");
   measure();
 })();

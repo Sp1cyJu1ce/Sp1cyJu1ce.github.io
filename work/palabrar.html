@@ -6,8 +6,20 @@
   <meta name="description" content="For a natural language processing course at Georgia Tech, I built Palabrar to turn a Spanish passage into a vocabulary list and suggestions for what to read or listen to next.">
   <meta name="theme-color" content="#faf7ed">
   <title>Palabrar vocabulary selection · Mohit Garg</title>
+  <link rel="canonical" href="https://sp1cyju1ce.github.io/work/palabrar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Palabrar vocabulary selection · Mohit Garg">
+  <meta property="og:description" content="For a natural language processing course at Georgia Tech, I built Palabrar to turn a Spanish passage into a vocabulary list and suggestions for what to read or listen to next.">
+  <meta property="og:url" content="https://sp1cyju1ce.github.io/work/palabrar.html">
+  <meta property="og:image" content="https://sp1cyju1ce.github.io/assets/previews/palabrar.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Palabrar by Mohit Garg. A card from the Spanish sentence deck pairs “Mantén los ojos abiertos.” with “Keep your eyes open.”">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <script defer src="../case-nav.js"></script>
 
 </head>
 <body data-project="palabrar">
@@ -20,28 +32,37 @@
     <article aria-labelledby="project-title">
       <header class="opening">
         <div>
-          <p class="contextline">Natural language processing<span class="rule" aria-hidden="true"></span>2023</p>
+          <p class="contextline">Natural language processing<span class="rule" aria-hidden="true"></span>Jan–May 2023</p>
           <h1 id="project-title"><em>Palabrar</em></h1>
           <p class="deck">What if you could choose your Spanish vocabulary homework by picking something you actually wanted to read? For my natural language processing course at Georgia Tech, I built Palabrar around that idea.</p>
+          <a class="opening-source" href="https://github.com/Sp1cyJu1ce/PalabrarNLPVocabSelection/blob/master/FinalReport.pdf">Read my project report</a>
         </div>
-        <figure class="cover">
-          <div class="picture"><img src="../assets/work/palabrar-model.webp" width="1020" height="739" alt="Results table from the Palabrar report showing the topic classifier’s accuracy, precision, recall and F1 score." fetchpriority="high"></div>
-          <figcaption>The test results from my final report. The first thing to get right was the topic of the passage.</figcaption>
+        <figure class="cover deck-sample">
+          <div class="flashcard" data-share-cover>
+            <p class="flashcard-label">Spanish sentence deck</p>
+            <p class="flashcard-front" lang="es">Mantén los ojos abiertos.</p>
+            <label class="translation-toggle"><input type="checkbox" aria-controls="translation"> Show English translation</label>
+            <p class="flashcard-answer" id="translation" lang="en">Keep your eyes open.</p>
+          </div>
+          <figcaption>A sentence and its translation from one of the <a href="https://github.com/Sp1cyJu1ce/PalabrarNLPVocabSelection/blob/44e33c4422661726a7f7998cffc1e25bfcf6b2ad/Spanish_Sentences.apkg">Anki decks</a> I used for vocabulary selection.</figcaption>
         </figure>
       </header>
       <dl class="facts">
         <div><dt>Course</dt><dd>Georgia Tech CS 4650</dd></div>
-        <div><dt>When</dt><dd>January–May 2023</dd></div>
-        <div><dt>Method</dt><dd>BERT topic classification</dd></div>
+        <div><dt>Topic classification</dt><dd>77.64% accuracy, 46.89% F1</dd></div>
+        <div><dt>Method</dt><dd>Spanish-language BERT</dd></div>
       </dl>
       <div class="notes">
         <nav class="contents" aria-label="On this page">
-          <p>On this page</p>
-          <ol>
-            <li><a href="#question">The passage you bring</a></li>
-            <li><a href="#selection">Where the words come from</a></li>
-            <li><a href="#evaluation">What I measured</a></li>
-          </ol>
+          <details open>
+            <summary>On this page</summary>
+            <ol>
+              <li><a href="#question">The passage you bring</a></li>
+              <li><a href="#selection">Where the words come from</a></li>
+              <li><a href="#evaluation">What I measured</a></li>
+              <li><a href="#sources-title">Report and repository</a></li>
+            </ol>
+          </details>
         </nav>
         <div class="story">
           <section id="question">
@@ -55,10 +76,13 @@
           <section id="evaluation">
             <h2>What I measured</h2>
             <p>The model assigned the correct topic 77.64% of the time, with an F1 score of 46.89%. I measured how well it labelled passages. Whether the suggested words stick with a learner is a question for a follow-up study.</p>
-            <p>The repository includes my final report, Python scripts, processed data and the Spanish sentence decks.</p>
+            <figure class="supplement classification-results">
+              <a href="../assets/work/palabrar-model.webp" aria-label="Open the full-size table of topic classification results"><img src="../assets/work/palabrar-model.webp" width="1020" height="739" loading="lazy" alt="Table 1. Loss 6.5097, accuracy 0.7764, precision 0.5315, recall 0.5764 and F1 score 0.4689. The evaluation took 54.9897 seconds at 130.515 samples and 16.33 steps per second."></a>
+              <figcaption>Table 1 from my project report, with the scores and runtime for the topic classifier.</figcaption>
+            </figure>
           </section>
           <section class="sources" aria-labelledby="sources-title">
-            <h2 id="sources-title">Project sources</h2>
+            <h2 id="sources-title">Report and repository</h2>
             <div class="source-links">
               <a href="https://github.com/Sp1cyJu1ce/PalabrarNLPVocabSelection/blob/master/FinalReport.pdf">Read the final report</a>
               <a href="https://github.com/Sp1cyJu1ce/PalabrarNLPVocabSelection">Project repository</a>

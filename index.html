@@ -4,27 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#c2b6f1">
-  <meta name="description" content="Mohit Garg’s work at the University of Melbourne’s IBM Quantum Hub, a dining-hall food waste project that continues today, pulsar research and engineering projects.">
-  <meta property="og:title" content="Mohit Garg · A personal portfolio">
+  <meta name="description" content="Research and engineering by Mohit Garg, research assistant at Melbourne’s IBM Quantum Hub. Explore FPGA decoder measurements, Caltech radio maps and projects from the workbench.">
+  <meta property="og:title" content="Mohit Garg · Research &amp; engineering">
   <meta property="og:description" content="A chip on my desk, a camera above a dining-hall bin and a pulsar on a radio map. Five jacket pins tell the stories behind my work.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sp1cyju1ce.github.io/">
   <meta property="og:image" content="https://sp1cyju1ce.github.io/assets/portfolio-preview.jpg">
-  <meta property="og:image:alt" content="Mohit’s portrait in a red jacket with five pins, including an apple core and a radio dish.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Mohit Garg, researcher and engineer at the University of Melbourne’s IBM Quantum Hub, beside his portrait in a red jacket with five pins.">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Mohit Garg · A personal portfolio</title>
+  <title>Mohit Garg · Research &amp; engineering</title>
+  <link rel="canonical" href="https://sp1cyju1ce.github.io/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./print.css" media="print">
   <script defer src="./site.js"></script>
   <script defer src="./photos.js"></script>
-  <script type="module" src="./scene/studio.js"></script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip the 3D story</a>
+  <a class="skip" href="#research">Skip the 3D story and read my research</a>
   <header class="mast">
     <a class="signature" href="#overview" aria-label="Mohit Garg home">mg<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#story">Story</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#work">Projects</a><a href="#experience"><span class="nav-full">Experience</span><span class="nav-mini">Roles</span></a><a href="#about">About</a></nav>
     <a href="#contact" class="hello-link" aria-label="Say hello"><span class="hello-text">Say hello</span><span class="hello-mark" aria-hidden="true">✳</span></a>
   </header>
   <main id="main">
@@ -54,11 +58,16 @@
             <svg viewBox="0 0 95 50" fill="none"><path d="M2 3c18 0 35 3 40 15 5 14-12 16-13 5-2-10 17-13 28-10 12 3 20 12 27 23m-14-9 15 10 2-15"/></svg>
           </div>
           <svg class="glints" viewBox="0 0 66 80" aria-hidden="true"><path d="M37 0c-1 23-3 28-20 33 17 2 19 7 21 29 2-22 5-27 21-30C43 30 40 23 37 0ZM9 51c-1 8-2 10-8 12 7 0 8 3 9 12 1-9 2-11 9-13-7-1-8-2-10-11Z"/></svg>
-          <div class="hero-blurb"><p class="hand">Researcher &amp; engineer</p><p>I make neural networks fit on little chips. Lately, I’ve been teaching them to spot errors in quantum computers.</p></div>
+          <div class="hero-blurb">
+            <p class="hand">Researcher &amp; engineer</p>
+            <p>I’m a research assistant at the University of Melbourne’s IBM Quantum Hub. The little FPGA on my desk runs neural networks that help decode quantum errors.</p>
+            <a class="hero-research" href="./work/thesis.html">My FPGA thesis notes<span aria-hidden="true"> →</span></a>
+            <a class="print-site" href="https://sp1cyju1ce.github.io/">sp1cyju1ce.github.io</a>
+          </div>
           <button class="orbit-toggle" hidden type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.3" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="6.5"/></svg><span>Turn the portrait</span></button><a class="scroll-link" href="#story"><span class="scroll-icon" aria-hidden="true"></span>Scroll through my pins</a>
         </div>
       </section>
-      <div class="story-section" id="story" aria-label="Five stories from my jacket">
+      <div class="story-section" id="story" role="region" aria-label="Five stories from my jacket">
         <section class="story-stop decoder-stop" id="thesis" data-point="focus-1" aria-labelledby="s1">
           <div class="story-copy"><p class="dateline">University of Melbourne · Quantum error correction</p>
             <h2 id="s1">At the IBM <br><i>Quantum Hub.</i></h2>
@@ -104,6 +113,48 @@
         <a href="#liquid" aria-label="Liquid Instruments"><span aria-hidden="true" class="pin-sample scope"></span></a>
       </nav>
     </div>
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="page-width">
+        <header class="work-head"><h2 id="research-title">Research <i>notes.</i></h2></header>
+        <article class="bench-study" aria-labelledby="bench-title">
+          <div class="study-copy">
+            <p class="study-context">Master’s thesis · University of Melbourne, 2026</p>
+            <h3 id="bench-title">Decoding quantum errors on a small FPGA</h3>
+            <p>I implemented two neural decoders on the board beside my laptop. For the spatial decoder, I changed where it kept its data and when it did the arithmetic. The neural stage finished in about a fifth of the clock cycles.</p>
+            <figure class="timing-note">
+              <figcaption>Neural-stage clock cycles at 100 MHz, code distance 5</figcaption>
+              <dl>
+                <div class="timing-row"><dt>Earlier design</dt><dd><span class="timing-track" aria-hidden="true"><span></span></span><b>22,632</b></dd></div>
+                <div class="timing-row revised"><dt>Revised design</dt><dd><span class="timing-track" aria-hidden="true"><span></span></span><b>4,377</b></dd></div>
+              </dl>
+            </figure>
+            <div class="study-links"><a href="./work/thesis.html">Read my thesis notes</a><a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#physical-arty-measurements">Code &amp; measurements</a></div>
+          </div>
+          <figure class="bench-film">
+            <img class="print-board" src="./assets/work/arty-board-768.jpg" width="768" height="432" alt="My powered Artix-7 board beside my laptop." loading="lazy">
+            <div class="bench-screen">
+              <video controls playsinline muted preload="none" poster="./assets/work/arty-board.webp" width="1280" height="720" aria-label="Three-second silent clip of my powered Arty test board" aria-describedby="bench-caption">
+                <source src="./assets/work/arty-board-demo.mp4" type="video/mp4">
+                <a href="./assets/work/arty-board-demo.mp4">Open the board clip</a>
+              </video>
+              <button type="button" class="play-bench" data-play-bench hidden>Play board clip <span>3 s</span></button>
+            </div>
+            <figcaption id="bench-caption">My Arty A7-100T running the board test.</figcaption>
+          </figure>
+        </article>
+        <article class="sky-study" aria-labelledby="sky-title">
+          <a class="sky-plate" href="./work/caltech.html#results" aria-label="Inspect the three Caltech radio maps and candidate matches">
+            <img src="./assets/work/caltech-source-checks.webp" width="1479" height="322" loading="lazy" decoding="async" alt="Three radio maps. The catalogue and survey marks coincide on the left and sit progressively farther apart to the right.">
+          </a>
+          <div class="study-copy">
+            <p class="study-context">Caltech GROWTH SURF · 2020</p>
+            <h3 id="sky-title">When does a bright spot count as a match?</h3>
+            <p>I matched known pulsars against ASKAP radio images. In the left cutout, the red catalogue cross sits on the blue survey marker. In the right one, the two are visibly apart.</p>
+            <div class="study-links"><a href="./work/caltech.html">Explore the radio maps</a><a href="https://youtu.be/srFkPjJcZ2s">Watch my research talk</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
     <section class="work paper" id="work" aria-labelledby="work-title">
       <div class="page-width">
         <header class="work-head"><h2 id="work-title">Selected <i>projects.</i></h2></header>
@@ -113,15 +164,15 @@
               <figure class="camera-print"><img src="./assets/work/waste-camera.webp" width="664" height="749" loading="lazy" alt="Our camera mounted above the dining-hall bin."><figcaption>The camera we set up</figcaption></figure>
               <figure class="mask-print"><img src="./assets/work/waste-prediction.webp" width="395" height="271" loading="lazy" alt="The model’s coloured masks over rice and vegetables in the bin."><figcaption>Rice, bottom left</figcaption></figure>
             </div>
-            <div class="project-caption"><h3 id="food-feature-title">Counting food waste</h3><p>Ivan Zou and I labelled 116 frames of leftovers by hand. The project is still active today through Raccoon Eyes.</p></div>
+            <div class="project-caption"><h3 id="food-feature-title">Counting food waste</h3><p>Ivan Zou and I labelled 116 frames from a dining-hall bin and trained a model to recognise the leftovers. Ivan carried it forward with Raccoon Eyes, where the work continues today.</p></div>
           </a>
           <a class="project-note policy-note" href="./work/vicgov.html">
-            <img src="./assets/work/vicgov-team.webp" width="1400" height="901" loading="lazy" alt="VicGov Hackathon winners with their medals.">
-            <div class="project-caption"><h3>Ask Policy</h3><p>How much would it cost to put policy search inside Teams? That was my part of our winning VicGov pitch.</p></div>
+            <img src="./assets/work/vicgov-team-704.jpg" width="704" height="453" loading="lazy" alt="VicGov Hackathon winners with their medals.">
+            <div class="project-caption"><h3>Ask Policy</h3><p>For our winning VicGov pitch, I estimated how much staff time a policy search tool in Teams could save.</p></div>
           </a>
           <a class="project-note fir-note" id="fir" href="./work/fir.html">
-            <img src="./assets/work/fir-tag.webp" width="965" height="656" loading="lazy" alt="Exploded drawing of our fingerprint payment tag.">
-            <div class="project-caption"><h3>FIR payment tag</h3><p>Inside our tag are a fingerprint reader, two circuit boards and a battery. The exploded drawing shows how they fit.</p></div>
+            <img src="./assets/work/fir-tag-704.jpg" width="704" height="479" loading="lazy" alt="Exploded drawing of our fingerprint payment tag.">
+            <div class="project-caption"><h3>FIR payment tag</h3><p>I built the AWS back end and prototyped the NFC reader for our fingerprint payment tag at Georgia Tech.</p></div>
           </a>
         </div>
         <details class="more-group project-index" id="project-index">
@@ -142,39 +193,41 @@
     </section>
     <section class="experience roles" id="experience" aria-labelledby="exp-title">
       <div class="page-width experience-grid">
-        <h2 id="exp-title">Work &amp;<br><i>research.</i></h2>
+        <div class="career-heading"><h2 id="exp-title">Work &amp;<br><i>research.</i></h2>
+          <button class="print-profile" type="button" data-print-profile hidden>Print or save profile</button>
+        </div>
         <div class="entries">
           <div class="exp-list">
-            <details id="ibm"><summary><span><b>IBM Quantum Hub, University of Melbourne</b><small>Research assistant</small></span><span class="time">From Nov 2026</span></summary><div>
+            <details id="ibm"><summary><span><b>IBM Quantum Hub, University of Melbourne</b> <small>Research assistant</small></span><span class="time">Nov 2026 – present</span></summary><div>
               <p>I joined the Hub as a research assistant after my master’s thesis. From March to November I worked on getting neural decoders to run on an FPGA, then compared how often the different decoders failed on measurements from IBM quantum hardware.</p>
               <figure class="entry-photo"><img src="./assets/work/arty-chip-detail.webp" width="1136" height="1150" loading="lazy" alt="Close-up of the square Artix-7 100T FPGA and the memory chip mounted beside it on the Arty board."><figcaption>The chip I later used for my thesis, photographed in October 2025.</figcaption></figure>
               <a class="ink-link" href="./work/thesis.html">Inside the thesis</a></div></details>
-            <details id="moku-role"><summary><span><b>Liquid Instruments</b><small>FPGA and machine learning intern</small></span><span class="time">Oct – Dec 2025</span></summary><div>
+            <details id="moku-role"><summary><span><b>Liquid Instruments</b> <small>FPGA and machine learning intern</small></span><span class="time">Oct – Dec 2025</span></summary><div>
               <p>I wrote a Fourier tutorial for Moku and tested its Python API. To check the model on the instrument, I added noise to the input and watched what came out on the oscilloscope.</p>
-              <figure class="entry-photo"><img src="./assets/work/moku-oscilloscope.webp" loading="lazy" alt="The Moku display shows pulse-shaped peaks and a noisy waveform on its oscilloscope channels."><figcaption>The oscilloscope view from my Moku tutorial.</figcaption></figure>
+              <figure class="entry-photo"><img src="./assets/work/moku-oscilloscope.webp" width="1450" height="1080" loading="lazy" alt="The Moku display shows pulse-shaped peaks and a noisy waveform on its oscilloscope channels."><figcaption>The oscilloscope view from my Moku tutorial.</figcaption></figure>
               <a class="ink-link" href="./work/moku.html">Open the experiment</a></div></details>
-            <details id="nyu"><summary><span><b>NYU Abu Dhabi</b><small>Research associate</small></span><span class="time">Dec 2024 – Mar 2025</span></summary><div>
+            <details id="nyu"><summary><span><b>NYU Abu Dhabi</b> <small>Research associate</small></span><span class="time">Dec 2024 – Mar 2025</span></summary><div>
               <p>I tested whether coding assistants repeated known mistakes in Python data-science libraries. I tried asking for the same thing in different ways, then checked the code each answer produced.</p>
-              <figure class="entry-photo"><img src="./assets/work/nyu-prompt-worksheet.webp" loading="lazy" alt="Three Python prompts from the January research worksheet."><figcaption>Three prompts from my January 2025 worksheet, retypeset for the page.</figcaption></figure>
+              <figure class="entry-photo"><img src="./assets/work/nyu-prompt-worksheet.webp" width="1000" height="637" loading="lazy" alt="Three Python prompts from the January research worksheet."><figcaption>Three prompts from my January 2025 worksheet, retypeset for the page.</figcaption></figure>
               <a class="ink-link" href="./work/nyu.html">Read the prompts</a></div></details>
           </div>
-          <details class="more-group"><summary>Earlier experience</summary>
+          <details class="more-group role-history"><summary><span>Earlier experience<small>VulkanAI, Docksys, Caltech and Wisconsin–Milwaukee</small></span></summary>
             <div class="exp-list">
-              <details id="vulkanai"><summary><span><b>VulkanAI</b><small>Machine learning engineer</small></span><span class="time">Sep 2023 – Oct 2024</span></summary><div>
+              <details id="vulkanai"><summary><span><b>VulkanAI</b> <small>Machine learning engineer</small></span><span class="time">Sep 2023 – Oct 2024</span></summary><div>
                 <p>A pop-up and an article can contain the same words. I worked on teaching our search system to tell which part of the HTML those words came from.</p>
-                <figure class="entry-photo"><img src="./assets/work/vulkan-search.webp" loading="lazy" alt="The original VulkanAI prototype search interface."><figcaption>Our search page, rendered from the December 2023 prototype.</figcaption></figure>
+                <figure class="entry-photo"><img src="./assets/work/vulkan-search.webp" width="1210" height="847" loading="lazy" alt="The original VulkanAI prototype search interface."><figcaption>Our search page, rendered from the December 2023 prototype.</figcaption></figure>
                 <a class="ink-link" href="./work/vulkanai.html">Inside VulkanAI</a></div></details>
-              <details id="docksys"><summary><span><b>Docksys</b><small>Co-founder and CTO</small></span><span class="time">Mar 2022 – Aug 2023</span></summary><div>
+              <details id="docksys"><summary><span><b>Docksys</b> <small>Co-founder and CTO</small></span><span class="time">Mar 2022 – Aug 2023</span></summary><div>
                 <p>We built a document wallet for trucking companies. I wrote the recogniser that sorted incoming paperwork and the API that put it in a driver’s hands.</p>
-                <figure class="entry-photo"><img src="./assets/work/docksys-mobile.webp" loading="lazy" alt="The Dock mobile prototype showing insurance, permits, registration and agreements."><figcaption>An early Docksys screen from August 2022, when we called it Dock.</figcaption></figure>
+                <figure class="entry-photo"><img src="./assets/work/docksys-mobile.webp" width="677" height="841" loading="lazy" alt="The Dock mobile prototype showing insurance, permits, registration and agreements."><figcaption>An early Docksys screen from August 2022, when we called it Dock.</figcaption></figure>
                 <a class="ink-link" href="./work/docksys.html">See the prototype</a></div></details>
-              <details id="caltech"><summary><span><b>Caltech GROWTH SURF</b><small>Summer undergraduate research fellow</small></span><span class="time">Summer 2020</span></summary><div>
+              <details id="caltech"><summary><span><b>Caltech GROWTH SURF</b> <small>Summer undergraduate research fellow</small></span><span class="time">Summer 2020</span></summary><div>
                 <p>I matched the positions of known pulsars to bright spots in ASKAP radio maps. Looking at the individual images helped me decide which matches were worth a closer look.</p>
                 <figure class="entry-photo portrait-print"><img src="./assets/work/caltech-fellow.webp" width="278" height="220" loading="lazy" alt="Mohit in the portrait published with his GROWTH fellowship profile."><figcaption>My photo on the <a href="https://www.growth.caltech.edu/internship-students.html">GROWTH student roster</a>.</figcaption></figure>
                 <a class="ink-link" href="./work/caltech.html">See the maps and my talk</a></div></details>
-              <details id="uwm"><summary><span><b>University of Wisconsin–Milwaukee</b><small>Undergraduate physics research</small></span><span class="time">Mar – Aug 2020</span></summary><div>
+              <details id="uwm"><summary><span><b>University of Wisconsin–Milwaukee</b> <small>Undergraduate physics research</small></span><span class="time">Mar – Aug 2020</span></summary><div>
                 <p>With Sarah Vigeland, I studied the statistics behind pulsar timing. I wrote a guide that walks through one problem by hand, starting with 64 noisy measurements and a spectral line buried in them.</p>
-                <figure class="entry-photo"><img src="./assets/work/uwm-spectrum.webp" loading="lazy" alt="The 64-channel spectrum and three trial line profiles from the UWM notebook."><figcaption>My simulated spectrum and trial profiles, replotted from the notebook data.</figcaption></figure>
+                <figure class="entry-photo"><img src="./assets/work/uwm-spectrum.webp" width="1275" height="885" loading="lazy" alt="The 64-channel spectrum and three trial line profiles from the UWM notebook."><figcaption>My simulated spectrum and trial profiles, replotted from the notebook data.</figcaption></figure>
                 <a class="ink-link" href="./work/uwm.html">Read the notebook story</a></div></details>
             </div>
           </details>
@@ -186,29 +239,29 @@
         <h2 id="awards-title">Awards &amp;<br><i>honours.</i></h2>
         <div class="entries">
           <div class="exp-list">
-        <details id="vicgov-award"><summary><span><b>VicGov Hackathon</b><small>Interdepartmental or Agency Productivity winner</small></span><span class="time">2025</span></summary><div>
+        <details id="vicgov-award"><summary><span><b>VicGov Hackathon</b> <small>Interdepartmental or Agency Productivity winner</small></span><span class="time">2025</span></summary><div>
           <p>Our team, the Super Governators, pitched Ask Policy at Melbourne Connect. I worked on the cost estimate for bringing policy search into Teams.</p>
-          <figure class="entry-photo"><img src="./assets/work/vicgov-team.webp" loading="lazy" alt="VicGov Hackathon award recipients displaying their medals at Melbourne Connect."><figcaption>Award recipients at Melbourne Connect, May 2025.</figcaption></figure>
+          <figure class="entry-photo"><img src="./assets/work/vicgov-team.webp" width="1400" height="901" loading="lazy" alt="VicGov Hackathon award recipients displaying their medals at Melbourne Connect."><figcaption>Award recipients at Melbourne Connect, May 2025.</figcaption></figure>
           <a class="ink-link" href="./work/vicgov.html">Meet the winning team</a></div></details>
-        <details id="formula"><summary><span><b>Formula SAE Michigan Electric</b><small>HyTech Racing · Third overall</small></span><span class="time">June 2022</span></summary><div>
+        <details id="formula"><summary><span><b>Formula SAE Michigan Electric</b> <small>HyTech Racing · Third overall</small></span><span class="time">June 2022</span></summary><div>
           <p>I was on Georgia Tech’s electric drives team. I modelled parts in CAD and checked the fit with the other subteams. Our car, HT06, finished third overall at Michigan.</p>
           <figure class="entry-photo"><img src="./assets/work/hytech-trophies.webp" width="719" height="480" loading="lazy" alt="The third-place electric vehicle trophy beside Georgia Tech’s front wing and three smaller trophies."><figcaption>HT06 with the trophies. Photo from <a href="https://hytechracing.gatech.edu/cars/">HyTech Racing’s 2022 season archive</a>.</figcaption></figure>
           <a class="ink-link" href="./work/hytech.html">See the car on track</a></div></details>
-        <details id="hypatia"><summary><span><b>Hypatia Mathematics Contest</b><small>Honour Roll · Top 0.8%</small></span><span class="time">Mathematics</span></summary><div>
+        <details id="hypatia"><summary><span><b>Hypatia Mathematics Contest</b> <small>Honour Roll · Top 0.8%</small></span><span class="time">Waterloo</span></summary><div>
           <p>I made the Honour Roll in Waterloo’s Hypatia contest, placing in the top 0.8%. Here’s a past-paper problem you can try. Two parabolas intersect twice. When do those points and the two vertices form a parallelogram?</p>
           <figure class="entry-photo"><img src="./assets/work/hypatia-parabolas.webp" loading="lazy" width="1029" height="754" alt="Two parabolas, their vertices and intersection points on a coordinate grid."><figcaption>A diagram of Problem 4 from Waterloo’s 2018 Hypatia paper.</figcaption></figure>
           <a class="ink-link" href="https://cemc.uwaterloo.ca/sites/default/files/documents/2018/2018HypatiaContest.html">Try the original problem</a></div></details>
           </div>
           <details class="more-group"><summary>More honours</summary>
             <div class="exp-list">
-        <details id="qiskit"><summary><span><b>Qiskit Global Summer School</b><small>Quantum Excellence</small></span><span class="time">2025</span></summary><div>
+        <details id="qiskit"><summary><span><b>Qiskit Global Summer School</b> <small>Quantum Excellence</small></span><span class="time">2025</span></summary><div>
           <p>I earned IBM’s Quantum Excellence badge at the 2025 Qiskit Global Summer School.</p>
           <figure class="entry-photo badge-print"><img src="./assets/work/qiskit-excellence.webp" width="750" height="750" loading="lazy" alt="IBM’s Qiskit Global Summer School 2025 Quantum Excellence badge."><figcaption>My badge, issued 29 August 2025.</figcaption></figure>
           <a class="ink-link" href="https://www.credly.com/go/g2z7iv9j">View my credential</a></div></details>
-        <details id="sustainability"><summary><span><b>Melbourne Plus</b><small>Sustainability Advocacy</small></span><span class="time">Oct 2025</span></summary><div>
+        <details id="sustainability"><summary><span><b>Melbourne Plus</b> <small>Sustainability Advocacy</small></span><span class="time">Oct 2025</span></summary><div>
           <p>The University of Melbourne recognised my work with Circular Economy Volunteers through its Melbourne Plus programme.</p>
           <figure class="entry-photo badge-print"><img src="./assets/work/melbourne-plus.webp" width="600" height="600" loading="lazy" alt="University of Melbourne Sustainability Advocacy credential artwork."><figcaption>My Sustainability Advocacy badge, issued 7 October 2025.</figcaption></figure><a class="ink-link" href="https://sustainablecampus.unimelb.edu.au/get-involved/volunteer">Volunteering at Melbourne</a></div></details>
-        <details id="school"><summary><span><b>Physics, maths and debate</b><small>Dubai American Academy · Johns Hopkins CTY</small></span><span class="time">School years</span></summary><div>
+        <details id="school"><summary><span><b>Physics, maths and debate</b> <small>Dubai American Academy · Johns Hopkins CTY</small></span><span class="time">School years</span></summary><div>
           <p>Before university I captained my school’s physics and engineering competition club. I also competed in maths, debate and Model UN. Some of my first physics lab notes come from a summer course in Carlisle, Pennsylvania.</p>
           <figure class="entry-photo"><img src="./assets/work/model-un-athens.webp" width="1120" height="840" loading="lazy" alt="Student delegates standing together with a flag at Model United Nations."><figcaption>With other delegates at Model United Nations in Athens, October 2015.</figcaption></figure>
           <a class="ink-link" href="./work/school.html">My school projects and competitions</a></div></details>
@@ -230,10 +283,21 @@
             <span class="pour-link">See my 39-move solution</span>
             <span class="sr-only"> for the √5, √3 and √2 jugs</span>
           </a>
-          <details class="degree-note"><summary>My Georgia Tech degrees</summary><figure class="entry-photo"><img src="./assets/work/georgia-tech-degrees.webp" loading="lazy" alt="Degree titles in computer science and physics from my Georgia Tech diplomas."><figcaption>Computer science in May 2023 and physics that August.</figcaption></figure></details></div>
+          <details class="degree-note"><summary>Education</summary>
+            <dl class="degrees">
+              <div><dt>University of Melbourne</dt><dd>Master of Computer Science thesis, 2026</dd></div>
+              <div><dt>Georgia Institute of Technology</dt><dd>BS in Computer Science, May 2023<br>BS in Physics, August 2023</dd></div>
+            </dl>
+            <figure class="entry-photo"><img src="./assets/work/georgia-tech-degrees.webp" width="1896" height="446" loading="lazy" alt="The degree titles on my two Georgia Tech diplomas."></figure>
+          </details></div>
       </div>
     </section>
   </main>
-  <footer id="contact"><div class="page-width"><h2>Say <i>hello.</i></h2><div class="footer-links"><a href="https://www.linkedin.com/in/mohitgarg545/">LinkedIn</a><a href="https://github.com/Sp1cyJu1ce">GitHub</a><a href="https://www.kaggle.com/mohitgarg545">Kaggle</a></div><div class="colophon"><span>© Mohit Garg · 2026</span><a href="https://github.com/dayinji/sen-3d-resume">3D scroll code adapted from Sen Zheng</a><a href="#overview">Back to top</a></div></div></footer>
+  <footer id="contact"><div class="page-width">
+    <div class="contact-main"><h2>Say <i>hello.</i></h2>
+      <div class="footer-links"><a class="contact-primary" href="https://www.linkedin.com/in/mohitgarg545/">Message me on LinkedIn</a><a href="https://github.com/Sp1cyJu1ce">GitHub</a><a href="https://www.kaggle.com/mohitgarg545">Kaggle</a></div>
+    </div>
+    <div class="colophon"><span>© Mohit Garg · 2026</span><a href="https://github.com/dayinji/sen-3d-resume">3D scroll code adapted from Sen Zheng</a><a href="#overview">Back to top</a></div>
+  </div></footer>
 </body>
 </html>

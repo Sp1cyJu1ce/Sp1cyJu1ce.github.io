@@ -80,11 +80,11 @@ function cameraTimeline(model, chapters, pinLinks, poster) {
   }};
 }
 
-export function mountStudio(canvas) {
+export function mountStudio(canvas, context) {
   if (canvas.dataset.studioMounted) return;
   canvas.dataset.studioMounted = "true";
   let renderer;
-  try { renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"}); }
+  try { renderer=new THREE.WebGLRenderer({canvas,context,alpha:true}); }
   catch { canvas.dispatchEvent(new CustomEvent("studio:error",{bubbles:true}));return; }
   renderer.setClearColor(0x000000,0); renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.00;
@@ -111,17 +111,21 @@ export function mountStudio(canvas) {
   const chapters=[...world.querySelectorAll("[data-point]")];
   const pinLinks=[...world.querySelectorAll(".pin-links a")];
   let mode="story",requestedMode="story", orbit,orbitPromise, relief,timeline,referenceImage;
-  let time=0, targetTime=Number(canvas.dataset.studioPosition)||0, previous=0, frame=0,visible=true;
+  let orbitAttempts=0;
+  let time=0, targetTime=Number(canvas.dataset.studioPosition)||0, previous=0, frame=0;
+  let visible=canvas.dataset.studioVisible !== "false", syncOnReturn=false;
+  let contextLost=false;
   let hasAuthoritativeProgress=false,hasPointer=false,width=0,height=0;
   let orbitYaw=0,orbitPitch=.04,drag=null;
   let posterFraction=.88,posterX=0,posterY=-.12;
 
   function requestFrame() {
-    if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(render);
+    if(!frame&&visible&&!contextLost&&!document.hidden)frame=requestAnimationFrame(render);
   }
   function render(now) {
     frame=0;
-    if(!width||!height||!visible||document.hidden||!timeline)return;
+    if(!width||!height||!visible||contextLost||document.hidden||!timeline)return;
+    if(syncOnReturn){time=targetTime;syncOnReturn=false;}
     const dt=clamp((now-previous)/1000,1/120,.06);previous=now;
     const ease=reduce.matches?1:1-Math.pow(.0006,dt);
     time+=(targetTime-time)*ease;
@@ -175,13 +179,12 @@ export function mountStudio(canvas) {
   function resize() {
     const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;
     if(width<=0||height<=0)return;
-    if(poster){
-      const box=poster.getBoundingClientRect();
-      if(box.height>0){
-        posterFraction=box.height/height;
-        posterX=2*(box.left+box.width/2-rect.left)/width-1;
-        posterY=1-2*(box.top+box.height/2-rect.top)/height;
-      }
+    if(poster.offsetHeight){
+      // During a deep-linked chapter the fallback may already be zoomed.
+      // The introductory camera matches the untransformed poster layout.
+      posterFraction=poster.offsetHeight/height;
+      posterX=2*poster.offsetLeft/width-1;
+      posterY=1-2*(poster.offsetTop+poster.offsetHeight/2)/height;
     }
     const density=Math.min(devicePixelRatio||1,1.7);
     const resized=canvas.width!==Math.floor(width*density)||canvas.height!==Math.floor(height*density);
@@ -207,12 +210,23 @@ export function mountStudio(canvas) {
     if(next!=="orbit"&&next!=="story")return;
     requestedMode=next;
     if(next==="orbit"&&!orbit) {
-      orbitPromise??=import("./model.js").then(module=>{
-        orbit=module.buildPortrait(referenceImage);orbit.root.visible=false;scene.add(orbit.root);
-      }).catch(()=>{orbitPromise=null;});
-      await orbitPromise;
+      if (!orbitPromise) {
+        const url = new URL("./model.js", import.meta.url);
+        if (orbitAttempts) url.searchParams.set("retry", String(orbitAttempts));
+        orbitAttempts++;
+        orbitPromise = import(url.href).then(module=>{
+          orbit=module.buildPortrait(referenceImage);orbit.root.visible=false;scene.add(orbit.root);
+        });
+      }
+      try { await orbitPromise; }
+      catch {
+        orbitPromise=null;
+        if(requestedMode==="orbit")canvas.dispatchEvent(new CustomEvent("studio:modeerror"));
+        return;
+      }
     }
     if(requestedMode!==next||!relief||(next==="orbit"&&!orbit))return;
+    if(mode==="orbit"&&next==="orbit")return;
     mode=next;relief.visible=mode==="story";
     if(orbit)orbit.root.visible=mode==="orbit";
     lights.visible=mode==="orbit";renderer.shadowMap.enabled=mode==="orbit";
@@ -222,6 +236,7 @@ export function mountStudio(canvas) {
   }
   canvas.addEventListener("studio:mode",event=>changeMode(event.detail?.mode));
   window.addEventListener("pointermove",e=>{
+    if(!visible||contextLost||document.hidden)return;
     if(drag&&e.pointerId===drag.id){
       orbitYaw=drag.yaw-(e.clientX-drag.x)/Math.max(280,width)*5.2;
       orbitPitch=clamp(drag.pitch+(e.clientY-drag.y)/Math.max(250,height)*1.16,-.51,.66);
@@ -252,9 +267,17 @@ export function mountStudio(canvas) {
   document.addEventListener("visibilitychange",requestFrame);
   reduce.addEventListener("change",()=>{if(reduce.matches){mouse.set(0,0);hasPointer=false;}requestFrame();});
   new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)requestFrame();}).observe(canvas);
-  canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();delete canvas.dataset.studioReady;canvas.dispatchEvent(new CustomEvent("studio:error",{bubbles:true}));});
-  canvas.addEventListener("webglcontextrestored",requestFrame);
+  canvas.addEventListener("studio:visibility", event=>{
+    visible=event.detail.visible;
+    if(visible){syncOnReturn=true;requestFrame();}
+    else {cancelAnimationFrame(frame);frame=0;}
+  });
+  canvas.addEventListener("webglcontextlost",event=>{
+    event.preventDefault();contextLost=true;
+    cancelAnimationFrame(frame);frame=0;
+    delete canvas.dataset.studioReady;canvas.dispatchEvent(new CustomEvent("studio:error",{bubbles:true}));
+  });
+  canvas.addEventListener("webglcontextrestored",()=>{contextLost=false;requestFrame();});
   resize();
   new GLTFLoader().load(new URL("./portrait-relief.glb",import.meta.url).href,asset=>{
     relief=asset.scene;
@@ -272,4 +295,3 @@ export function mountStudio(canvas) {
     time=targetTime;resize();
   },undefined,()=>canvas.dispatchEvent(new CustomEvent("studio:error",{bubbles:true})));
 }
-document.querySelectorAll("canvas[data-career-scene]").forEach(mountStudio);
