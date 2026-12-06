@@ -1,1 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Career story · Mohit Garg</title><link rel="canonical" href="https://sp1cyju1ce.github.io/#story"><script>const chapters={docksys:"docksys",vulkanai:"vulkanai",nyu:"nyu",vicgov:"vicgov",liquid:"liquid",ibm:"ibm",thesis:"thesis"};location.replace("./index.html#"+(chapters[location.hash.slice(1)]||"story"));</script><noscript><meta http-equiv="refresh" content="0;url=./index.html#story"></noscript></head><body><a href="./index.html#story">Read Mohit’s career story</a></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Career story · Mohit Garg</title>
+  <link rel="canonical" href="https://sp1cyju1ce.github.io/#story">
+  <script>
+    const chapters = new Set([
+      "overview", "story", "thesis", "food-waste", "caltech-research", "vicgov", "liquid",
+      "ibm", "docksys", "vulkanai", "nyu", "caltech", "uwm"
+    ]);
+    const chapter = location.hash.slice(1);
+    location.replace("./index.html#" + (chapters.has(chapter) ? chapter : "story"));
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=./index.html#story"></noscript>
+</head>
+<body><a href="./index.html#story">Read Mohit’s career story</a></body>
+</html>

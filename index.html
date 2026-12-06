@@ -38,8 +38,14 @@
         <div class="paper-grain"></div>
         <div class="name-poster" aria-hidden="true"><span>Mohit</span><span>Garg</span></div>
         <div class="scene-space">
-          <img class="stand-in" src="./scene/portrait.webp" alt="" width="1180" height="1291" fetchpriority="high">
-          <img class="stand-in pin-overlay" src="./scene/jacket-pins.webp" width="1180" height="1291" alt="" aria-hidden="true">
+          <template id="jacket-photos">
+            <img class="stand-in" src="./scene/portrait.webp" alt="" width="1180" height="1291" fetchpriority="high">
+            <img class="stand-in pin-overlay" src="./scene/jacket-pins.webp" width="1180" height="1291" alt="">
+          </template>
+          <noscript>
+            <img class="stand-in" src="./scene/portrait.webp" alt="" width="1180" height="1291" fetchpriority="high">
+            <img class="stand-in pin-overlay" src="./scene/jacket-pins.webp" width="1180" height="1291" alt="">
+          </noscript>
           <canvas data-career-scene role="img" aria-label="Interactive sculpt of Mohit. In orbit mode, drag or use the arrow keys to turn the model, Home to reset and Escape to return."></canvas>
             <nav class="pin-links" hidden aria-label="Story pins on the jacket">
               <a href="#thesis" data-x=".283" data-y=".527" aria-label="Explore the IBM Quantum Hub chip pin"><span>IBM Quantum Hub</span></a>
@@ -48,6 +54,22 @@
               <a href="#vicgov" data-x=".69" data-y=".489" aria-label="Explore the award rosette"><span>VicGov win</span></a>
               <a href="#liquid" data-x=".657" data-y=".620" aria-label="Explore the oscilloscope pin"><span>Moku tutorial</span></a>
             </nav>
+          <script>
+            // Start the portrait immediately on a jacket visit. On a reading
+            // link the image elements stay in the template until the tour is in view.
+            {
+              const photos = document.getElementById("jacket-photos");
+              const pins = photos.parentElement.querySelectorAll(".pin-links a");
+              if (!location.hash || location.hash === "#overview" || location.hash === "#story" ||
+                  Array.from(pins).some(pin => pin.hash === location.hash)) {
+                photos.replaceWith(photos.content);
+              } else {
+                addEventListener("load", () => {
+                  if (!document.documentElement.classList.contains("scripted")) photos.replaceWith(photos.content);
+                }, {once:true});
+              }
+            }
+          </script>
         </div>
         <div class="paper-grain over"></div>
       </div>
@@ -71,7 +93,7 @@
         <section class="story-stop decoder-stop" id="thesis" data-point="focus-1" aria-labelledby="s1">
           <div class="story-copy"><p class="dateline">University of Melbourne · Quantum error correction</p>
             <h2 id="s1">At the IBM <br><i>Quantum Hub.</i></h2>
-            <p>I’m a research assistant at the Hub. The chip pin goes back to my master’s thesis, when I built two neural decoders for the FPGA on my desk and tested them against measurements from IBM’s quantum computers.</p>
+            <p>The chip pin is for my master’s thesis. I got two existing neural decoders running on my FPGA and used records from IBM’s quantum computers to see how often each failed. I now work at the Hub as a research assistant.</p>
             <a class="ink-link" href="./work/thesis.html">See the decoders on my bench</a>
           </div>
         </section>
@@ -120,7 +142,7 @@
           <div class="study-copy">
             <p class="study-context">Master’s thesis · University of Melbourne, 2026</p>
             <h3 id="bench-title">Decoding quantum errors on a small FPGA</h3>
-            <p>I implemented two neural decoders on the board beside my laptop. For the spatial decoder, I changed where it kept its data and when it did the arithmetic. The neural stage finished in about a fifth of the clock cycles.</p>
+            <p>I implemented two existing neural decoders on the board beside my laptop. For the spatial decoder, I changed where it kept its data and when it did the arithmetic. The neural stage finished in about a fifth of the clock cycles.</p>
             <figure class="timing-note">
               <figcaption>Neural-stage clock cycles at 100 MHz, code distance 5</figcaption>
               <dl>
@@ -133,7 +155,7 @@
           <figure class="bench-film">
             <img class="print-board" src="./assets/work/arty-board-768.jpg" width="768" height="432" alt="My powered Artix-7 board beside my laptop." loading="lazy">
             <div class="bench-screen">
-              <video controls playsinline muted preload="none" poster="./assets/work/arty-board.webp" width="1280" height="720" aria-label="Three-second silent clip of my powered Arty test board" aria-describedby="bench-caption">
+              <video loading="lazy" controls playsinline muted preload="none" poster="./assets/work/arty-board.webp" width="1280" height="720" aria-label="Three-second silent clip of my powered Arty test board" aria-describedby="bench-caption">
                 <source src="./assets/work/arty-board-demo.mp4" type="video/mp4">
                 <a href="./assets/work/arty-board-demo.mp4">Open the board clip</a>
               </video>
@@ -274,7 +296,7 @@
       <div class="about-inner page-width">
         <div class="about-photos">
           <figure class="candid"><img src="./assets/work/mohit-candid.webp" alt="Mohit smiling on a bridge at sunset in a red puffer jacket." loading="lazy" width="1024" height="768"><figcaption>Yes, that’s the jacket.</figcaption></figure>
-          <figure class="grad-print"><a href="./assets/work/georgia-tech-commencement.webp" aria-label="View the full Georgia Tech commencement photo"><img src="./assets/work/commencement-print.webp" width="435" height="450" alt="Two graduates in caps and gowns on the field at Georgia Tech’s commencement."></a><figcaption>Atlanta, May 2023</figcaption></figure>
+          <figure class="grad-print"><a href="./assets/work/georgia-tech-commencement.webp" aria-label="View the full Georgia Tech commencement photo"><img loading="lazy" src="./assets/work/commencement-print.webp" width="435" height="450" alt="Two graduates in caps and gowns on the field at Georgia Tech’s commencement."></a><figcaption>Atlanta, May 2023</figcaption></figure>
         </div>
         <div class="about-copy"><h2 id="about-title">A little <i>about me.</i></h2><p>That graduation photo is from my computer science commencement at Georgia Tech. My physics degree came three months later. I took both interests with me to the University of Melbourne for my master’s.</p>
           <p>I also solve IBM’s Ponder This puzzles. One gave me three jugs with irrational capacities. How close could I get to measuring one unit of water?</p>

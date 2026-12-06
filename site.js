@@ -12,7 +12,8 @@
   const stops = [...world.querySelectorAll("[data-point]")];
   const rail = world.querySelector(".story-rail");
   const pinLinks = world.querySelector(".pin-links");
-  const poster = scene.querySelector(".stand-in");
+  const deferredPhotos = scene.querySelector("#jacket-photos");
+  const poster = scene.querySelector(".stand-in") || deferredPhotos.content.querySelector(".stand-in");
   const studio = world.querySelector(".studio-sticky");
   const printProfile = document.querySelector("[data-print-profile]");
   if (printProfile) {
@@ -61,7 +62,7 @@
     link, section: document.getElementById(link.hash.slice(1))
   })).filter(item => item.section);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const narrow = matchMedia("(max-width: 670px)");
+  const narrow = matchMedia("(max-width: 559px), (max-width: 670px) and (min-height: 461px)");
   const clamp = value => Math.max(0, Math.min(value, 1));
   let geometry, frame = 0, lastShot = -1, waitingForStudio = false;
   let lastScroll = window.scrollY;
@@ -135,11 +136,17 @@
     frame = 0;
     if (!geometry) return;
     const y = Math.max(0, window.scrollY);
+    const scrollingUp = y < lastScroll;
     lastScroll = y;
     const height = geometry.inner;
     // The sticky canvas can extend underneath the following research section.
     // Use the tour's actual end to decide when its rendering is useful.
     const tourVisible = y + height * .25 < geometry.end;
+    // A reader coming back up can start downloading the poster before it appears.
+    if (deferredPhotos?.isConnected && (tourVisible || (scrollingUp && y < geometry.end + height))) {
+      deferredPhotos.replaceWith(deferredPhotos.content);
+      positionPins();
+    }
     if (canvas.dataset.studioVisible !== String(tourVisible)) {
       canvas.dataset.studioVisible = String(tourVisible);
       canvas.dispatchEvent(new CustomEvent("studio:visibility", {detail:{visible:tourVisible}}));

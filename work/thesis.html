@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I built two neural decoders on a small FPGA to study how quickly a classical processor can interpret errors in a quantum computer.">
+  <meta name="description" content="For my thesis, I adapted two existing neural decoders to run on a small FPGA. I wanted to know how quickly the board could interpret errors in a quantum computer.">
   <meta name="theme-color" content="#faf7ed">
   <title>FPGA neural decoders for quantum errors · Mohit Garg</title>
   <link rel="canonical" href="https://sp1cyju1ce.github.io/work/thesis.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="FPGA neural decoders for quantum errors · Mohit Garg">
-  <meta property="og:description" content="I built two neural decoders on a small FPGA to study how quickly a classical processor can interpret errors in a quantum computer.">
+  <meta property="og:description" content="For my thesis, I adapted two existing neural decoders to run on a small FPGA. I wanted to know how quickly the board could interpret errors in a quantum computer.">
   <meta property="og:url" content="https://sp1cyju1ce.github.io/work/thesis.html">
   <meta property="og:image" content="https://sp1cyju1ce.github.io/assets/previews/thesis.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -34,7 +34,7 @@
         <div>
           <p class="contextline">University of Melbourne · Master’s thesis<span class="rule" aria-hidden="true"></span>2026</p>
           <h1 id="project-title">Decoding quantum errors <em>on an FPGA</em></h1>
-          <p class="deck">I built two neural decoders on a small FPGA to study how quickly a classical processor can interpret errors in a quantum computer.</p>
+          <p class="deck">For my thesis, I adapted two existing neural decoders to run on a small FPGA. I wanted to know how quickly the board could interpret errors in a quantum computer.</p>
           <a class="opening-source" href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders">Explore the code and board designs</a>
         </div>
         <figure class="cover">
@@ -63,7 +63,7 @@
           <section id="question">
             <h2>Reading the error pattern</h2>
             <p>A surface code protects quantum information across a grid of qubits. Repeated measurements flag inconsistencies in the grid. A classical decoder takes those clues and works out a correction.</p>
-            <p>For my Master of Computer Science thesis I put two existing neural decoders on an FPGA. One reads the pattern of checks across the grid. The other gets a history of those checks, which helps it tell apart errors that look the same in a single snapshot.</p>
+            <p>I started with networks trained by Spiro Gicev, Lloyd Hollenberg and Muhammad Usman. One reads the pattern of checks across the grid. The other gets a history of those checks, which helps it tell apart errors that look the same in a single snapshot.</p>
             <p>After finishing the thesis, I joined the University of Melbourne’s IBM Quantum Hub as a research assistant in November 2026.</p>
           </section>
           <section id="board">
@@ -76,7 +76,7 @@
                 <div class="meter"><span>Revised schedule</span><span class="meter-track" aria-hidden="true"><i></i></span><b>4,377</b></div>
                 <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#physical-arty-measurements">Check the board measurements</a>
               </figure>
-              <figure class="supplement chip-photo"><img src="../assets/work/arty-chip-detail.webp" width="1136" height="1150" loading="lazy" alt="The Artix-7 chip, adjacent memory and pin headers on my Arty board."><figcaption>The Artix-7 100T on my board, October 2025.</figcaption></figure>
+              <figure class="supplement chip-photo"><a href="../assets/work/arty-chip-detail.webp" aria-label="Enlarge the photograph of the Artix-7 chip on my board"><img src="../assets/work/arty-chip-480.webp" srcset="../assets/work/arty-chip-480.webp 480w, ../assets/work/arty-chip-detail.webp 1136w" sizes="(max-width: 900px) 6.5rem, 14rem" width="1136" height="1150" loading="lazy" alt="The Artix-7 chip, adjacent memory and pin headers on my Arty board."></a><figcaption>The Artix-7 100T on my board, October 2025.</figcaption></figure>
             </div>
             <p>Those timings cover the neural computation alone. Moving the data and finishing the correction take additional time. I tested the spatial decoder on the Arty through code distance 33. For larger designs, I used simulation.</p>
             <figure class="supplement"><img src="../assets/work/ibm-decoder-comparison.webp" loading="lazy" alt="The logical failure rates of several decoders on measurements from IBM quantum hardware."><figcaption>How often did the decoders fail on measurements from IBM quantum hardware? Each setting in these six plots used 8,192 shots. <a href="../assets/work/ibm-decoder-comparison.webp">Enlarge the comparison.</a></figcaption></figure>
@@ -91,6 +91,7 @@
             <div class="source-links">
               <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders">Thesis repository</a>
               <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md">Measurements and scope</a>
+              <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/ATTRIBUTION.md">Original neural models and papers</a>
             </div>
           </section>
           <div data-photos="thesis"></div>
