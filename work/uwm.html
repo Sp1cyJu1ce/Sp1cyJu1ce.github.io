@@ -21,11 +21,11 @@
         <div>
           <p class="contextline">Undergraduate research<span class="rule" aria-hidden="true"></span>2020</p>
           <h1 id="project-title">Finding a signal <em>in noise</em></h1>
-          <p class="deck">At Wisconsin–Milwaukee, I worked with physicist Sarah Vigeland on Bayesian methods used in pulsar timing. One of my notebooks asks how to locate a spectral line in 64 noisy measurements.</p>
+          <p class="deck">The tallest spike in my simulated spectrum is at channel 23. The line I was looking for sits closer to 24. It’s a small example from my undergraduate work on Bayesian methods with physicist Sarah Vigeland.</p>
         </div>
         <figure class="cover">
           <div class="picture"><img src="../assets/work/uwm-spectrum.webp" alt="A noisy simulated spectrum above three Gaussian trial lines of different strengths, all centred at channel 24." width="1275" height="885" fetchpriority="high"></div>
-          <figcaption>The 64 measurements and three trial profiles from my spectral-line notebook, redrawn from the original data.</figcaption>
+          <figcaption>Below the 64 noisy measurements are three guesses with the same centre and different strengths. Both panels are redrawn from my notebook data. <a href="../assets/work/uwm-spectrum.webp">Enlarge the spectrum.</a></figcaption>
         </figure>
       </header>
       <dl class="facts">
@@ -50,12 +50,12 @@
           </section>
           <section id="experiment">
             <h2>Recovering a spectral line</h2>
-            <p>I used a simulated spectrum to work through the sampling process on a problem I could check. Each of its 64 frequency channels had a measured signal. I modelled a spectral line as a Gaussian peak and let the sampler vary its strength and centre.</p>
-            <p>The highest individual measurement is at channel 23. Fitting the shape across the neighbouring channels placed the line near channel 24, with an estimated strength of about two millikelvin. The spread of the sampled values showed how much uncertainty the noise left in both estimates.</p>
+            <p>To learn the sampling process, I started with a spectrum I could simulate. I modelled the line as a Gaussian peak and let the sampler vary its strength and centre. A good guess had to fit the shoulders of the peak as well as its tallest point.</p>
+            <p>Taken together, the neighbouring channels put the line near channel 24, with a strength of about two millikelvin. The sampler also gave me a range for each estimate, so I could see how precisely the data pinned it down.</p>
           </section>
           <section id="guide">
             <h2>Writing the guide</h2>
-            <p>I turned the exercise into a worked guide. It follows a proposed change to the line parameters through the prior, the likelihood calculation and the decision to accept or reject the change. The final plots show the sequence of accepted values and the range the sampler spent most of its time exploring.</p>
+            <p>I wrote the guide around a single step of the sampler. Suppose the line were a little stronger, or its centre one channel over. How well would that guess fit the data? The guide walks through the likelihood, the prior and the decision to accept or reject the move. At the end you can see where the sampler spent most of its time.</p>
           </section>
           <section class="sources" aria-labelledby="sources-title">
             <h2 id="sources-title">Research context</h2>
@@ -69,8 +69,8 @@
     </article>
   </main>
   <footer class="sheet colophon">
-    <a class="signature" href="../index.html">Mohit Garg</a>
-    <a href="../index.html#experience">Back to experience</a>
+    <a href="../index.html#experience" class="signature" aria-label="Mohit Garg, back to work and research">Mohit Garg</a>
+    <a href="./caltech.html">From a simulated spectrum to Caltech’s radio maps</a>
   </footer>
 </body>
 </html>

@@ -26,7 +26,7 @@
         </div>
         <figure class="cover">
           <div class="picture"><img src="../assets/work/arty-board.webp" width="1280" height="720" alt="Powered Arty A7-100T FPGA test board connected to a computer by USB." fetchpriority="high"></div>
-          <figcaption>The Arty A7-100T board I used to test the neural decoders.</figcaption>
+          <figcaption>My test bench. The white board beside the laptop is an Arty A7-100T. It runs the classical part of the experiment.</figcaption>
         </figure>
       </header>
       <dl class="facts">
@@ -47,24 +47,24 @@
           <section id="question">
             <h2>Reading the error pattern</h2>
             <p>A surface code protects quantum information across a grid of qubits. Repeated measurements flag inconsistencies in the grid. A classical decoder takes those clues and works out a correction.</p>
-            <p>For my Master of Computer Science thesis I implemented two existing neural-network models in hardware. The first reads a spatial pattern of checks. The second also reads their history, helping distinguish errors that look alike in a single snapshot.</p>
+            <p>For my Master of Computer Science thesis I put two existing neural decoders on an FPGA. One reads the pattern of checks across the grid. The other gets a history of those checks, which helps it tell apart errors that look the same in a single snapshot.</p>
             <p>After finishing the thesis, I joined the University of Melbourne’s IBM Quantum Hub as a research assistant in November 2026.</p>
           </section>
           <section id="board">
             <h2>Fitting the model on a board</h2>
             <figure class="supplement chip-photo"><img src="../assets/work/arty-chip-detail.webp" width="1136" height="1150" loading="lazy" alt="The Artix-7 chip, adjacent memory and pin headers on my Arty board."><figcaption>The Artix-7 100T at the centre of my board. I took this photo in October 2025.</figcaption></figure>
-            <p>I changed how a small FPGA stored the data and scheduled the calculations. At code distance five, my 100 MHz spatial design needed 4,377 clock cycles for neural computation. An earlier shared-schedule design took 22,632 cycles.</p>
+            <p>The board runs at 100 MHz. To get an answer sooner, I changed where the spatial decoder kept its data and when it did each calculation. At code distance five, that brought the neural computation down from 22,632 clock cycles on the earlier shared schedule to 4,377.</p>
             <figure class="measure">
               <div class="meter"><span>Earlier design</span><span class="meter-track" aria-hidden="true"><i></i></span><b>22,632</b></div>
               <div class="meter"><span>Revised design</span><span class="meter-track" aria-hidden="true"><i></i></span><b>4,377</b></div>
               <figcaption>Clock cycles for the neural stage on the Arty, distance five.</figcaption>
             </figure>
-            <p>Moving data and completing the correction takes additional time. I tested the spatial design on the physical board through code distance 33 and used simulation to study larger designs.</p>
-            <figure class="supplement"><img src="../assets/work/ibm-decoder-comparison.webp" loading="lazy" alt="The logical failure rates of several decoders on measurements from IBM quantum hardware."><figcaption>I also compared the corrections against measurements from IBM quantum hardware. Each setting in this thesis figure used 8,192 shots.</figcaption></figure>
+            <p>Those timings cover the neural computation alone. Moving the data and finishing the correction take additional time. I tested the spatial decoder on the Arty through code distance 33. For larger designs, I used simulation.</p>
+            <figure class="supplement"><img src="../assets/work/ibm-decoder-comparison.webp" loading="lazy" alt="The logical failure rates of several decoders on measurements from IBM quantum hardware."><figcaption>How often did the decoders fail on measurements from IBM quantum hardware? Each setting in these six plots used 8,192 shots. <a href="../assets/work/ibm-decoder-comparison.webp">Enlarge the comparison.</a></figcaption></figure>
           </section>
           <section id="scale">
             <h2>Scaling beyond one device</h2>
-            <p>With multiple workers, each worker computes part of the answer and exchanges overlapping data with its neighbours. My simulations showed how that communication can outweigh the benefit of extra workers when total bandwidth stays fixed.</p>
+            <p>I also simulated splitting the grid among several workers. Neighbours need some of the same measurements at their boundaries. When I kept the total bandwidth fixed, passing those measurements around could cost more time than the extra workers saved.</p>
             <p>My thesis is titled <cite>Resource-Constrained FPGA Implementations of Surface-Code Neural Decoders: Verification, Experimental Evaluation and Scalable Integration</cite>. Its companion repository includes the board designs, reproducible simulations and measured results.</p>
           </section>
           <section class="sources" aria-labelledby="sources-title">
@@ -80,8 +80,8 @@
     </article>
   </main>
   <footer class="sheet colophon">
-    <a href="../index.html#experience" class="signature">Mohit Garg</a>
-    <a href="./vicgov.html">Next project · Ask Policy</a>
+    <a href="../index.html#experience" class="signature" aria-label="Mohit Garg, back to work and research">Mohit Garg</a>
+    <a href="./moku.html">The Fourier model I ran on a Moku</a>
   </footer>
 </body>
 </html>

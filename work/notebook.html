@@ -21,11 +21,11 @@
         <div>
           <p class="contextline">Games, courses and experiments<span class="rule" aria-hidden="true"></span>2023–2026</p>
           <h1 id="project-title">My project <em>notebook.</em></h1>
-          <p class="deck">I wanted a pirate game I could play by moving, a hardware course where I could check every waveform, and a way to tell when a sensor had stopped behaving like itself.</p>
+          <p class="deck">You can play my pirate game by ducking in front of a phone. Further down there’s an FPGA lesson you can try in your browser, and my 39-move answer to a puzzle about pouring water.</p>
         </div>
         <figure class="cover">
           <div class="picture"><img src="../assets/work/notebook-booty-dash.webp" width="1240" height="698" fetchpriority="high" alt="A pirate captain and a translucent replay runner face a harbour course in the Booty Dash prototype."></div>
-          <figcaption>Booty Dash. My captain enters the harbour course beside a replay of an earlier run.</figcaption>
+          <figcaption>The second pirate is a replay of an earlier run through the Booty Dash harbour.</figcaption>
         </figure>
       </header>
       <div class="notes">
@@ -36,7 +36,7 @@
             <li><a href="#posedge">Posedge FPGA course</a></li>
             <li><a href="#ares">ARES Rocketry</a></li>
             <li><a href="#gas-sensors">Electronic noses</a></li>
-            <li><a href="#structural-breaks">Detecting a change</a></li>
+            <li><a href="#structural-breaks">Spotting a change in a time series</a></li>
             <li><a href="#puzzles">IBM Ponder This</a></li>
             <li><a href="#backtester">A C++ backtester</a></li>
           </ol>
@@ -45,7 +45,7 @@
           <section id="booty-dash">
             <h2>Booty Dash</h2>
             <p>In this Unity runner, a pirate captain escapes along a jetty. Moving sideways changes lanes, jumping clears obstacles, and ducking gets you under a low sail. I built the Android prototype around the player’s movements, with touch and keyboard controls for playing at a desk.</p>
-            <p>The phone estimates a pose from its camera on the device. A Kotlin plug-in turns those estimates into actions for Unity. A held squat was one small detail that mattered. The player can stay low across successive camera frames, and the game has to register a single duck. Replaying the same motion sequence let me check that behaviour across builds.</p>
+            <p>The phone estimates your pose from its camera, and a Kotlin plug-in turns that pose into a Unity action. If you hold a squat, the camera sees you crouching for several frames. The game should count that as one duck. I could replay the same movement after each build to check that it still did.</p>
           </section>
           <section id="posedge">
             <h2>Posedge, a hands-on FPGA course</h2>
@@ -59,12 +59,12 @@
           <section id="ares">
             <h2>ARES Rocketry radio receivers</h2>
             <p>From August 2025 to November 2026, I worked on a student avionics project with ARES Rocketry. I put together a parts list for three radio receiver experiments, starting with a crystal radio and moving on to regenerative and direct-conversion receivers.</p>
-            <figure class="supplement"><img src="../assets/work/ares-radio-notes.webp" width="1368" height="554" loading="lazy" alt="Three excerpts from my parts list for the ARES radio receiver experiments."><figcaption>From my September 2025 project notes.</figcaption></figure>
+            <figure class="supplement"><a href="../assets/work/ares-radio-notes.webp" aria-label="Enlarge the three receiver parts lists"><img src="../assets/work/ares-radio-notes.webp" width="1368" height="554" loading="lazy" alt="Three excerpts from my parts list for the ARES radio receiver experiments."></a><figcaption>The three receiver designs side by side in my September 2025 parts list.</figcaption></figure>
           </section>
           <section id="gas-sensors">
             <h2>When an electronic nose drifts</h2>
             <p>Manish Ghoshal, Keyur Gohel and I studied readings from an array of 16 gas sensors collected over roughly three years. Would a classifier have more trouble recognising a familiar gas months later, or recognising it at an unfamiliar concentration?</p>
-            <p>We split 13,910 measurements by time or by concentration and tested the two conditions separately. In our experiments, the best accuracy was about 93% across time and 82% across concentration. Features that described the shape of the response helped some models handle changes in dose.</p>
+            <p>We took the same 13,910 measurements and split them two ways. For one test we held out readings from a different time. For the other we held out readings at unfamiliar concentrations. Our best accuracy was about 93% on the first test and 82% on the second. Features describing the shape of a sensor’s response helped some models cope with a change in dose.</p>
             <figure class="supplement">
               <a href="../assets/work/notebook-gas-drift.webp" aria-label="Open the full gas-classification comparison"><img src="../assets/work/notebook-gas-drift.webp" width="1400" height="457" loading="lazy" alt="Two grouped bar charts from the team study. Accuracy stays near 0.9 across time and varies more widely across unseen concentrations."></a>
               <figcaption>Our team’s model comparison on the <a href="https://doi.org/10.24432/C5MK6M">UCI Gas Sensor Array Drift dataset</a>.</figcaption>
@@ -72,7 +72,7 @@
           </section>
           <section id="structural-breaks">
             <h2>One strange point or a lasting change?</h2>
-            <p>The 2026 ADIA Lab challenge gave me an initial stretch of a time series, then revealed new observations one at a time. After each point I had to score how likely it was that the underlying behaviour had changed. Waiting made the decision easier, but it also delayed detection.</p>
+            <p>In the 2026 ADIA Lab challenge I got to see a stretch of a time series, then one new point at a time. A sudden jump might be noise or the start of a lasting change. I had to give it a score before I could see the next point.</p>
             <p>I used old stretches with no known breaks to train memory models. I kept some intact and altered the size of the fluctuations in others. Because I picked the instant of the change, I knew the correct label for every subsequent point. My final combination of trees and memory models scored 64.71% on the challenge’s public TS-AUC measure.</p>
             <figure class="supplement">
               <a href="../assets/work/notebook-break.webp" aria-label="Open the training-series example from my poster"><img src="../assets/work/notebook-break.webp" width="1400" height="361" loading="lazy" alt="Two example time series from my poster. The lower series switches to a higher-amplitude segment at a marked point."></a>
@@ -90,7 +90,7 @@
           </section>
           <section id="backtester">
             <h2>A C++ backtester</h2>
-            <p>In 2023 I built a small backtester around a question I could check in a spreadsheet. Is today’s closing price higher or lower than it was ten trading sessions ago? The example strategy waits until it has ten sessions of history before it generates its first signal.</p>
+            <p>I built this backtester in 2023 and gave it a rule I could check in a spreadsheet. Compare today’s closing price with the price ten trading sessions ago. The first ten rows are a handy check on the implementation, because the strategy has to wait for that history before it can send a signal.</p>
             <figure class="supplement"><img src="../assets/work/notebook-backtester.webp" width="1188" height="594" loading="lazy" alt="The sample closing-price series and the same series shifted forward ten trading sessions."><figcaption>The two inputs to the momentum rule, plotted from the first 65 rows of the repository’s sample data.</figcaption></figure>
             <p>The strategy, the simulated portfolio and the code that records its daily value are separate classes. That lets me try a different decision rule using the same price file. <a href="https://github.com/Sp1cyJu1ce/AlphaBacktestingSystem">Read the C++ implementation.</a></p>
           </section>
@@ -99,8 +99,8 @@
     </article>
   </main>
   <footer class="sheet colophon">
-    <a href="../index.html#work" class="signature">Mohit Garg</a>
-    <a href="./thesis.html">Read my FPGA research</a>
+    <a href="../index.html#work" class="signature" aria-label="Mohit Garg, back to projects">Mohit Garg</a>
+    <a href="./thesis.html">The FPGA on my thesis bench</a>
   </footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I wrote a hands-on tutorial that trains one layer of a neural network to recognise frequencies, then runs that network on a Moku instrument.">
+  <meta name="description" content="In my Liquid Instruments tutorial, I train a neural network in Python to take a Fourier transform of 16 samples, then run it on a Moku instrument.">
   <meta name="theme-color" content="#faf7ed">
   <title>Moku Neural Network · Mohit Garg</title>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -22,11 +22,11 @@
         <div>
           <p class="contextline">Liquid Instruments<span class="rule" aria-hidden="true"></span>2025</p>
           <h1 id="project-title">A Fourier transform <em>on Moku</em></h1>
-          <p class="deck">I wrote a hands-on tutorial that trains one layer of a neural network to recognise frequencies, then runs that network on a Moku instrument.</p>
+          <p class="deck">During my internship at Liquid Instruments, I taught a single layer of a neural network to do a small Fourier transform. The tutorial starts with 16 samples in Python and ends with a noisy pulse on an oscilloscope.</p>
         </div>
         <figure class="cover">
           <div class="picture"><img src="../assets/work/moku-fourier.webp" width="989" height="788" alt="Plots comparing a 16-sample signal with predicted and reference Fourier coefficients for four frequency bins." fetchpriority="high"></div>
-          <figcaption>The network’s Fourier estimates overlap NumPy’s reference values on this held-out signal.</figcaption>
+          <figcaption>The blue trace is a signal I held back from training. In the other three panels, the network’s estimates land almost on top of NumPy’s values. <a href="../assets/work/moku-fourier.webp">Enlarge the four plots.</a></figcaption>
         </figure>
       </header>
       <dl class="facts">
@@ -46,16 +46,16 @@
         <div class="story">
           <section id="signal">
             <h2>A model you can check by hand</h2>
-            <p>A discrete Fourier transform separates a short signal into its frequency components. That operation is linear, so a network with a single layer can learn it. It makes a good first hardware experiment because readers can calculate the answers independently and inspect the shape of the learned weights.</p>
+            <p>A discrete Fourier transform tells you how much of each frequency is present in a signal. I chose it because the calculation is linear. One layer can learn the weights, and there’s an exact answer to check them against.</p>
           </section>
           <section id="train">
             <h2>Making the training signals</h2>
-            <p>The notebook synthesises short signals from sine waves. NumPy calculates the corresponding Fourier coefficients, which become the targets for training. A separate set of signals lets readers compare the network’s predictions with the reference calculation.</p>
+            <p>I mixed sine waves with different amplitudes and phases, then asked NumPy for the real and imaginary parts of the first four Fourier coefficients. These were the numbers the network learned to predict. I kept a separate set of signals for checking its answers.</p>
           </section>
           <section id="instrument">
             <h2>From Python to the instrument</h2>
-            <p>On Moku, the model reads a sliding window of 16 samples. Each output tracks a different Fourier pattern in that window. The tutorial shows readers how to save the model in Moku’s format and inspect what happens to the outputs when noise enters the signal.</p>
-            <figure class="supplement"><img src="../assets/work/moku-oscilloscope.webp" loading="lazy" alt="The oscilloscope shows a noisy input trace and the two reconstructed output pulses."><figcaption>The view on the instrument during the experiment, from my published Fourier notebook.</figcaption></figure>
+            <p>I saved the trained model in Moku’s format and fed it a pulse with added noise. On the instrument, each new sample shifts the 16-sample window along by one. The lowest-frequency output takes a moving average across that window, which makes the pulse easier to see.</p>
+            <figure class="supplement"><img src="../assets/work/moku-oscilloscope.webp" loading="lazy" alt="On the oscilloscope, two peaks stand out in the red network output above the noisy blue input."><figcaption>The blue trace is what went into the instrument. The two pulses are much easier to pick out in the red output above it.</figcaption></figure>
             <p>During my internship I also contributed an autoencoder example and worked on the Moku Python API.</p>
           </section>
           <section class="sources" aria-labelledby="sources-title">
@@ -71,8 +71,8 @@
     </article>
   </main>
   <footer class="sheet colophon">
-    <a href="../index.html#experience" class="signature">Mohit Garg</a>
-    <a href="./palabrar.html">Next project · Palabrar</a>
+    <a href="../index.html#experience" class="signature" aria-label="Mohit Garg, back to work and research">Mohit Garg</a>
+    <a href="./thesis.html">Two more neural networks I put on an FPGA</a>
   </footer>
 </body>
 </html>

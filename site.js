@@ -160,7 +160,7 @@
     canvas.addEventListener("studio:modechange", event => {
       mode = event.detail.mode;
       orbit.setAttribute("aria-pressed", String(mode === "orbit"));
-      orbit.querySelector("span").textContent = mode === "orbit" ? "Back to portrait" : "Turn the sculpt";
+      orbit.querySelector("span").textContent = mode === "orbit" ? "Back to story" : "Turn the portrait";
       world.classList.toggle("orbiting", mode === "orbit");
       schedule();
       canvas.tabIndex = mode === "orbit" ? 0 : -1;

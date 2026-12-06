@@ -22,11 +22,11 @@
         <div>
           <p class="contextline">NYU Abu Dhabi<span class="rule" aria-hidden="true"></span>2024–25</p>
           <h1 id="project-title">When a coding assistant <em>misuses an API</em></h1>
-          <p class="deck">At NYU Abu Dhabi, I studied whether a coding assistant would repeat mistakes that developers had already made with Python data-science libraries.</p>
+          <p class="deck">A plot can look plausible even when the code puts the wrong labels on it. At NYU Abu Dhabi, I studied whether coding assistants would repeat mistakes developers had already made with Python data-science libraries.</p>
         </div>
         <figure class="cover">
           <div class="picture"><img src="../assets/work/nyu-prompt-worksheet.webp" width="1000" height="637" alt="Three neutral prompts from the research worksheet, about clustering with a custom distance, configuring grid colours and adding a legend for a single series." fetchpriority="high"></div>
-          <figcaption>Three original prompts from my January 2025 worksheet, reformatted for readability.</figcaption>
+          <figcaption>Three rows from my January 2025 worksheet, reformatted here. The last asks for a legend on a scatter plot with just one data series. <a href="../assets/work/nyu-prompt-worksheet.webp">Enlarge the worksheet.</a></figcaption>
         </figure>
       </header>
       <dl class="facts">
@@ -46,15 +46,15 @@
         <div class="story">
           <section id="cases">
             <h2>Starting with known mistakes</h2>
-            <p>We started from a published collection of API misuses in data-science libraries. It paired code containing a mistake with a correction. That gave us a specific behaviour to look for in a model’s answer.</p>
+            <p>Another research group had collected real examples of developers misusing data-science APIs. Each faulty snippet came with a correction. We used those pairs to decide what to ask the assistant and what to look for in its answer.</p>
           </section>
           <section id="prompt">
             <h2>Asking the same question differently</h2>
-            <p>I worked on prompts that described a task at different levels of experience. A neutral version stated what the user wanted. Another gave the model an example containing the known mistake. My January worksheet includes 29 neutral prompts, from specifying a distance function for clustering to placing date labels on a plot.</p>
+            <p>I wrote versions of the same task for users with different levels of experience. In a neutral prompt, I just described what I wanted the code to do. In another version I supplied an example that already contained the mistake. My January worksheet has 29 neutral prompts, including one about giving a clustering algorithm a custom distance function.</p>
           </section>
           <section id="checking">
             <h2>Checking the answer</h2>
-            <p>The experiment kept a first answer and a second answer after the user reported a problem. Its evaluation workflow extracted the code and recorded what happened when it ran. With a plotting task, a program can finish successfully and still put the wrong labels on the axis. The intended output matters as much as the absence of an exception.</p>
+            <p>We kept the first answer, then gave the assistant another turn after the user reported a problem. We extracted the code from both replies and recorded what happened when it ran. For a plotting task, a clean run answers only half the question. Are the requested dates actually on the axis?</p>
           </section>
           <section class="sources" aria-labelledby="sources-title">
             <h2 id="sources-title">Project source</h2>
@@ -66,8 +66,8 @@
     </article>
   </main>
   <footer class="sheet colophon">
-    <a href="../index.html#experience" class="signature">Mohit Garg</a>
-    <a href="./thesis.html">Next project · FPGA neural decoders</a>
+    <a href="../index.html#experience" class="signature" aria-label="Mohit Garg, back to work and research">Mohit Garg</a>
+    <a href="./palabrar.html">Palabrar, my language-learning project</a>
   </footer>
 </body>
 </html>

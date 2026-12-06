@@ -25,7 +25,7 @@
         </div>
         <figure class="cover">
           <div class="picture"><img src="../assets/work/waste-prediction.webp" width="395" height="271" fetchpriority="high" alt="The model has marked rice and vegetables with coloured masks inside a dining-hall waste bin."></div>
-          <figcaption>Rice and vegetables in a Mask R-CNN prediction. Cropped from our 2021 project report.</figcaption>
+          <figcaption>Each coloured patch is one of the model’s guesses. Rice is marked in blue near the bottom of this frame from our 2021 report.</figcaption>
         </figure>
       </header>
       <dl class="facts">
@@ -46,17 +46,17 @@
         <div class="story">
           <section id="camera">
             <h2>A camera above the bin</h2>
-            <p>If rice keeps coming back on plates, a kitchen might reconsider how much to serve. The first step is knowing how often it happens. With permission from Georgia Tech dining staff and campus police, we recorded one week of food disposal and selected 116 frames to label.</p>
+            <p>Once a plate has been scraped, it’s hard for the kitchen to tell what came back. With permission from Georgia Tech dining staff and campus police, Ivan and I filmed the bin for a week. We picked 116 frames and labelled the food by hand.</p>
             <p>A frame could include the floor, the rim of the bin and a passing shoe as well as the food. We used a Hough circle transform to locate the bin opening, then blacked out everything outside it before feeding the image to our counting model.</p>
             <figure class="supplement">
               <img src="../assets/work/waste-camera.webp" width="664" height="749" loading="lazy" decoding="async" style="width:min(100%, 24rem)" alt="A small overhead camera points down into a yellow waste bin against a tiled dining-hall wall.">
-              <figcaption>Our camera setup at Georgia Tech. Photograph from the joint project presentation.</figcaption>
+              <figcaption>Our camera at Georgia Tech is the little black box above the yellow bin. We used this photo in our project presentation.</figcaption>
             </figure>
           </section>
           <section id="count">
             <h2>Counting leftovers</h2>
-            <p>For each image, we wanted a count for each of nine foods, from pizza and pasta to servings of rice and beans. A VGG-inspired convolutional network learned to estimate all nine counts directly from the image.</p>
-            <p>We also fine-tuned a Mask R-CNN with pretrained COCO weights. That model produced a separate outline and class label for each item it found. Its coloured masks let us inspect individual predictions alongside the original frame.</p>
+            <p>We tried counting in two ways. The first model, a VGG-inspired convolutional network, returned nine numbers for a frame. Each was its estimate for one food, from slices of pizza to servings of rice.</p>
+            <p>For the second, we fine-tuned a Mask R-CNN starting with weights trained on COCO. This time we could point to the patch of pixels the model had called rice or vegetables and check its guess against the photograph.</p>
           </section>
           <section id="test">
             <h2>What the trial showed</h2>
@@ -65,7 +65,7 @@
           </section>
           <section id="today">
             <h2>How dining halls use it today</h2>
-            <p>Ivan, Nathanael Koh and Bruce Tan built Raccoon Eyes to give kitchens another piece of the picture. Alongside the images of leftovers, diners can tell staff why they left something on their plates.</p>
+            <p>Ivan went on to co-found Raccoon Eyes with Nathanael Koh and Bruce Tan. Their system pairs images of leftovers with something our camera couldn’t capture. Diners can tell the kitchen why they left a dish unfinished.</p>
             <p>At Georgia State, the dining team uses those measurements to adjust portions. In spring 2024, for example, chicken topped its list of wasted foods. That’s the kind of question Ivan and I hoped our first bin camera could answer.</p>
           </section>
           <section class="sources" aria-labelledby="sources-title">
@@ -81,8 +81,8 @@
     </article>
   </main>
   <footer class="sheet colophon">
-    <a href="../index.html#work" class="signature">Mohit Garg</a>
-    <a href="./caltech.html">Next project · Radio pulsars</a>
+    <a href="../index.html#work" class="signature" aria-label="Mohit Garg, back to projects">Mohit Garg</a>
+    <a href="./caltech.html">The radio maps I annotated at Caltech</a>
   </footer>
 </body>
 </html>
