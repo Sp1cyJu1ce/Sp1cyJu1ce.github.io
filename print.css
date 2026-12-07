@@ -49,23 +49,24 @@ h2 i { font-size: 1em; letter-spacing: -.035em; }
 .bench-film { padding: 1mm; border: .6pt solid #aaa; box-shadow: none; }
 .bench-film figcaption { font: 8pt/1.3 DM, Arial, sans-serif; padding: 1mm 0 0; }
 .print-board { display: block; width: 100%; height: auto; }
-.timing-note { margin: 2mm 0 0; padding: 1.2mm 0 0; max-width: 73mm; }
+.timing-note { margin: 2mm 0 0; padding: 1.2mm 0 0; max-width: 73mm; container-type: normal; }
 .timing-note figcaption, .timing-row dt, .timing-row b { font-size: 8pt; }
-.timing-row { grid-template-columns: 27mm 1fr; gap: 2mm; padding: .3mm 0; }
-.timing-row dd { grid-template-columns: 1fr 13mm; gap: 2mm; }
+.thesis-notes .timing-row { grid-template-columns: 24mm minmax(0,1fr); gap: 2mm; padding: .3mm 0; }
+.thesis-notes .timing-row dd { grid-template-columns: minmax(0,1fr) 18mm; gap: 1.5mm; }
+.timing-row b { white-space: nowrap; }
 .timing-track span { background: none; height: 0; border-top: 2.5pt solid #827766; }
 .timing-row.revised .timing-track span { background: none; border-color: #624d91; }
-.study-links { display: flex; gap: 4mm; margin: 1mm 0 0; }
+.study-links { display: flex; gap: 1mm 4mm; margin: 1mm 0 0; }
 .study-links a, .footer-links a, .print-site { font-size: 8.5pt; text-decoration: underline; text-underline-offset: 1pt; padding: 0; }
 .selected-projects { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: auto; gap: 5mm; }
 .selected-projects > a { display: block; grid-row: auto; margin: 0; break-inside: avoid; }
-.selected-projects > a > img, .field-prints { width: 100%; height: 27mm; aspect-ratio: auto; border: .5pt solid #bbb; padding: 0; object-fit: contain; background: none; }
+.selected-projects > a > img, .field-prints { width: 100%; height: 20mm; aspect-ratio: auto; border: .5pt solid #bbb; padding: 0; object-fit: contain; background: none; }
 .field-prints .camera-print, .field-prints figcaption, .field-prints figure::before { display: none; }
 .field-prints .mask-print { position: static; width: 100%; height: 100%; transform: none; padding: 0; box-shadow: none; }
 .field-prints .mask-print img { width: 100%; height: 100%; object-fit: contain; aspect-ratio: auto; }
 .food-project .project-caption { padding: 0; }
 .selected-projects .project-caption h3 { margin-top: 2mm; }
-.project-caption p { margin: 0; }
+.project-caption p { margin: 0; font-size: 9.25pt; line-height: 1.32; }
 .roles { break-before: page; }
 .experience-grid, .about-inner, .about-copy, .contact-main { display: block; }
 .exp-list, .more-group, .exp-list details, .exp-list details:last-child { border: 0; }
@@ -89,6 +90,7 @@ details::details-content { display: block !important; content-visibility: visibl
 footer { padding: 2mm 0 0; border-top: .6pt solid #aaa; }
 .contact-main { padding: 0; }
 .footer-links { margin: 0; display: flex; gap: 5mm; }
+footer::after { content: "sp1cyju1ce.github.io"; display: block; margin-top: 1.5mm; font: 8.5pt/1.3 Arial, sans-serif; }
 .project-heading { display:block; }
 .notebook-link { display:none; }
 
@@ -100,12 +102,25 @@ footer { padding: 2mm 0 0; border-top: .6pt solid #aaa; }
 }
 
 
-.story-world, .intro-links, .research-heading > a, .course-feature img, .course-feature .project-caption > span { display: none !important; }
+.story-world, .intro-links, .research-heading > a, .course-feature .project-caption > span { display: none !important; }
 .research-intro { display: grid; grid-template-columns: minmax(0,1fr) 57mm; gap: 7mm; align-items: start; }
 .research-intro h1 { font: bold 27pt/1.1 Arial, sans-serif; letter-spacing: normal; }
 .research-role { margin: 1mm 0; font-size: 9pt; }
+.surface-study, .lattice-jump { display:none !important; }
+.settings-result { margin:2mm 0; padding:0; border:0; }
+.settings-result figcaption, .settings-result li { font:9pt/1.35 Arial,sans-serif; }
+.settings-strip { max-width: 52mm; height: auto; margin: 1.3mm 0; }
+.settings-strip i { background: none; border-bottom: 2mm solid #895742; }
+.settings-strip i + i { height: auto; background: none; border-bottom: 1mm dashed #70667a; }
 .research-lead { margin-top: 2mm; font-size: 10pt; }
 .research-heading { margin: 4mm 0 2mm; padding-bottom: 1mm; }
 .research-heading h2 { font: bold 15pt/1.2 Arial, sans-serif; letter-spacing: normal; }
 .thesis-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; break-inside: avoid; }
-.course-feature { display: block; margin: 0 0 3mm; padding: 2mm 0; }
+.course-feature {
+  display: grid; grid-template-columns: minmax(0,1fr) 55mm; gap: 4mm; align-items: center;
+  margin: 0 0 2mm; padding: 1mm 0; color: inherit; background: white; break-inside: avoid;
+}
+.course-feature .project-caption h3 { font-size: 13pt; }
+.course-feature .project-caption p { color: inherit; }
+.course-wave { padding: 0; }
+.course-feature img { aspect-ratio: auto; max-height: 16mm; object-fit: contain; }

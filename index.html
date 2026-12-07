@@ -20,6 +20,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./lattice.css">
   <link rel="stylesheet" href="./print.css" media="print">
   <script defer src="./site.js"></script>
   <script defer src="./project-motion.js"></script>
@@ -39,7 +40,7 @@
           <div class="research-intro-copy">
             <h1 id="researcher-name">Mohit Garg<span aria-hidden="true">.</span></h1>
             <p class="research-role">Research assistant, IBM Quantum Hub<br>University of Melbourne</p>
-            <p class="research-lead">I build hardware for quantum error correction. For my thesis, I got two neural decoders running on this FPGA. Then I tested a neural first pass on records from IBM’s quantum hardware. In 17 of 23 settings, the matching decoder failed more often.</p>
+            <p class="research-lead">I build hardware for quantum error correction. For my thesis, I got two neural decoders running on this FPGA. When I decoded records from IBM’s quantum hardware, adding a neural first pass made matching fail more often in 17 of the 23 settings I tested.</p>
             <div class="intro-links"><a class="primary-read" href="./work/thesis.html">Read my thesis notes <span aria-hidden="true">→</span></a><a href="./assets/Mohit-Garg-CV.pdf">CV (PDF)</a><a href="mailto:mohitgarg@student.unimelb.edu.au">Email</a><a href="https://github.com/Sp1cyJu1ce">GitHub</a></div>
           </div>
           <figure class="bench-film">
@@ -51,7 +52,9 @@
               </video>
               <button type="button" class="play-bench" data-play-bench hidden>Play board clip <span>3 s</span></button>
             </div>
-            <figcaption id="bench-caption">My Arty A7-100T running the board test.</figcaption>
+            <figcaption class="bench-caption"><span id="bench-caption">My Arty A7-100T running the board test.</span>
+              <a class="lattice-jump" href="#surface-code"><span aria-hidden="true" class="lattice-chip"></span>Explore the surface code <span aria-hidden="true">↓</span></a>
+            </figcaption>
           </figure>
         </div>
         <div class="research-heading"><h2>From my <i>thesis.</i></h2><a href="#overview">The stories behind my jacket pins <span aria-hidden="true">↘</span></a></div>
@@ -66,15 +69,45 @@
                 <div class="timing-row revised"><dt>Fastest · 90 MHz</dt><dd><span class="timing-track" aria-hidden="true"><span></span></span><b>38.73 µs</b></dd></div>
               </dl>
             </figure>
-            <div class="study-links"><a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#physical-arty-measurements">Code and board measurements</a></div>
+            <div class="study-links"><a href="./work/thesis.html#memory-banking">See the four memory banks</a><a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#physical-arty-measurements">Code and board measurements</a></div>
           </article>
           <article class="study-copy" aria-labelledby="memory-title">
             <h3 id="memory-title">When the extra decoder hurt</h3>
-            <p>I designed and ran surface-code memory circuits on IBM’s <code>ibm_miami</code> and decoded the records offline. In 17 of 23 settings, the matching decoder failed more often when I put a neural stage in front of it. In the other six, I couldn’t resolve a difference.</p>
+            <p>I designed and ran surface-code memory circuits on IBM’s <code>ibm_miami</code>. I decoded the same shots offline with matching alone, then with a neural stage before matching.</p>
+            <figure class="settings-result">
+              <figcaption>Change in logical failure rate across 23 settings</figcaption>
+              <div class="settings-strip" aria-hidden="true"><i></i><i></i></div>
+              <ul><li><b>17</b> higher with the neural stage</li><li><b>6</b> no clear difference</li></ul>
+            </figure>
             <p>What I wanted to know next was what information the matching decoder had lost when the first stage acted.</p>
             <div class="study-links"><a href="./work/thesis.html#ibm-memory">See the repeated-check experiment</a></div>
           </article>
         </div>
+        <article class="surface-study" id="surface-code" aria-labelledby="surface-title">
+          <div class="surface-copy study-copy">
+            <p class="study-context">Distance-five surface code</p>
+            <h3 id="surface-title">Can you tell which qubit flipped?</h3>
+            <p>The dots are qubits. The coloured tiles are checks on their neighbours. An X error changes nearby Z checks, and a Z error changes nearby X checks. The decoder has to work backwards from the checks that changed.</p>
+            <p>Two different patterns of errors can leave exactly the same clues. Which correction would you choose?</p>
+            <p class="surface-scope">This sketch uses minimum-weight matching for a single round of perfect checks. My thesis explores what happens when you add a neural decoder and work with noisy measurements.</p>
+          </div>
+          <figure class="surface-figure" data-surface-code aria-labelledby="surface-title">
+            <div class="lat-box">
+              <img data-lattice-fallback src="./assets/work/surface-code-example.svg" width="550" height="550" loading="lazy" decoding="async" alt="A central X error changes two adjacent Z checks. A ring marks the matching correction on the same qubit.">
+              <svg id="lat" viewBox="-75 -75 550 550" role="group" aria-label="Distance-five surface code. Use the arrow keys to move between qubits and Enter or Space to flip one." hidden></svg>
+            </div>
+            <div data-lattice-controls hidden>
+              <p class="lattice-instruction">Choose X or Z, then tap a dot. On a keyboard, use the arrows and Enter.</p>
+              <div class="lat-bar">
+                <div class="seg" role="group" aria-label="Error to apply"><button type="button" id="ex" aria-pressed="true">X error</button><button type="button" id="ez" aria-pressed="false">Z error</button></div>
+                <div class="lat-actions"><button type="button" class="ghost" id="rnd">Random errors</button><button type="button" class="ghost" id="clr">Clear</button></div>
+              </div>
+              <button type="button" class="lattice-example" data-lattice-example>Same clues, different error</button>
+            </div>
+            <p id="lat-out" aria-live="polite" aria-atomic="true">One X error in the middle changes two Z checks.</p>
+            <figcaption>Letters on the dots show the errors. The coloured checks are the clues. Rings mark the correction chosen by matching.</figcaption>
+          </figure>
+        </article>
         <article class="sky-study" aria-labelledby="sky-title">
           <a class="sky-plate" href="./work/caltech.html#results" aria-label="Inspect the three Caltech radio maps and candidate matches">
             <img src="./assets/work/caltech-source-checks.webp" width="1479" height="322" loading="lazy" decoding="async" alt="Three radio maps. The catalogue and survey marks coincide on the left and sit progressively farther apart to the right.">
@@ -93,9 +126,9 @@
         <header class="work-head project-heading"><h2 id="work-title">Selected <i>projects.</i></h2>
           <a class="notebook-link" href="./work/notebook.html"><span class="notebook-token" aria-hidden="true"><i></i></span><span>Open my project notebook</span><span aria-hidden="true">↗</span></a>
         </header>
-        <a class="course-feature" href="https://posedge-course.github.io/learn/" aria-labelledby="course-title">
-          <img src="./assets/work/notebook-logic.webp" width="954" height="238" loading="lazy" alt="Clock and input traces from the flip-flop exercise in Posedge.">
+        <a class="course-feature" id="posedge" href="https://posedge-course.github.io/learn/" aria-labelledby="course-title">
           <div class="project-caption"><h3 id="course-title">Posedge</h3><p>I built this free FPGA course around a question I ask at the bench: what should happen on the next clock edge? In the last two of its 13 levels, you can work through the spatial and spatiotemporal decoders from my thesis.</p><span>Open the course <span aria-hidden="true">↗</span></span></div>
+          <div class="course-wave"><img src="./assets/work/notebook-logic.webp" width="954" height="238" loading="lazy" alt="Clock and data inputs from the flip-flop exercise. Question marks leave the output for the learner to fill in."></div>
         </a>
         <div class="selected-projects">
           <a class="food-project" href="./work/food-waste.html" aria-labelledby="food-feature-title">

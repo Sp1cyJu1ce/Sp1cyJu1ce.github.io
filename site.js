@@ -350,3 +350,19 @@
   openDeepLink(performance.getEntriesByType("navigation")[0]?.type === "navigate");
   measure();
 })();
+
+(() => {
+  const study = document.getElementById("surface-code");
+  if (!study) return;
+  function loadPatch() {
+    // The illustrated example can still be read if the interactive module is unavailable.
+    import("./lattice.js").catch(() => {});
+  }
+  if (!("IntersectionObserver" in window)) { loadPatch(); return; }
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadPatch();
+  }, { rootMargin: "0px 0px 260px" });
+  observer.observe(study);
+})();

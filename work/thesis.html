@@ -19,6 +19,47 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <style>
+    .board-build-panel { min-width: 0; overflow-x: auto; }
+    .bank-map { container-type: inline-size; margin-block: 1.5rem; }
+    .bank-map figcaption { max-width: 62ch; margin-bottom: .75rem; }
+    .bank-map figcaption strong { display: block; margin-bottom: .25rem; color: var(--project-ink); }
+    .bank-rows { display: none; width: 100%; max-width: 33rem; border-collapse: collapse; font-size: .95rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .bank-rows th, .bank-rows td { padding: .35rem .15rem; text-align: center; }
+    .bank-rows thead { background: #f2e8cf; }
+    .bank-rows thead th { color: var(--project-ink); font-weight: 600; }
+    .bank-rows tbody th { font-weight: 550; }
+    .bank-rows tr { border-bottom: 1px solid var(--rule); }
+    .bank-sheet { display: block; width: fit-content; max-width: 100%; font-size: .93rem; }
+    .bank-sheet img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); cursor: zoom-in; }
+    .bank-sheet span { display: inline-block; padding-block: .45rem; }
+    @container (max-width: 42rem) {
+      .bank-sheet img { display: none; }
+      .bank-rows { display: table; }
+    }
+    @media screen and (max-width: 23rem) {
+      .bank-rows th, .bank-rows td { padding-inline: .05rem; }
+      .bank-rows thead th { hyphens: auto; overflow-wrap: anywhere; }
+    }
+    @media print {
+      @page { margin: 12mm 15mm; }
+      .story p { font-size: 10pt; line-height: 1.4; }
+      .bench-reading { margin-block: 3mm; }
+      .board-build-panel { flex: 1; overflow: visible; }
+      .board-builds th, .board-builds td { padding: 1.1mm .8mm; font-size: 8.8pt; }
+      .memory-outcomes { margin: 3mm 0; padding: 2.5mm 0; }
+      .outcome-band { display: flex; height: auto; margin: 2mm 0; background: none; }
+      .outcome-band::before, .outcome-band::after { content: ""; height: 0; background: none; border-top: 2.3mm solid var(--project-ink); }
+      .outcome-band::after { flex: 1; border-top: 1.4mm dashed #9a7b44; align-self: end; }
+      #final-readout { break-inside: avoid; }
+      .bank-map { container-type: normal; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1mm 5mm; margin-block: 3mm; break-inside: avoid; }
+      .bank-map figcaption { grid-area: 1 / 2; margin: 0; font-size: 9pt; }
+      .bank-rows { display: table; grid-area: 2 / 2; font-size: 8.5pt; }
+      .bank-rows th, .bank-rows td { padding: .5mm; }
+      .bank-sheet { grid-area: 1 / 1 / 3 / 2; }
+      .bank-sheet span { display: none; }
+    }
+  </style>
   <script defer src="../case-nav.js"></script>
   <script defer src="../project-motion.js"></script>
   <script src="../photos.js" defer></script>
@@ -35,7 +76,7 @@
         <div>
           <p class="contextline">University of Melbourne · Master’s thesis<span class="rule" aria-hidden="true"></span>2026</p>
           <h1 id="project-title">Decoding quantum errors <em>on an FPGA</em></h1>
-          <p class="deck">I built two neural decoders on a small FPGA. When I tested one on records from IBM’s quantum processor, adding it before a matching decoder made the final correction worse in 17 of the 23 settings I tried.</p>
+          <p class="deck">I built two neural decoders on a small FPGA. In a separate offline test on records from IBM’s quantum processor, adding a neural pass before a matching decoder made the final correction worse in 17 of the 23 settings I tried.</p>
           <a class="opening-source" href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders">Explore the code and board designs</a>
         </div>
         <figure class="cover">
@@ -73,18 +114,40 @@
             <h2>Fitting the model on a board</h2>
             <p>In my first spatial design the arithmetic units spent time waiting for data. I split the memory into banks so several inputs could be read in the same clock cycle. At distance five, my quickest build finished a preloaded frame in 38.73 microseconds. The earlier design took 226.32.</p>
             <div class="bench-reading">
-              <table class="board-builds">
-                <caption>Neural-stage measurements on my Arty A7-100T at distance five</caption>
-                <thead><tr><th scope="col">Spatial build</th><th scope="col">Clock (MHz)</th><th scope="col">Cycles</th><th scope="col">Time (µs)</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Shared arithmetic</th><td>100</td><td>22,632</td><td>226.32</td></tr>
-                  <tr><th scope="row">11/4/6 lanes</th><td>100</td><td>4,377</td><td>43.77</td></tr>
-                  <tr><th scope="row">11/6/6 lanes</th><td>90</td><td>3,486</td><td>38.73</td></tr>
-                </tbody>
-              </table>
+              <div class="board-build-panel" role="region" aria-labelledby="board-table-caption" tabindex="0">
+                <table class="board-builds">
+                  <caption id="board-table-caption">Neural-stage measurements on my Arty A7-100T at distance five</caption>
+                  <thead><tr><th scope="col">Spatial build</th><th scope="col">Clock (MHz)</th><th scope="col">Cycles</th><th scope="col">Time (µs)</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Shared arithmetic</th><td>100</td><td>22,632</td><td>226.32</td></tr>
+                    <tr><th scope="row">11/4/6 lanes</th><td>100</td><td>4,377</td><td>43.77</td></tr>
+                    <tr><th scope="row">11/6/6 lanes</th><td>90</td><td>3,486</td><td>38.73</td></tr>
+                  </tbody>
+                </table>
+              </div>
               <figure class="supplement chip-photo"><a href="../assets/work/arty-chip-detail.webp" aria-label="Enlarge the photograph of the Artix-7 chip on my board"><img src="../assets/work/arty-chip-480.webp" srcset="../assets/work/arty-chip-480.webp 480w, ../assets/work/arty-chip-detail.webp 1136w" sizes="(max-width: 900px) 6.5rem, 14rem" width="1136" height="1150" loading="lazy" alt="The Artix-7 chip, adjacent memory and pin headers on my Arty board."></a><figcaption>The Artix-7 100T on my board, October 2025.</figcaption></figure>
             </div>
             <p>The three lane counts give the parallel arithmetic lanes in successive layers. The fastest build ran at the lower clock frequency but did more work per cycle. I timed from a frame already on the board. Input transfer, readback and the final decoding step take additional time. <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#physical-arty-measurements">Check the board measurements</a></p>
+            <figure class="bank-map" id="memory-banking">
+              <figcaption><strong>Reading four neighbours in parallel</strong>At distance five, a read starting at position 14 crosses a row boundary. The banks return positions 16, 17, 14 and 15. I rotate the words back into order so each input reaches the right weight.</figcaption>
+              <table class="bank-rows" aria-label="Four-bank memory read starting at position 14">
+                <thead><tr><th scope="col">Position</th><th scope="col">Bank</th><th scope="col">Row</th><th scope="col">Lane</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">14</th><td>2</td><td>3</td><td>0</td></tr>
+                  <tr><th scope="row">15</th><td>3</td><td>3</td><td>1</td></tr>
+                  <tr><th scope="row">16</th><td>0</td><td>4</td><td>2</td></tr>
+                  <tr><th scope="row">17</th><td>1</td><td>4</td><td>3</td></tr>
+                </tbody>
+              </table>
+              <a class="bank-sheet" href="../assets/work/memory-banking.png">
+                <picture>
+                  <!-- Narrow screens show the bank and lane values as live text above. -->
+                  <source media="screen and (max-width: 42rem)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+                  <img src="../assets/work/memory-banking.png" width="1600" height="1361" loading="lazy" decoding="async" fetchpriority="low" alt="Base address 14 splits into row 3 and remainder 2. Banks 0 and 1 read row 4, banks 2 and 3 read row 3, and the four outputs rotate to lanes 0 through 3.">
+                </picture>
+                <span>Open the full-size memory diagram</span>
+              </a>
+            </figure>
             <p>Across seven spatial and two history-based board configurations, I checked 27,086,000 returned decision bits against my integer software reference. Every bit matched. Those repeated board tests checked the arithmetic. For the separate question of whether the decisions protected the stored information, I turned to quantum measurements.</p>
           </section>
           <section id="ibm-memory">
