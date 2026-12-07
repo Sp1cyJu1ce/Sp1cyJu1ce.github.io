@@ -20,6 +20,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
   <script defer src="../case-nav.js"></script>
+  <script defer src="../project-motion.js"></script>
   <script src="../photos.js" defer></script>
 </head>
 <body data-project="thesis">
@@ -70,7 +71,7 @@
             <h2>Fitting the model on a board</h2>
             <p>To get an answer sooner, I changed where the spatial decoder kept its data and when it did each calculation. At code distance five, the revised schedule took about a fifth as many clock cycles for the neural computation.</p>
             <div class="bench-reading">
-              <figure class="measure">
+              <figure class="measure" data-work-motion>
                 <figcaption>Neural-stage clock cycles <span>Arty A7-100T · distance five</span></figcaption>
                 <div class="meter"><span>Earlier schedule</span><span class="meter-track" aria-hidden="true"><i></i></span><b>22,632</b></div>
                 <div class="meter"><span>Revised schedule</span><span class="meter-track" aria-hidden="true"><i></i></span><b>4,377</b></div>

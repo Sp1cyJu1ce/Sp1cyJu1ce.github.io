@@ -19,6 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <link rel="stylesheet" href="./food-frames.css">
   <script defer src="../case-nav.js"></script>
 </head>
 <body data-project="food-waste">
@@ -44,15 +45,29 @@
               <label><input type="radio" name="bin-view" id="select-mask" aria-controls="bin-mask" checked> Model prediction</label>
             </div>
             <figure class="bin-view" id="bin-frame">
-              <div class="bin-window"><img src="../assets/work/waste-frame-2021.jpg" width="282" height="241" alt="Two plates and loose portions of rice and vegetables in the black dining-hall bin."></div>
-              <figcaption>Camera frame</figcaption>
+              <div class="bin-window">
+                <img src="../assets/work/waste-frame-2021.jpg" width="282" height="241" alt="Two plates and loose portions of rice and vegetables in the black dining-hall bin.">
+                <span class="rice-mark" aria-hidden="true"></span>
+              </div>
+              <figcaption class="rice-detail">
+                <span class="bin-state-name">Camera frame</span>
+                <span class="rice-crop" aria-hidden="true"></span>
+                <span class="rice-note">The loose grains sit just below the lower plate.</span>
+              </figcaption>
             </figure>
             <figure class="bin-view" id="bin-mask">
-              <div class="bin-window"><img src="../assets/work/waste-mask-2021.jpg" width="312" height="246" fetchpriority="high" alt="The same frame with coloured segmentation masks and confidence scores. A blue rice mask sits below the lower plate."></div>
-              <figcaption>Model prediction</figcaption>
+              <div class="bin-window">
+                <img src="../assets/work/waste-mask-2021.jpg" width="312" height="246" fetchpriority="high" alt="The same frame with coloured segmentation masks and confidence scores. A blue rice mask sits below the lower plate.">
+                <span class="rice-mark" aria-hidden="true"></span>
+              </div>
+              <figcaption class="rice-detail">
+                <span class="bin-state-name">Model prediction</span>
+                <span class="rice-crop" aria-hidden="true"></span>
+                <span class="rice-note">Our model coloured this patch blue and labelled it “Rice”.</span>
+              </figcaption>
             </figure>
           </fieldset>
-          <figcaption>Look just below the lower plate. The model marked the rice in blue. Both views come from Figure 13 of our 2021 report and show the same part of the frame.</figcaption>
+          <figcaption>We paired the camera frame and prediction in Figure 13 of our 2021 report.</figcaption>
         </figure>
       </header>
       <dl class="facts">

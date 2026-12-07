@@ -1,0 +1,70 @@
+.rice-mark, .rice-crop, .rice-note { display: none; }
+
+@media screen {
+  /* A 47 × 25 pixel patch below the plate in the original 282 × 241 frame. */
+  .rice-mark {
+    display: block;
+    position: absolute;
+    left: 27.66%;
+    top: 83.4%;
+    width: 16.67%;
+    height: 10.37%;
+    pointer-events: none;
+  }
+  .rice-mark::before, .rice-mark::after {
+    content: "";
+    position: absolute;
+    width: 28%;
+    height: 54%;
+    border: solid #ffed9b;
+    filter: drop-shadow(0 0 1px #282218);
+  }
+  .rice-mark::before { inset: 0 auto auto 0; border-width: 2px 0 0 2px; }
+  .rice-mark::after { inset: auto 0 0 auto; border-width: 0 2px 2px 0; }
+  .bin-cover .bin-reader .rice-detail {
+    display: grid;
+    grid-template-columns: clamp(4.25rem, 24%, 6.5rem) minmax(0, 1fr);
+    gap: .6rem .85rem;
+    align-items: center;
+    margin: 0;
+    padding: .55rem 0 .45rem;
+    border: 0;
+    color: var(--ink);
+    font: .94rem/1.4 var(--sans);
+  }
+  .bin-state-name { grid-column: 1 / -1; }
+  .rice-crop {
+    display: block;
+    aspect-ratio: 47 / 25;
+    outline: 1px solid #776a4c;
+    outline-offset: 1px;
+    background-repeat: no-repeat;
+  }
+  #bin-frame .rice-crop {
+    background-image: url("../assets/work/waste-frame-2021.jpg");
+    background-size: 600% auto;
+    background-position: 33.19% 93.06%;
+  }
+  /* The exported mask has different margins. Sample the matching area. */
+  #bin-mask .rice-crop {
+    background-image: url("../assets/work/waste-mask-2021.jpg");
+    background-size: 650% auto;
+    background-position: 37.5% 93.2%;
+  }
+  .rice-note { display: block; }
+  @supports selector(:has(input:checked)) {
+    .bin-state-name { display: none; }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .bin-reader:has(.figure-options input:focus) .rice-mark {
+    animation: mark-rice .25s ease-out;
+  }
+  @keyframes mark-rice {
+    from { transform: scale(1.18); }
+    to { transform: scale(1); }
+  }
+}
+@media (forced-colors: active) {
+  .rice-mark { forced-color-adjust: none; }
+}

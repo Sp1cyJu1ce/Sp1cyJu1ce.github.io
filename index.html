@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./print.css" media="print">
   <script defer src="./site.js"></script>
+  <script defer src="./project-motion.js"></script>
   <script defer src="./photos.js"></script>
 </head>
 <body>
@@ -179,10 +180,12 @@
     </section>
     <section class="work paper" id="work" aria-labelledby="work-title">
       <div class="page-width">
-        <header class="work-head"><h2 id="work-title">Selected <i>projects.</i></h2></header>
+        <header class="work-head project-heading"><h2 id="work-title">Selected <i>projects.</i></h2>
+          <a class="notebook-link" href="./work/notebook.html"><span class="notebook-token" aria-hidden="true"><i></i></span><span>Open my project notebook</span><span aria-hidden="true">↗</span></a>
+        </header>
         <div class="selected-projects">
           <a class="food-project" href="./work/food-waste.html" aria-labelledby="food-feature-title">
-            <div class="field-prints">
+            <div class="field-prints" data-work-motion>
               <figure class="camera-print"><img src="./assets/work/waste-camera.webp" width="664" height="749" loading="lazy" alt="Our camera mounted above the dining-hall bin."><figcaption>The camera we set up</figcaption></figure>
               <figure class="mask-print"><img src="./assets/work/waste-prediction.webp" width="395" height="271" loading="lazy" alt="The model’s coloured masks over rice and vegetables in the bin."><figcaption>Rice, bottom left</figcaption></figure>
             </div>
@@ -300,9 +303,9 @@
         </div>
         <div class="about-copy"><h2 id="about-title">A little <i>about me.</i></h2><p>That graduation photo is from my computer science commencement at Georgia Tech. My physics degree came three months later. I took both interests with me to the University of Melbourne for my master’s.</p>
           <p>I also solve IBM’s Ponder This puzzles. One gave me three jugs with irrational capacities. How close could I get to measuring one unit of water?</p>
-          <a class="pour-note" href="https://github.com/Sp1cyJu1ce/IBM-Ponder-Solutions/blob/main/January2025/ibm_ponder_jan_2025.ipynb">
+          <a class="pour-note" href="./work/notebook.html#jug-study">
             <span class="jug-set" aria-hidden="true"><span class="jug">√5</span><span class="jug">√3</span><span class="jug">√2</span></span>
-            <span class="pour-link">See my 39-move solution</span>
+            <span class="pour-link">Step through my 39-move solution</span>
             <span class="sr-only"> for the √5, √3 and √2 jugs</span>
           </a>
           <details class="degree-note"><summary>Education</summary>

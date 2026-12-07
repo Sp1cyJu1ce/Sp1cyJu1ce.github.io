@@ -57,8 +57,9 @@ a { color: var(--blue); text-underline-offset: .22em; text-decoration-thickness:
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 ::selection { color: #211f2a; background: var(--accent); }
-.skip { position: fixed; left: 1rem; top: -5rem; z-index: 5; padding: .55rem 1rem; color: white; background: var(--blue); }
-.skip:focus { top: 1rem; }
+.skip { position: fixed; left: 1rem; top: 0; transform:translateY(calc(-100% - 2px)); z-index: 5; padding: .55rem 1rem; color: white; background: var(--blue); }
+.skip:not(:focus) { clip-path:inset(50%); }
+.skip:focus { top: 1rem; transform:none; }
 .sheet { width: min(1220px, calc(100% - clamp(2.5rem, 9vw, 9rem))); margin-inline: auto; }
 .masthead, .colophon { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .masthead { flex-wrap: wrap; row-gap: .25rem; min-height: 4.3rem; border-bottom: 1px solid var(--rule); }
@@ -231,6 +232,11 @@ h1 em {
 .meter-track i { display: block; height: 100%; background: var(--project-ink); }
 .meter + .meter .meter-track i { width: 19.34%; background: #a36532; }
 .meter b { font-weight: 400; text-align: right; }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .measure.did-animate .meter-track i { transform-origin:left center; animation:ink-measure 540ms ease-out; }
+  @keyframes ink-measure { from { transform:scaleX(.14); } }
+  .contextline .rule { transform-origin:left center; animation:ink-measure 380ms ease-out; }
+}
 @container (max-width: 23em) {
   .meter { grid-template-columns: minmax(0, 1fr) auto; gap: .32rem .5rem; }
   .meter b { grid-column: 2; grid-row: 1; }

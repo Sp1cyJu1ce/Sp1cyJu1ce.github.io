@@ -19,7 +19,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <link rel="stylesheet" href="./jug-puzzle.css">
   <script defer src="../case-nav.js"></script>
+  <script defer src="./jug-puzzle.js"></script>
 </head>
 <body data-project="notebook">
   <a class="skip" href="#main">Skip to notebook</a>
@@ -101,7 +103,32 @@
               <a href="https://github.com/Sp1cyJu1ce/IBM-Ponder-Solutions/blob/main/December2024/ibm-ponder-dec-2024.ipynb" aria-label="Open the digit-counting notebook"><img src="../assets/work/notebook-digits.webp" width="702" height="500" loading="lazy" alt="Nine coloured digit-frequency curves peak at different count limits; two horizontal lines mark one half and three quarters."></a>
               <figcaption>My digit-frequency plot, out to 100 million, from the <a href="https://github.com/Sp1cyJu1ce/IBM-Ponder-Solutions/blob/main/December2024/ibm-ponder-dec-2024.ipynb">December notebook</a>.</figcaption>
             </figure>
-            <p>January’s puzzle sent me in a different direction. With jugs that hold √5, √3 and √2 units, I searched through the possible fills, pours and empties. The notebook finds a 39-move route to within 0.0003 of one unit. <a href="https://github.com/Sp1cyJu1ce/IBM-Ponder-Solutions/blob/main/January2025/ibm_ponder_jan_2025.ipynb">See the sequence of pours.</a></p>
+            <p id="jug-study">January’s puzzle gave me three jugs that hold √5, √3 and √2 units. Could I measure out one unit? On move four the big jug fills up first, leaving a little water in the small one. My search found a way to use remainders like that to get within 0.0003 of the target.</p>
+            <figure class="pour-study" aria-labelledby="pour-title">
+              <figcaption id="pour-title">My 39-move pour</figcaption>
+              <div class="glass-rack">
+                <div class="glass-column" style="--vessel-height:100%;--level:1">
+                  <div class="vessel-space" aria-hidden="true"><div class="glass-jug"><i class="glass-water"></i></div></div>
+                  <span class="vessel-name">A <small>· √5</small></span><span class="jug-reading">2.23607</span>
+                </div>
+                <div class="glass-column" style="--vessel-height:77.46%;--level:0">
+                  <div class="vessel-space" aria-hidden="true"><div class="glass-jug"><i class="glass-water"></i></div></div>
+                  <span class="vessel-name">B <small>· √3</small></span><span class="jug-reading">0</span>
+                </div>
+                <div class="glass-column" style="--vessel-height:63.25%;--level:.41886">
+                  <div class="vessel-space" aria-hidden="true"><div class="glass-jug"><i class="glass-water"></i><i class="unit-line"></i></div></div>
+                  <span class="vessel-name">C <small>· √2</small></span><span class="jug-reading">0.59236</span>
+                </div>
+              </div>
+              <div class="pour-line"><span class="pour-count">Move 4 of 39</span><strong class="pour-action">Pour C into A</strong></div>
+              <div class="pour-controls" hidden>
+                <button type="button" data-previous aria-label="Previous move">←</button>
+                <input type="range" min="0" max="39" value="4" step="1" aria-label="Move in the jug solution">
+                <button type="button" data-next aria-label="Next move">→</button>
+              </div>
+              <span class="pour-announcement" role="status"></span>
+            </figure>
+            <p class="pour-source">The dashed line marks one unit in C. Using the full square-root capacities, I get 1.00025 units after the last pour. <a href="https://github.com/Sp1cyJu1ce/IBM-Ponder-Solutions/blob/main/January2025/ibm_ponder_jan_2025.ipynb">Open the search notebook.</a></p>
           </section>
           <section id="backtester">
             <h2>A C++ backtester</h2>

@@ -89,6 +89,8 @@ details::details-content { display: block !important; content-visibility: visibl
 footer { padding: 2mm 0 0; border-top: .6pt solid #aaa; }
 .contact-main { padding: 0; }
 .footer-links { margin: 0; display: flex; gap: 5mm; }
+.project-heading { display:block; }
+.notebook-link { display:none; }
 
 /* Keep names and titles searchable in exported PDFs. */
 .opening .sr-only, .hero-blurb > .hand, .work-head h2, .experience h2,

@@ -19,7 +19,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <link rel="stylesheet" href="./dock-plans.css">
   <script defer src="../case-nav.js"></script>
+  <script defer src="../project-motion.js"></script>
   <script src="../photos.js" defer></script>
 </head>
 <body data-project="whenever">
@@ -60,6 +62,38 @@
           <section id="group">
             <h2>How many people do we need?</h2>
             <p>The host gave the activity a title, added a short description and set a range for the group size. The feed showed how many people had joined alongside that range, so you could tell if a game still needed a player.</p>
+            <figure class="game-invite" data-work-motion>
+              <fieldset class="match-demo">
+                <legend>Players joined</legend>
+                <div class="match-choices">
+                  <label><input type="radio" name="players" id="one-player">1 player</label>
+                  <label><input type="radio" name="players" id="two-players" checked>2 players</label>
+                  <label><input type="radio" name="players" id="three-players">3 players</label>
+                </div>
+                <svg class="match-pitch" viewBox="0 0 520 132" aria-hidden="true" fill="none">
+                  <defs>
+                    <g id="jersey">
+                      <path class="shirt" d="m-8-15-7 2-11 11 7 8 6-5 1 20h24l1-20 6 5 7-8-11-11-7-2c-3 5-13 5-16 0Z"/>
+                      <path class="stitch" d="M-8-15c2 10 14 10 16 0M-23-3l6 6m34 0 6-6"/>
+                    </g>
+                  </defs>
+                  <rect x="2" y="2" width="516" height="128" rx="6" class="pitch-grass"/>
+                  <g class="pitch-lines">
+                    <path d="M21 12h478v108H21zM260 12v108M21 39h31v55H21m478-55h-31v55h31"/>
+                    <circle cx="260" cy="66" r="27"/><circle cx="260" cy="66" r="1.8" fill="currentColor"/>
+                  </g>
+                  <use class="player player-one" href="#jersey" x="150" y="72"/>
+                  <use class="player player-two" href="#jersey" x="260" y="47"/>
+                  <use class="player player-three" href="#jersey" x="367" y="72"/>
+                </svg>
+                <div class="match-status" aria-live="polite">
+                  <span class="at-one">One more player needed.</span>
+                  <span class="at-two">Enough to play. Room for one more.</span>
+                  <span class="at-three">All three places are filled.</span>
+                </div>
+              </fieldset>
+              <figcaption>The host’s soccer invitation in our June mockup asked for two or three players.</figcaption>
+            </figure>
           </section>
           <section id="chat">
             <h2>After you join</h2>

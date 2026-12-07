@@ -19,7 +19,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <link rel="stylesheet" href="./bench-sketches.css">
   <script defer src="../case-nav.js"></script>
+  <script defer src="../project-motion.js"></script>
   <script src="../photos.js" defer></script>
 </head>
 <body data-project="moku">
@@ -63,6 +65,26 @@
           <section id="signal">
             <h2>A model you can check by hand</h2>
             <p>A discrete Fourier transform tells you how much of each frequency is present in a signal. I chose it because the calculation is linear. One layer can learn the weights, and there’s an exact answer to check them against.</p>
+            <figure class="weight-sheet" data-work-motion>
+              <div class="weight-plot">
+                <span class="weight-label">Bin 0 <i>Mean</i></span>
+                <svg viewBox="0 0 316 58" role="img" aria-label="Sixteen equally spaced positive weights, each one sixteenth.">
+                  <path class="plot-zero" d="M4 29H312"/>
+                  <path class="weight-stems" d="M8 7V29 M28 7V29 M48 7V29 M68 7V29 M88 7V29 M108 7V29 M128 7V29 M148 7V29 M168 7V29 M188 7V29 M208 7V29 M228 7V29 M248 7V29 M268 7V29 M288 7V29 M308 7V29"/>
+                  <path class="weight-guide" pathLength="1" d="M8 7H308"/>
+                  <path class="weight-dots" d="M8 7h.01 M28 7h.01 M48 7h.01 M68 7h.01 M88 7h.01 M108 7h.01 M128 7h.01 M148 7h.01 M168 7h.01 M188 7h.01 M208 7h.01 M228 7h.01 M248 7h.01 M268 7h.01 M288 7h.01 M308 7h.01"/>
+                </svg>
+                <span class="weight-label">Bin 1 <i>Real part</i></span>
+                <svg class="cosine-weights" viewBox="0 0 316 58" role="img" aria-label="Sixteen cosine weights start positive, pass through zero, become negative, and turn positive again.">
+                  <path class="plot-zero" d="M4 29H312"/>
+                  <path class="weight-stems" d="M8 7V29 M28 8.67V29 M48 13.44V29 M68 20.58V29 M108 37.42V29 M128 44.56V29 M148 49.33V29 M168 51V29 M188 49.33V29 M208 44.56V29 M228 37.42V29 M268 20.58V29 M288 13.44V29 M308 8.67V29"/>
+                  <path class="weight-guide" pathLength="1" d="M8 7L28 8.67 48 13.44 68 20.58 88 29 108 37.42 128 44.56 148 49.33 168 51 188 49.33 208 44.56 228 37.42 248 29 268 20.58 288 13.44 308 8.67"/>
+                  <path class="weight-dots" d="M8 7h.01 M28 8.67h.01 M48 13.44h.01 M68 20.58h.01 M88 29h.01 M108 37.42h.01 M128 44.56h.01 M148 49.33h.01 M168 51h.01 M188 49.33h.01 M208 44.56h.01 M228 37.42h.01 M248 29h.01 M268 20.58h.01 M288 13.44h.01 M308 8.67h.01"/>
+                </svg>
+                <div class="sample-labels"><span>sample 0</span><span>sample 15</span></div>
+              </div>
+              <figcaption>Two of the patterns I asked the network to learn. Every sample gets the same weight (1/16) in the top row. In the bottom row the weights follow a cosine, so samples half a cycle apart pull the answer in opposite directions.</figcaption>
+            </figure>
           </section>
           <section id="train">
             <h2>Making the training signals</h2>

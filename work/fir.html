@@ -19,7 +19,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <link rel="stylesheet" href="./bench-sketches.css">
   <script defer src="../case-nav.js"></script>
+  <script defer src="../project-motion.js"></script>
 </head>
 <body data-project="fir">
   <a class="skip" href="#main">Skip to project</a>
@@ -60,7 +62,53 @@
         <div class="story">
           <section id="device">
             <h2>From a fingerprint to a tap</h2>
-            <p>We had people living or travelling abroad in mind. The payment sequence we designed went from registering the tag in an app to pressing a finger to the sensor and tapping the tag at a terminal.</p>
+            <figure class="checkout-sketch" data-work-motion>
+              <ol class="checkout-steps">
+                <li>
+                  <svg viewBox="0 0 164 100" aria-hidden="true">
+                    <defs>
+                      <g id="fir-enclosure">
+                        <path class="tag-edge" d="M5 19 47 8q3-1 6 0l34 13v6q0 1-2 2L45 41q-3 1-6 0L6 28q-2-1-2-3v-5Z"/>
+                        <path class="tag-lid" d="M6 18 47 6q3-1 6 0l33 13q4 2 0 4L45 35q-3 1-6 0L6 22q-4-2 0-4Z"/>
+                        <ellipse class="tag-sensor" cx="46" cy="20.5" rx="8" ry="3.2"/>
+                      </g>
+                    </defs>
+                    <g transform="rotate(-6 56 49)">
+                      <rect class="sketch-fill" x="33" y="8" width="45" height="80" rx="7"/>
+                      <rect class="tag-lid" x="36" y="16" width="39" height="62" rx="2"/>
+                      <path d="M50 12h10m-6 70h4"/>
+                      <path class="soft-ink" d="M43 31h21m-21 6h13m-13 11h9"/>
+                    </g>
+                    <path class="radio-link" d="M83 36q16 0 21 14m-5-1 6 3 1-6"/>
+                    <use href="#fir-enclosure" transform="translate(72 52) scale(.86)"/>
+                  </svg>
+                  <span>Register in the app</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 164 100" aria-hidden="true">
+                    <use href="#fir-enclosure" transform="translate(27 44) scale(1.17)"/>
+                    <g class="finger-press">
+                      <path class="finger-edge" d="M98-4 86 12c-4 5-8 13-12 21l-9 18c-2 5-1 10 3 13 5 4 11 5 16 1l22-28 8-4 6 4c3 2 7 1 10-2l8-8 4 1c4 1 7-1 10-5l13-19V-4"/>
+                      <path class="finger-ridge" d="M69 53q8-3 13 6m-13-2q6-2 9 5m-6-1q2 0 3 3m1-16q8 1 11 8"/>
+                      <path class="soft-ink" d="m112 33 6-8m17 4 7-9"/>
+                    </g>
+                  </svg>
+                  <span>Unlock with a finger</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 164 100" aria-hidden="true">
+                    <path class="sketch-fill" d="m26 68 24-38q1-2 5-2l35 7q4 1 3 5l-19 47q-1 3-5 2l-44-11q-3-1-2-4Z"/>
+                    <path class="tag-lid" d="m26 66 24-39q1-2 5-2l35 7q4 1 2 5L70 80q-1 3-4 2l-40-11q-3-1 0-5Z"/>
+                    <path class="screen-glass" d="m40 54 14-22 30 6-11 23Z"/>
+                    <path class="soft-ink" d="m37 60 6 1m3 1 6 1m3 1 6 1m-27 1 6 1m3 1 6 1m3 1 6 1"/>
+                    <use href="#fir-enclosure" transform="translate(78 2) scale(.8)"/>
+                    <path class="tap-waves" d="M94 43q6 2 9 7m-13-3q8 3 11 11"/>
+                  </svg>
+                  <span>Tap at the terminal</span>
+                </li>
+              </ol>
+              <figcaption>We designed the wallet for people living or travelling abroad. Registering the tag was a setup step. The fingerprint and the tap were the two things we wanted someone to do at the checkout.</figcaption>
+            </figure>
             <p>I worked on the AWS back end, the connection to the tag and a prototype NFC reader in React Native. I also helped with the enclosure and with Bluetooth and NFC integration. Where a finger could comfortably reach the sensor affected how we arranged the electronics inside.</p>
             <figure class="supplement">
               <a href="https://youtu.be/jAzbpEjQWH0" aria-label="Watch the FIR team's capstone demonstration"><img src="../assets/work/fir-demo.webp" width="1152" height="648" loading="lazy" decoding="async" alt="Two FIR teammates demonstrate the fingerprint sensor on a wired tabletop prototype, with its electronics exposed."></a>

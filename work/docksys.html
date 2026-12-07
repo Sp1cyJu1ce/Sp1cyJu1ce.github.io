@@ -19,7 +19,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../case.css">
+  <link rel="stylesheet" href="./dock-plans.css">
   <script defer src="../case-nav.js"></script>
+  <script defer src="../project-motion.js"></script>
   <script src="../photos.js" defer></script>
 </head>
 <body data-project="docksys">
@@ -67,6 +69,23 @@
           <section id="recognition">
             <h2>Where a document belongs</h2>
             <p>I used OpenCV and Tabula to build a classifier that assigned each incoming document to a category. We checked it against an internal set of 150 documents. It put all 150 in the right place.</p>
+            <figure class="dock-flow" data-work-motion>
+              <div class="dock-sort" aria-hidden="true">
+                <div class="dock-paper">
+                  <svg viewBox="0 0 48 38" fill="none"><path d="M5 21C7 9 14 6 24 6s17 4 20 15c-5-3-8-3-12 0-4-3-8-3-12 0-5-3-9-3-15 0Z" fill="#ca7161" stroke="currentColor" stroke-width="1.5"/><path d="M25 3v3m0 15v10c0 5-6 6-7 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <strong>Proof of insurance</strong>
+                  <i class="paper-lines"></i>
+                </div>
+                <div class="dock-route"></div>
+                <ul class="dock-files">
+                  <li>Registration</li>
+                  <li class="file-match">Insurance</li>
+                  <li>Permits</li>
+                  <li>Agreements</li>
+                </ul>
+              </div>
+              <figcaption>A sample certificate follows the classifier’s route to the Insurance tile on the driver’s phone.</figcaption>
+            </figure>
           </section>
           <section id="connecting">
             <h2>Building and pitching Dock</h2>
