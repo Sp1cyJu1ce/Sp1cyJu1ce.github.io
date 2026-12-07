@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="For my thesis, I adapted two existing neural decoders to run on a small FPGA. I wanted to know how quickly the board could interpret errors in a quantum computer.">
+  <meta name="description" content="I built FPGA implementations of two neural surface-code decoders and tested when a neural first pass helped or hurt on records from IBM’s quantum processor.">
   <meta name="theme-color" content="#faf7ed">
   <title>FPGA neural decoders for quantum errors · Mohit Garg</title>
   <link rel="canonical" href="https://sp1cyju1ce.github.io/work/thesis.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="FPGA neural decoders for quantum errors · Mohit Garg">
-  <meta property="og:description" content="For my thesis, I adapted two existing neural decoders to run on a small FPGA. I wanted to know how quickly the board could interpret errors in a quantum computer.">
+  <meta property="og:description" content="I built FPGA implementations of two neural surface-code decoders and tested when a neural first pass helped or hurt on records from IBM’s quantum processor.">
   <meta property="og:url" content="https://sp1cyju1ce.github.io/work/thesis.html">
   <meta property="og:image" content="https://sp1cyju1ce.github.io/assets/previews/thesis.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -35,7 +35,7 @@
         <div>
           <p class="contextline">University of Melbourne · Master’s thesis<span class="rule" aria-hidden="true"></span>2026</p>
           <h1 id="project-title">Decoding quantum errors <em>on an FPGA</em></h1>
-          <p class="deck">For my thesis, I adapted two existing neural decoders to run on a small FPGA. I wanted to know how quickly the board could interpret errors in a quantum computer.</p>
+          <p class="deck">I built two neural decoders on a small FPGA. When I tested one on records from IBM’s quantum processor, adding it before a matching decoder made the final correction worse in 17 of the 23 settings I tried.</p>
           <a class="opening-source" href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders">Explore the code and board designs</a>
         </div>
         <figure class="cover">
@@ -44,8 +44,8 @@
         </figure>
       </header>
       <dl class="facts">
-        <div><dt>Hardware</dt><dd>Arty A7-100T at 100 MHz</dd></div>
-        <div><dt>Neural-stage timing</dt><dd>4,377 cycles at code distance five</dd></div>
+        <div><dt>Hardware</dt><dd>Arty A7-100T FPGA</dd></div>
+        <div><dt>Fastest distance-five spatial build</dt><dd>38.73 µs for the neural stage at 90 MHz</dd></div>
         <div><dt>Languages</dt><dd>Verilog, SystemVerilog and Python</dd></div>
       </dl>
       <div class="notes">
@@ -55,6 +55,8 @@
             <ol>
               <li><a href="#question">Reading the error pattern</a></li>
               <li><a href="#board">Fitting the model on a board</a></li>
+              <li><a href="#ibm-memory">Testing the first pass on IBM records</a></li>
+              <li><a href="#final-readout">Comparing final readouts</a></li>
               <li><a href="#scale">Scaling beyond one device</a></li>
               <li><a href="#sources-title">Code and measurements</a></li>
             </ol>
@@ -64,27 +66,51 @@
           <section id="question">
             <h2>Reading the error pattern</h2>
             <p>A surface code protects quantum information across a grid of qubits. Repeated measurements flag inconsistencies in the grid. A classical decoder takes those clues and works out a correction.</p>
-            <p>I started with networks trained by Spiro Gicev, Lloyd Hollenberg and Muhammad Usman. One reads the pattern of checks across the grid. The other gets a history of those checks, which helps it tell apart errors that look the same in a single snapshot.</p>
-            <p>After finishing the thesis, I joined the University of Melbourne’s IBM Quantum Hub as a research assistant in November 2026.</p>
+            <p>I started with networks developed by Spiro Gicev, Lloyd Hollenberg and Muhammad Usman. One reads the pattern of checks across the grid. The other gets a history of those checks, which helps it tell apart errors that look the same in a single snapshot. My contribution was the FPGA design and the experiments that tested the resulting corrections. <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/ATTRIBUTION.md">Original networks and papers</a></p>
+            <p>Professors Lloyd Hollenberg and Rajkumar Buyya and Dr Spiro Gicev supervised my thesis. In November 2026 I joined Lloyd’s group at the University of Melbourne’s IBM Quantum Hub as a research assistant.</p>
           </section>
           <section id="board">
             <h2>Fitting the model on a board</h2>
-            <p>To get an answer sooner, I changed where the spatial decoder kept its data and when it did each calculation. At code distance five, the revised schedule took about a fifth as many clock cycles for the neural computation.</p>
+            <p>In my first spatial design the arithmetic units spent time waiting for data. I split the memory into banks so several inputs could be read in the same clock cycle. At distance five, my quickest build finished a preloaded frame in 38.73 microseconds. The earlier design took 226.32.</p>
             <div class="bench-reading">
-              <figure class="measure" data-work-motion>
-                <figcaption>Neural-stage clock cycles <span>Arty A7-100T · distance five</span></figcaption>
-                <div class="meter"><span>Earlier schedule</span><span class="meter-track" aria-hidden="true"><i></i></span><b>22,632</b></div>
-                <div class="meter"><span>Revised schedule</span><span class="meter-track" aria-hidden="true"><i></i></span><b>4,377</b></div>
-                <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#physical-arty-measurements">Check the board measurements</a>
-              </figure>
+              <table class="board-builds">
+                <caption>Neural-stage measurements on my Arty A7-100T at distance five</caption>
+                <thead><tr><th scope="col">Spatial build</th><th scope="col">Clock (MHz)</th><th scope="col">Cycles</th><th scope="col">Time (µs)</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Shared arithmetic</th><td>100</td><td>22,632</td><td>226.32</td></tr>
+                  <tr><th scope="row">11/4/6 lanes</th><td>100</td><td>4,377</td><td>43.77</td></tr>
+                  <tr><th scope="row">11/6/6 lanes</th><td>90</td><td>3,486</td><td>38.73</td></tr>
+                </tbody>
+              </table>
               <figure class="supplement chip-photo"><a href="../assets/work/arty-chip-detail.webp" aria-label="Enlarge the photograph of the Artix-7 chip on my board"><img src="../assets/work/arty-chip-480.webp" srcset="../assets/work/arty-chip-480.webp 480w, ../assets/work/arty-chip-detail.webp 1136w" sizes="(max-width: 900px) 6.5rem, 14rem" width="1136" height="1150" loading="lazy" alt="The Artix-7 chip, adjacent memory and pin headers on my Arty board."></a><figcaption>The Artix-7 100T on my board, October 2025.</figcaption></figure>
             </div>
-            <p>Those timings cover the neural computation alone. Moving the data and finishing the correction take additional time. I tested the spatial decoder on the Arty through code distance 33. For larger designs, I used simulation.</p>
-            <figure class="supplement"><img src="../assets/work/ibm-decoder-comparison.webp" loading="lazy" alt="The logical failure rates of several decoders on measurements from IBM quantum hardware."><figcaption>How often did the decoders fail on measurements from IBM quantum hardware? Each setting in these six plots used 8,192 shots. <a href="../assets/work/ibm-decoder-comparison.webp">Enlarge the comparison.</a></figcaption></figure>
+            <p>The three lane counts give the parallel arithmetic lanes in successive layers. The fastest build ran at the lower clock frequency but did more work per cycle. I timed from a frame already on the board. Input transfer, readback and the final decoding step take additional time. <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#physical-arty-measurements">Check the board measurements</a></p>
+            <p>Across seven spatial and two history-based board configurations, I checked 27,086,000 returned decision bits against my integer software reference. Every bit matched. Those repeated board tests checked the arithmetic. For the separate question of whether the decisions protected the stored information, I turned to quantum measurements.</p>
+          </section>
+          <section id="ibm-memory">
+            <h2>Testing the first pass on IBM records</h2>
+            <p>I designed and ran surface-code memory circuits on IBM’s <code>ibm_miami</code> processor, at distances three and five and for up to nine rounds of checks. I decoded the records offline. For each setting I compared two ways of processing exactly the same shots. One gave the recorded checks directly to a matching decoder weighted by the circuit’s detector error model. The other applied one integer neural pass first and gave matching the remaining checks.</p>
+            <figure class="memory-outcomes">
+              <figcaption>What happened to the logical failure rate when I added the neural pass?</figcaption>
+              <div class="outcome-band" aria-hidden="true"></div>
+              <ul>
+                <li><strong>17</strong> higher</li>
+                <li><strong>6</strong> unresolved</li>
+                <li><strong>0</strong> lower</li>
+              </ul>
+              <p>23 repeated-check settings, 4,096 shots each. I counted a change when its paired 95% interval excluded zero. “Unresolved” means the interval included zero.</p>
+            </figure>
+            <p>One explanation I would like to test is what the matching decoder lost when the network acted first. If the network cleared a local pattern, matching saw the remaining checks without any indication of how confident the network had been. Its edge weights still described the original circuit noise. <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/quantum-experiments.md#offline-ibm-decoding">How the IBM records were decoded</a></p>
+            <p>With a different second decoder I saw a benefit in simulation. At distance 33, with perfect checks and 13% data noise, the same kind of integer first pass reduced the clustering decoder’s failure rate from 27.0% to 13.3%. That comparison is why I now test a neural stage together with the decoder that acts after it. <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/results/decoder_quality_2d.csv">Spatial simulation results</a></p>
+          </section>
+          <section id="final-readout">
+            <h2>Comparing final readouts</h2>
+            <p>In another experiment I prepared qubits, waited, and then measured them once. Varying the wait let me see how parity errors built up across different preparations, including Bell pairs. These measurements used 8,192 shots per setting.</p>
+            <figure class="supplement"><img src="../assets/work/ibm-decoder-comparison.webp" width="1392" height="988" loading="lazy" alt="Six plots of parity failure rate against idle time for three Z preparations, X memory with and without XY4 pulses, and Bell pairs. Each shows matching and clustering with and without a neural pass."><figcaption>Final-readout data from <code>ibm_miami</code>. Each point compares four decoders on the same shots. <a href="../assets/work/ibm-decoder-comparison.webp">Enlarge the plot</a> · <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/results/ibm_final_readout.csv">Final-readout results</a></figcaption></figure>
           </section>
           <section id="scale">
             <h2>Scaling beyond one device</h2>
-            <p>I also simulated splitting the grid among several workers. Neighbours need some of the same measurements at their boundaries. When I kept the total bandwidth fixed, passing those measurements around could cost more time than the extra workers saved.</p>
+            <p>I also simulated splitting the grid among up to 64 FPGA workers, testing code distances through 65. Neighbours need some of the same measurements at their boundaries. When I kept the total bandwidth fixed, passing those measurements around could cost more time than the extra workers saved. <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#distributed-2d-simulation">Distributed simulation results</a></p>
             <p>My thesis is titled <cite>Resource-Constrained FPGA Implementations of Surface-Code Neural Decoders: Verification, Experimental Evaluation and Scalable Integration</cite>. Its companion repository includes the board designs, reproducible simulations and measured results.</p>
           </section>
           <section class="sources" aria-labelledby="sources-title">
@@ -92,7 +118,8 @@
             <div class="source-links">
               <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders">Thesis repository</a>
               <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md">Measurements and scope</a>
-              <a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/ATTRIBUTION.md">Original neural models and papers</a>
+              <a href="https://posedge-course.github.io/learn/level-11/">Posedge lesson on my spatial decoder</a>
+              <a href="https://posedge-course.github.io/learn/level-12/">Posedge lesson on my history-based decoder</a>
             </div>
           </section>
           <div data-photos="thesis"></div>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#c2b6f1">
+  <meta name="theme-color" content="#f3efdf">
   <meta name="description" content="Research and engineering by Mohit Garg, research assistant at Melbourne’s IBM Quantum Hub. Explore FPGA decoder measurements, Caltech radio maps and projects from the workbench.">
   <meta property="og:title" content="Mohit Garg · Research &amp; engineering">
-  <meta property="og:description" content="A chip on my desk, a camera above a dining-hall bin and a pulsar on a radio map. Five jacket pins tell the stories behind my work.">
+  <meta property="og:description" content="My FPGA decoder measurements, experiments with IBM quantum hardware, and notes on what I learned from both.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sp1cyju1ce.github.io/">
   <meta property="og:image" content="https://sp1cyju1ce.github.io/assets/portfolio-preview.jpg">
@@ -26,132 +26,21 @@
   <script defer src="./photos.js"></script>
 </head>
 <body>
-  <a class="skip" href="#research">Skip the 3D story and read my research</a>
+  <a class="skip" href="#research">Skip to my research</a>
   <header class="mast">
-    <a class="signature" href="#overview" aria-label="Mohit Garg home">mg<span>.</span></a>
+    <a class="signature" href="#research" aria-label="Mohit Garg home">mg<span>.</span></a>
     <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#work">Projects</a><a href="#experience"><span class="nav-full">Experience</span><span class="nav-mini">Roles</span></a><a href="#about">About</a></nav>
-    <a href="#contact" class="hello-link" aria-label="Say hello"><span class="hello-text">Say hello</span><span class="hello-mark" aria-hidden="true">✳</span></a>
+    <a href="mailto:mohitgarg@student.unimelb.edu.au" class="hello-link" aria-label="Email Mohit Garg"><span class="hello-text">Email me</span><span class="hello-mark" aria-hidden="true">✳</span></a>
   </header>
   <main id="main">
-    <div class="story-world" id="overview">
-      <div class="studio-sticky">
-        <div class="studio-back"></div>
-        <div class="paper-grain"></div>
-        <div class="name-poster" aria-hidden="true"><span>Mohit</span><span>Garg</span></div>
-        <div class="scene-space">
-          <template id="jacket-photos">
-            <img class="stand-in" src="./scene/portrait.webp" alt="" width="1180" height="1291" fetchpriority="high">
-            <img class="stand-in pin-overlay" src="./scene/jacket-pins.webp" width="1180" height="1291" alt="">
-          </template>
-          <noscript>
-            <img class="stand-in" src="./scene/portrait.webp" alt="" width="1180" height="1291" fetchpriority="high">
-            <img class="stand-in pin-overlay" src="./scene/jacket-pins.webp" width="1180" height="1291" alt="">
-          </noscript>
-          <canvas data-career-scene role="img" aria-label="Interactive sculpt of Mohit. In orbit mode, drag or use the arrow keys to turn the model, Home to reset and Escape to return."></canvas>
-            <nav class="pin-links" hidden aria-label="Story pins on the jacket">
-              <a href="#thesis" data-x=".283" data-y=".527" aria-label="Explore the IBM Quantum Hub chip pin"><span>IBM Quantum Hub</span></a>
-              <a href="#food-waste" data-x=".29746" data-y=".63129" aria-label="Explore the food waste apple-core pin"><span>Food waste</span></a>
-              <a href="#caltech-research" data-x=".64153" data-y=".72889" aria-label="Explore the Caltech radio dish pin"><span>Caltech pulsars</span></a>
-              <a href="#vicgov" data-x=".69" data-y=".489" aria-label="Explore the award rosette"><span>VicGov win</span></a>
-              <a href="#liquid" data-x=".657" data-y=".620" aria-label="Explore the oscilloscope pin"><span>Moku tutorial</span></a>
-            </nav>
-          <script>
-            // Start the portrait immediately on a jacket visit. On a reading
-            // link the image elements stay in the template until the tour is in view.
-            {
-              const photos = document.getElementById("jacket-photos");
-              const pins = photos.parentElement.querySelectorAll(".pin-links a");
-              if (!location.hash || location.hash === "#overview" || location.hash === "#story" ||
-                  Array.from(pins).some(pin => pin.hash === location.hash)) {
-                photos.replaceWith(photos.content);
-              } else {
-                addEventListener("load", () => {
-                  if (!document.documentElement.classList.contains("scripted")) photos.replaceWith(photos.content);
-                }, {once:true});
-              }
-            }
-          </script>
-        </div>
-        <div class="paper-grain over"></div>
-      </div>
-      <section class="opening" aria-labelledby="intro-name">
-        <h1 id="intro-name" class="sr-only">Mohit Garg</h1>
-        <div class="opening-inner">
-          <div class="hello-note" aria-hidden="true">Hey, I’m
-            <svg viewBox="0 0 95 50" fill="none"><path d="M2 3c18 0 35 3 40 15 5 14-12 16-13 5-2-10 17-13 28-10 12 3 20 12 27 23m-14-9 15 10 2-15"/></svg>
-          </div>
-          <svg class="glints" viewBox="0 0 66 80" aria-hidden="true"><path d="M37 0c-1 23-3 28-20 33 17 2 19 7 21 29 2-22 5-27 21-30C43 30 40 23 37 0ZM9 51c-1 8-2 10-8 12 7 0 8 3 9 12 1-9 2-11 9-13-7-1-8-2-10-11Z"/></svg>
-          <div class="hero-blurb">
-            <p class="hand">Researcher &amp; engineer</p>
-            <p>I’m a research assistant at the University of Melbourne’s IBM Quantum Hub. The little FPGA on my desk runs neural networks that help decode quantum errors.</p>
-            <a class="hero-research" href="./work/thesis.html">My FPGA thesis notes<span aria-hidden="true"> →</span></a>
-            <a class="print-site" href="https://sp1cyju1ce.github.io/">sp1cyju1ce.github.io</a>
-          </div>
-          <button class="orbit-toggle" hidden type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.3" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="6.5"/></svg><span>Turn the portrait</span></button><a class="scroll-link" href="#story"><span class="scroll-icon" aria-hidden="true"></span>Scroll through my pins</a>
-        </div>
-      </section>
-      <div class="story-section" id="story" role="region" aria-label="Five stories from my jacket">
-        <section class="story-stop decoder-stop" id="thesis" data-point="focus-1" aria-labelledby="s1">
-          <div class="story-copy"><p class="dateline">University of Melbourne · Quantum error correction</p>
-            <h2 id="s1">At the IBM <br><i>Quantum Hub.</i></h2>
-            <p>The chip pin is for my master’s thesis. I got two existing neural decoders running on my FPGA and used records from IBM’s quantum computers to see how often each failed. I now work at the Hub as a research assistant.</p>
-            <a class="ink-link" href="./work/thesis.html">See the decoders on my bench</a>
-          </div>
-        </section>
-        <section class="story-stop" id="food-waste" data-point="focus-4" data-wash="#d9e7b5" aria-labelledby="food-story-title">
-          <div class="story-copy"><p class="dateline">Food waste · Georgia Tech</p>
-            <h2 id="food-story-title">A week above<br><i>the dining-hall bin.</i></h2>
-            <p>Ivan Zou and I hung a camera over a dining-hall bin to see which foods students threw away. Ivan carried the work forward with Raccoon Eyes. Today, Georgia State’s dining team uses its data to adjust portion sizes.</p>
-            <a class="ink-link" href="./work/food-waste.html">See what the camera saw</a>
-          </div>
-        </section>
-        <section class="story-stop" id="caltech-research" data-point="focus-5" data-wash="#c4d9ec" aria-labelledby="caltech-story-title">
-          <div class="story-copy"><p class="dateline">Caltech GROWTH SURF · Radio astronomy</p>
-            <h2 id="caltech-story-title">Is that the<br><i>same pulsar?</i></h2>
-            <p>I marked known pulsars on ASKAP radio maps. Sometimes my mark landed right on a bright spot. Sometimes it sat just off to one side. I went back to the images to work out which matches I could trust.</p>
-            <a class="ink-link" href="./work/caltech.html">See the radio maps and my talk</a>
-          </div>
-        </section>
-        <section class="story-stop award-stop" id="vicgov" data-point="focus-2" aria-labelledby="s2">
-          <div class="story-copy"><p class="dateline">VicGov Hackathon · 2025</p>
-            <h2 id="s2">Eleven pitches.<br><i>Ours was Ask Policy.</i></h2>
-            <p>Our team wanted frontline staff to be able to find another department’s policy right inside Teams. I worked out what it would cost. We won the interdepartmental productivity category.</p>
-            <a class="ink-link" href="./work/vicgov.html">Meet the winning team</a>
-          </div>
-        </section>
-        <section class="story-stop moku-stop" id="liquid" data-point="focus-3" aria-labelledby="s3">
-          <div class="story-copy"><p class="dateline">Liquid Instruments · 2025</p>
-            <h2 id="s3">Can a network<br><i>hear a frequency?</i></h2>
-            <p>I taught one layer of neurons to pick out frequencies in a signal, then put it on a Moku instrument. On the oscilloscope you can see what happens when I add noise to the input.</p>
-            <a class="ink-link" href="./work/moku.html">See the oscilloscope traces</a>
-          </div>
-        </section>
-      </div>
-      <nav class="story-rail" hidden aria-label="Jump to a story">
-        <a href="#overview" aria-label="Portrait"><span aria-hidden="true" class="rail-signature">mg.</span></a>
-        <a href="#thesis" aria-label="IBM Quantum Hub"><span aria-hidden="true" class="pin-sample chip"></span></a>
-        <a href="#food-waste" aria-label="Food waste"><span aria-hidden="true" class="pin-sample apple"></span></a>
-        <a href="#caltech-research" aria-label="Caltech pulsar research"><span aria-hidden="true" class="pin-sample dish"></span></a>
-        <a href="#vicgov" aria-label="VicGov Hackathon"><span aria-hidden="true" class="pin-sample ribbon"></span></a>
-        <a href="#liquid" aria-label="Liquid Instruments"><span aria-hidden="true" class="pin-sample scope"></span></a>
-      </nav>
-    </div>
-    <section class="research" id="research" aria-labelledby="research-title">
+    <section class="research" id="research" aria-labelledby="researcher-name">
       <div class="page-width">
-        <header class="work-head"><h2 id="research-title">Research <i>notes.</i></h2></header>
-        <article class="bench-study" aria-labelledby="bench-title">
-          <div class="study-copy">
-            <p class="study-context">Master’s thesis · University of Melbourne, 2026</p>
-            <h3 id="bench-title">Decoding quantum errors on a small FPGA</h3>
-            <p>I implemented two existing neural decoders on the board beside my laptop. For the spatial decoder, I changed where it kept its data and when it did the arithmetic. The neural stage finished in about a fifth of the clock cycles.</p>
-            <figure class="timing-note">
-              <figcaption>Neural-stage clock cycles at 100 MHz, code distance 5</figcaption>
-              <dl>
-                <div class="timing-row"><dt>Earlier design</dt><dd><span class="timing-track" aria-hidden="true"><span></span></span><b>22,632</b></dd></div>
-                <div class="timing-row revised"><dt>Revised design</dt><dd><span class="timing-track" aria-hidden="true"><span></span></span><b>4,377</b></dd></div>
-              </dl>
-            </figure>
-            <div class="study-links"><a href="./work/thesis.html">Read my thesis notes</a><a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#physical-arty-measurements">Code &amp; measurements</a></div>
+        <div class="research-intro">
+          <div class="research-intro-copy">
+            <h1 id="researcher-name">Mohit Garg<span aria-hidden="true">.</span></h1>
+            <p class="research-role">Research assistant, IBM Quantum Hub<br>University of Melbourne</p>
+            <p class="research-lead">I build hardware for quantum error correction. For my thesis, I got two neural decoders running on this FPGA. Then I tested a neural first pass on records from IBM’s quantum hardware. In 17 of 23 settings, the matching decoder failed more often.</p>
+            <div class="intro-links"><a class="primary-read" href="./work/thesis.html">Read my thesis notes <span aria-hidden="true">→</span></a><a href="./assets/Mohit-Garg-CV.pdf">CV (PDF)</a><a href="mailto:mohitgarg@student.unimelb.edu.au">Email</a><a href="https://github.com/Sp1cyJu1ce">GitHub</a></div>
           </div>
           <figure class="bench-film">
             <img class="print-board" src="./assets/work/arty-board-768.jpg" width="768" height="432" alt="My powered Artix-7 board beside my laptop." loading="lazy">
@@ -164,7 +53,28 @@
             </div>
             <figcaption id="bench-caption">My Arty A7-100T running the board test.</figcaption>
           </figure>
-        </article>
+        </div>
+        <div class="research-heading"><h2>From my <i>thesis.</i></h2><a href="#overview">The stories behind my jacket pins <span aria-hidden="true">↘</span></a></div>
+        <div class="thesis-notes">
+          <article class="study-copy" aria-labelledby="bench-title">
+            <h3 id="bench-title">Getting the decoder to run faster</h3>
+            <p>In my first design, arithmetic units sat idle waiting for data. I split the memory into banks so they could read in parallel. On a preloaded distance-five frame, the spatial neural stage took 38.73 µs on my fastest build.</p>
+            <figure class="timing-note">
+              <figcaption>Spatial neural stage on the Arty A7-100T, excluding loading and global decoding</figcaption>
+              <dl>
+                <div class="timing-row"><dt>Baseline · 100 MHz</dt><dd><span class="timing-track" aria-hidden="true"><span></span></span><b>226.32 µs</b></dd></div>
+                <div class="timing-row revised"><dt>Fastest · 90 MHz</dt><dd><span class="timing-track" aria-hidden="true"><span></span></span><b>38.73 µs</b></dd></div>
+              </dl>
+            </figure>
+            <div class="study-links"><a href="https://github.com/Sp1cyJu1ce/fpga-qec-decoders/blob/main/docs/results.md#physical-arty-measurements">Code and board measurements</a></div>
+          </article>
+          <article class="study-copy" aria-labelledby="memory-title">
+            <h3 id="memory-title">When the extra decoder hurt</h3>
+            <p>I designed and ran surface-code memory circuits on IBM’s <code>ibm_miami</code> and decoded the records offline. In 17 of 23 settings, the matching decoder failed more often when I put a neural stage in front of it. In the other six, I couldn’t resolve a difference.</p>
+            <p>What I wanted to know next was what information the matching decoder had lost when the first stage acted.</p>
+            <div class="study-links"><a href="./work/thesis.html#ibm-memory">See the repeated-check experiment</a></div>
+          </article>
+        </div>
         <article class="sky-study" aria-labelledby="sky-title">
           <a class="sky-plate" href="./work/caltech.html#results" aria-label="Inspect the three Caltech radio maps and candidate matches">
             <img src="./assets/work/caltech-source-checks.webp" width="1479" height="322" loading="lazy" decoding="async" alt="Three radio maps. The catalogue and survey marks coincide on the left and sit progressively farther apart to the right.">
@@ -183,6 +93,10 @@
         <header class="work-head project-heading"><h2 id="work-title">Selected <i>projects.</i></h2>
           <a class="notebook-link" href="./work/notebook.html"><span class="notebook-token" aria-hidden="true"><i></i></span><span>Open my project notebook</span><span aria-hidden="true">↗</span></a>
         </header>
+        <a class="course-feature" href="https://posedge-course.github.io/learn/" aria-labelledby="course-title">
+          <img src="./assets/work/notebook-logic.webp" width="954" height="238" loading="lazy" alt="Clock and input traces from the flip-flop exercise in Posedge.">
+          <div class="project-caption"><h3 id="course-title">Posedge</h3><p>I built this free FPGA course around a question I ask at the bench: what should happen on the next clock edge? In the last two of its 13 levels, you can work through the spatial and spatiotemporal decoders from my thesis.</p><span>Open the course <span aria-hidden="true">↗</span></span></div>
+        </a>
         <div class="selected-projects">
           <a class="food-project" href="./work/food-waste.html" aria-labelledby="food-feature-title">
             <div class="field-prints" data-work-motion>
@@ -203,7 +117,6 @@
         <details class="more-group project-index" id="project-index">
           <summary id="index-title">More projects</summary>
           <nav aria-label="More projects"><ul>
-            <li><a href="./work/notebook.html#posedge">Posedge <small>Hands-on FPGA course</small></a></li>
             <li><a id="ares" href="./work/notebook.html#ares">ARES Rocketry <small>Radio receiver experiments</small></a></li>
             <li><a href="./work/palabrar.html">Palabrar <small>Spanish vocabulary</small></a></li>
             <li><a href="./work/notebook.html#booty-dash">Booty Dash <small>Motion-controlled pirate runner</small></a></li>
@@ -231,7 +144,7 @@
               <p>I wrote a Fourier tutorial for Moku and tested its Python API. To check the model on the instrument, I added noise to the input and watched what came out on the oscilloscope.</p>
               <figure class="entry-photo"><img src="./assets/work/moku-oscilloscope.webp" width="1450" height="1080" loading="lazy" alt="The Moku display shows pulse-shaped peaks and a noisy waveform on its oscilloscope channels."><figcaption>The oscilloscope view from my Moku tutorial.</figcaption></figure>
               <a class="ink-link" href="./work/moku.html">Open the experiment</a></div></details>
-            <details id="nyu"><summary><span><b>NYU Abu Dhabi</b> <small>Research associate</small></span><span class="time">Dec 2024 – Mar 2025</span></summary><div>
+            <details id="nyu"><summary><span><b>NYU Abu Dhabi</b> <small>Research volunteer</small></span><span class="time">Dec 2024 – Mar 2025</span></summary><div>
               <p>I tested whether coding assistants repeated known mistakes in Python data-science libraries. I tried asking for the same thing in different ways, then checked the code each answer produced.</p>
               <figure class="entry-photo"><img src="./assets/work/nyu-prompt-worksheet.webp" width="1000" height="637" loading="lazy" alt="Three Python prompts from the January research worksheet."><figcaption>Three prompts from my January 2025 worksheet, retypeset for the page.</figcaption></figure>
               <a class="ink-link" href="./work/nyu.html">Read the prompts</a></div></details>
@@ -317,12 +230,115 @@
           </details></div>
       </div>
     </section>
+    <div class="story-world" id="overview">
+      <div class="studio-sticky">
+        <div class="studio-back"></div>
+        <div class="paper-grain"></div>
+        <div class="name-poster" aria-hidden="true"><span>Mohit</span><span>Garg</span></div>
+        <div class="scene-space">
+          <template id="jacket-photos">
+            <img class="stand-in" src="./scene/portrait.webp" alt="" width="1180" height="1291" fetchpriority="high">
+            <img class="stand-in pin-overlay" src="./scene/jacket-pins.webp" width="1180" height="1291" alt="">
+          </template>
+          <noscript>
+            <img class="stand-in" src="./scene/portrait.webp" alt="" width="1180" height="1291" fetchpriority="high">
+            <img class="stand-in pin-overlay" src="./scene/jacket-pins.webp" width="1180" height="1291" alt="">
+          </noscript>
+          <canvas data-career-scene role="img" aria-label="Interactive sculpt of Mohit. In orbit mode, drag or use the arrow keys to turn the model, Home to reset and Escape to return."></canvas>
+            <nav class="pin-links" hidden aria-label="Story pins on the jacket">
+              <a href="#thesis" data-x=".283" data-y=".527" aria-label="Explore the IBM Quantum Hub chip pin"><span>IBM Quantum Hub</span></a>
+              <a href="#food-waste" data-x=".29746" data-y=".63129" aria-label="Explore the food waste apple-core pin"><span>Food waste</span></a>
+              <a href="#caltech-research" data-x=".64153" data-y=".72889" aria-label="Explore the Caltech radio dish pin"><span>Caltech pulsars</span></a>
+              <a href="#vicgov" data-x=".69" data-y=".489" aria-label="Explore the award rosette"><span>VicGov win</span></a>
+              <a href="#liquid" data-x=".657" data-y=".620" aria-label="Explore the oscilloscope pin"><span>Moku tutorial</span></a>
+            </nav>
+          <script>
+            // Start the portrait immediately on a jacket visit. On a reading
+            // link the image elements stay in the template until the tour is in view.
+            {
+              const photos = document.getElementById("jacket-photos");
+              const pins = photos.parentElement.querySelectorAll(".pin-links a");
+              if (location.hash === "#overview" || location.hash === "#story" ||
+                  Array.from(pins).some(pin => pin.hash === location.hash)) {
+                photos.replaceWith(photos.content);
+              } else {
+                addEventListener("load", () => {
+                  if (!document.documentElement.classList.contains("scripted")) photos.replaceWith(photos.content);
+                }, {once:true});
+              }
+            }
+          </script>
+        </div>
+        <div class="paper-grain over"></div>
+      </div>
+      <section class="opening" aria-labelledby="intro-name">
+        <h2 id="intro-name" class="sr-only">The stories behind my jacket pins</h2>
+        <div class="opening-inner">
+          <div class="hello-note" aria-hidden="true">Hey, I’m
+            <svg viewBox="0 0 95 50" fill="none"><path d="M2 3c18 0 35 3 40 15 5 14-12 16-13 5-2-10 17-13 28-10 12 3 20 12 27 23m-14-9 15 10 2-15"/></svg>
+          </div>
+          <svg class="glints" viewBox="0 0 66 80" aria-hidden="true"><path d="M37 0c-1 23-3 28-20 33 17 2 19 7 21 29 2-22 5-27 21-30C43 30 40 23 37 0ZM9 51c-1 8-2 10-8 12 7 0 8 3 9 12 1-9 2-11 9-13-7-1-8-2-10-11Z"/></svg>
+          <div class="hero-blurb">
+            <p class="hand">Researcher &amp; engineer</p>
+            <p>I’m a research assistant at the University of Melbourne’s IBM Quantum Hub. The little FPGA on my desk runs neural networks that help decode quantum errors.</p>
+            <a class="hero-research" href="./work/thesis.html">My FPGA thesis notes<span aria-hidden="true"> →</span></a>
+            <a class="print-site" href="https://sp1cyju1ce.github.io/">sp1cyju1ce.github.io</a>
+          </div>
+          <button class="orbit-toggle" hidden type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.3" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="6.5"/></svg><span>Turn the portrait</span></button><a class="scroll-link" href="#story"><span class="scroll-icon" aria-hidden="true"></span>Scroll through my pins</a>
+        </div>
+      </section>
+      <div class="story-section" id="story" role="region" aria-label="Five stories from my jacket">
+        <section class="story-stop decoder-stop" id="thesis" data-point="focus-1" aria-labelledby="s1">
+          <div class="story-copy"><p class="dateline">University of Melbourne · Quantum error correction</p>
+            <h2 id="s1">At the IBM <br><i>Quantum Hub.</i></h2>
+            <p>I got two existing neural decoders running on the FPGA on my desk. Testing a neural first pass on real quantum-memory records gave me a surprise. In 17 of 23 settings it made the matching decoder less accurate. I’m following up on that work at the Hub.</p>
+            <a class="ink-link" href="./work/thesis.html">See the decoders on my bench</a>
+          </div>
+        </section>
+        <section class="story-stop" id="food-waste" data-point="focus-4" data-wash="#d9e7b5" aria-labelledby="food-story-title">
+          <div class="story-copy"><p class="dateline">Food waste · Georgia Tech</p>
+            <h2 id="food-story-title">A week above<br><i>the dining-hall bin.</i></h2>
+            <p>At Georgia Tech, Ivan Zou and I hung a camera over a dining-hall bin to see which foods students threw away. Ivan later carried the idea forward with Raccoon Eyes. Georgia State’s dining team uses that system to adjust portion sizes.</p>
+            <a class="ink-link" href="./work/food-waste.html">See what the camera saw</a>
+          </div>
+        </section>
+        <section class="story-stop" id="caltech-research" data-point="focus-5" data-wash="#c4d9ec" aria-labelledby="caltech-story-title">
+          <div class="story-copy"><p class="dateline">Caltech GROWTH SURF · Radio astronomy</p>
+            <h2 id="caltech-story-title">Is that the<br><i>same pulsar?</i></h2>
+            <p>I marked known pulsars on ASKAP radio maps. Sometimes my mark landed right on a bright spot. Sometimes it sat just off to one side. I went back to the images to work out which matches I could trust.</p>
+            <a class="ink-link" href="./work/caltech.html">See the radio maps and my talk</a>
+          </div>
+        </section>
+        <section class="story-stop award-stop" id="vicgov" data-point="focus-2" aria-labelledby="s2">
+          <div class="story-copy"><p class="dateline">VicGov Hackathon · 2025</p>
+            <h2 id="s2">Eleven pitches.<br><i>Ours was Ask Policy.</i></h2>
+            <p>Our team wanted frontline staff to be able to find another department’s policy right inside Teams. I worked out what it would cost. We won the interdepartmental productivity category.</p>
+            <a class="ink-link" href="./work/vicgov.html">Meet the winning team</a>
+          </div>
+        </section>
+        <section class="story-stop moku-stop" id="liquid" data-point="focus-3" aria-labelledby="s3">
+          <div class="story-copy"><p class="dateline">Liquid Instruments · 2025</p>
+            <h2 id="s3">Can a network<br><i>hear a frequency?</i></h2>
+            <p>I taught one layer of neurons to pick out frequencies in a signal, then put it on a Moku instrument. On the oscilloscope you can see what happens when I add noise to the input.</p>
+            <a class="ink-link" href="./work/moku.html">See the oscilloscope traces</a>
+          </div>
+        </section>
+      </div>
+      <nav class="story-rail" hidden aria-label="Jump to a story">
+        <a href="#overview" aria-label="Portrait"><span aria-hidden="true" class="rail-signature">mg.</span></a>
+        <a href="#thesis" aria-label="IBM Quantum Hub"><span aria-hidden="true" class="pin-sample chip"></span></a>
+        <a href="#food-waste" aria-label="Food waste"><span aria-hidden="true" class="pin-sample apple"></span></a>
+        <a href="#caltech-research" aria-label="Caltech pulsar research"><span aria-hidden="true" class="pin-sample dish"></span></a>
+        <a href="#vicgov" aria-label="VicGov Hackathon"><span aria-hidden="true" class="pin-sample ribbon"></span></a>
+        <a href="#liquid" aria-label="Liquid Instruments"><span aria-hidden="true" class="pin-sample scope"></span></a>
+      </nav>
+    </div>
   </main>
   <footer id="contact"><div class="page-width">
     <div class="contact-main"><h2>Say <i>hello.</i></h2>
-      <div class="footer-links"><a class="contact-primary" href="https://www.linkedin.com/in/mohitgarg545/">Message me on LinkedIn</a><a href="https://github.com/Sp1cyJu1ce">GitHub</a><a href="https://www.kaggle.com/mohitgarg545">Kaggle</a></div>
+      <div class="footer-links"><a class="contact-primary" href="mailto:mohitgarg@student.unimelb.edu.au">Email me</a><a href="./assets/Mohit-Garg-CV.pdf">CV (PDF)</a><a href="https://github.com/Sp1cyJu1ce">GitHub</a><a href="https://www.linkedin.com/in/mohitgarg545/">LinkedIn</a><a href="https://www.kaggle.com/mohitgarg545">Kaggle</a></div>
     </div>
-    <div class="colophon"><span>© Mohit Garg · 2026</span><a href="https://github.com/dayinji/sen-3d-resume">3D scroll code adapted from Sen Zheng</a><a href="#overview">Back to top</a></div>
+    <div class="colophon"><span>© Mohit Garg · 2026</span><a href="https://github.com/dayinji/sen-3d-resume">3D scroll code adapted from Sen Zheng</a><a href="#research">Back to top</a></div>
   </div></footer>
 </body>
 </html>

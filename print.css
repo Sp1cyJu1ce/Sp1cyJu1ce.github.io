@@ -98,3 +98,14 @@ footer { padding: 2mm 0 0; border-top: .6pt solid #aaa; }
 .food-project h3, .exp-list b, .study-links a, .footer-links a {
   font-family: Arial, sans-serif; letter-spacing: normal;
 }
+
+
+.story-world, .intro-links, .research-heading > a, .course-feature img, .course-feature .project-caption > span { display: none !important; }
+.research-intro { display: grid; grid-template-columns: minmax(0,1fr) 57mm; gap: 7mm; align-items: start; }
+.research-intro h1 { font: bold 27pt/1.1 Arial, sans-serif; letter-spacing: normal; }
+.research-role { margin: 1mm 0; font-size: 9pt; }
+.research-lead { margin-top: 2mm; font-size: 10pt; }
+.research-heading { margin: 4mm 0 2mm; padding-bottom: 1mm; }
+.research-heading h2 { font: bold 15pt/1.2 Arial, sans-serif; letter-spacing: normal; }
+.thesis-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; break-inside: avoid; }
+.course-feature { display: block; margin: 0 0 3mm; padding: 2mm 0; }

@@ -246,6 +246,19 @@ h1 em {
 .supplement img, .photo-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); }
 .supplement figcaption, .photo-figure figcaption { max-width: 68ch; margin-top: .55rem; border-left: 3px solid var(--accent); padding-left: .65rem; }
 .bench-reading .chip-photo, .field-setup .supplement { margin: 0; }
+.board-builds { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .9rem; line-height: 1.4; }
+.board-builds caption, .memory-outcomes figcaption { text-align: left; font-size: 1rem; font-weight: 650; }
+.board-builds caption { padding-bottom: .6rem; }
+.board-builds th, .board-builds td { padding: .48rem .25rem; border-bottom: 1px solid var(--rule); text-align: right; }
+.board-builds thead th { font-weight: 550; color: var(--muted); font-size: .77rem; }
+.board-builds tbody th { font-weight: 500; }
+.board-builds tr > :first-child { text-align: left; padding-left: 0; }
+.board-builds tr > :last-child { padding-right: 0; }
+.memory-outcomes { margin: 1.3rem 0; padding: 1rem 0; border-block: 1px solid var(--rule); max-width: 62ch; }
+.outcome-band { height: .8rem; margin: .7rem 0; background: var(--accent); }
+.outcome-band::before { content: ''; display: block; width: calc(100% * 17 / 23); height: 100%; background: var(--project-ink); }
+.memory-outcomes ul { display: flex; flex-wrap: wrap; gap: .25rem 1.35rem; margin: 0; padding: 0; list-style: none; font-size: .95rem; }
+.memory-outcomes p { font-size: .89rem; line-height: 1.5; color: var(--muted); margin: .45rem 0 0; }
 .chip-photo figcaption, .field-setup figcaption { font-size: .83rem; }
 figure a[href$=".webp"]:has(img) { cursor: zoom-in; }
 .supplement > a:has(img), .photo-figure > a:has(img) { display: block; width: fit-content; max-width: 100%; }

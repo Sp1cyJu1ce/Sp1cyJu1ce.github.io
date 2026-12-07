@@ -81,6 +81,7 @@
       rootStyle.setProperty("--mast-height", mastHeight + "px");
     }
     geometry = {
+      start: worldBox.top + scrollY,
       tops: starts.map((top, i) => top + stops[i].offsetHeight * .32),
       boundaries: [worldBox.top + scrollY, ...starts, end],
       width: innerWidth,
@@ -99,7 +100,7 @@
         };
       })]
     };
-    if (previous && (previous.width !== innerWidth || previous.inner !== inner) && lastScroll > 0 &&
+    if (previous && (previous.width !== innerWidth || previous.inner !== inner) && lastScroll >= previous.start &&
         lastScroll < previous.end - previous.inner * .25) {
       // The same scroll offset can mean another pin after rotating a phone.
       // Keep the reader's place inside their current chapter.
@@ -125,7 +126,7 @@
   function cameraPosition(y) {
     const tops = geometry.tops;
     const line = y + geometry.inner * 0.52;
-    if (line <= tops[0]) return dwell(clamp(y / Math.max(1, tops[0] - geometry.inner * .52)));
+    if (line <= tops[0]) return dwell(clamp((y - geometry.start) / Math.max(1, tops[0] - geometry.start - geometry.inner * .52)));
     for (let i = 0; i < tops.length - 1; i++) {
       if (line <= tops[i + 1]) return i + 1 + dwell((line - tops[i]) / Math.max(1, tops[i + 1] - tops[i]));
     }
@@ -139,11 +140,10 @@
     const scrollingUp = y < lastScroll;
     lastScroll = y;
     const height = geometry.inner;
-    // The sticky canvas can extend underneath the following research section.
-    // Use the tour's actual end to decide when its rendering is useful.
-    const tourVisible = y + height * .25 < geometry.end;
-    // A reader coming back up can start downloading the poster before it appears.
-    if (deferredPhotos?.isConnected && (tourVisible || (scrollingUp && y < geometry.end + height))) {
+    const tourY = y - geometry.start;
+    const tourVisible = y + height > geometry.start && y + height * .25 < geometry.end;
+    const approachingFromBelow = scrollingUp && y >= geometry.end && y < geometry.end + height;
+    if (deferredPhotos?.isConnected && (tourVisible || approachingFromBelow)) {
       deferredPhotos.replaceWith(deferredPhotos.content);
       positionPins();
     }
@@ -158,16 +158,16 @@
     header.classList.toggle("pinned", y > 75);
     const activeSection = geometry.sections.filter(item => item.top <= y + height * .52).at(-1);
     for (const item of sectionLinks) setCurrent(item.link, item.link === activeSection?.link, "location");
-    rail.hidden = y < height * .47 || y > geometry.end - height * .5;
-    if (y >= geometry.end && lastShot === stops.length) return;
-    if (y > height * .16 && (world.classList.contains("orbiting") || orbit?.hasAttribute("aria-busy"))) {
+    rail.hidden = tourY < height * .47 || y > geometry.end - height * .5;
+    if (!tourVisible && (tourY < 0 || lastShot === stops.length)) return;
+    if (tourY > height * .16 && (world.classList.contains("orbiting") || orbit?.hasAttribute("aria-busy"))) {
       canvas.dispatchEvent(new CustomEvent("studio:mode", {detail:{mode:"story"}}));
     }
     const raw = cameraPosition(y);
     const shot = reduce.matches ? Math.round(raw) : raw;
     const first = Math.floor(shot);
     const storyProgress = clamp(shot);
-    const entering = clamp(y / Math.max(1,height * .44));
+    const entering = clamp(tourY / Math.max(1,height * .44));
     world.style.setProperty("--studio-color", colors[first]);
     world.style.setProperty("--next-color", colors[Math.min(first + 1, colors.length - 1)]);
     world.style.setProperty("--tint", (shot - first).toFixed(3));
@@ -184,7 +184,7 @@
     world.style.setProperty("--mobile-bottom", ((innerHeight <= 710 ? 16 : 13) * (1 - storyProgress)) + "%");
     world.style.setProperty("--art-opacity", (1 - entering).toFixed(3));
     world.style.setProperty("--poster-shift", (reduce.matches ? 0 : -42 * entering) + "px");
-    world.style.setProperty("--caption-opacity", (1 - clamp(y / (height * .23))).toFixed(3));
+    world.style.setProperty("--caption-opacity", (1 - clamp(tourY / (height * .23))).toFixed(3));
     world.style.setProperty("--scene-shift", (narrow.matches ? 0 : -21 * storyProgress).toFixed(3) + "%");
     const frameA=geometry.mobileFrames[first], frameB=geometry.mobileFrames[Math.min(first+1, stops.length)];
     const lift=narrow.matches ? frameA.lift + (frameB.lift-frameA.lift)*mix : 0;
@@ -207,7 +207,7 @@
     }
     const active = Math.round(shot);
     buttons.forEach((btn, index) => setCurrent(btn, index === active, "step"));
-    const hidePins = y > height * .08 || world.classList.contains("orbiting");
+    const hidePins = tourY > height * .08 || world.classList.contains("orbiting");
     if (!hidePins) positionPins();
     pinLinks.hidden = hidePins;
   }
