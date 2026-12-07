@@ -27,8 +27,8 @@
 .name-poster span:first-child{transform:rotate(-4deg)}.name-poster span:last-child{transform:rotate(3deg)}
 .scene-space{position:absolute;inset:0;transform:translate(var(--scene-shift),var(--mobile-lift,0px));transform-origin:50% 62%;pointer-events:none}
 .scene-space .stand-in{position:absolute;width:auto;max-width:none;height:88%;bottom:-1px;left:50%;transform:translateX(-50%);object-fit:contain;object-position:bottom}
-.scene-space canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .18s linear}
-.scene-space.scene-ready canvas{opacity:1}.scene-space.scene-ready .stand-in{visibility:hidden}
+.scene-space canvas{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:hidden;opacity:0;transition:opacity .18s linear}
+.scene-space.scene-ready canvas{visibility:visible;opacity:1}.scene-space.scene-ready .stand-in{visibility:hidden}
 .opening{height:100vh;height:100svh;min-height:545px;position:relative;z-index:1;pointer-events:none}
 .opening-inner{height:100%;position:relative;max-width:1800px;margin:auto}
 .hello-note{position:absolute;left:8%;top:17.4%;font:400 clamp(1.65rem,2.9vw,3rem)/1 var(--hand);color:#38266e;transform:rotate(-10deg);opacity:var(--art-opacity)}
@@ -417,11 +417,12 @@ html:not(.scripted) .story-copy{background:#fff9eff5;padding:24px}
 }
 
 
-/* Keep the evidence and contact links readable before the interactive jacket loads. */
-.research { padding-top: calc(var(--mast-height,77px) + clamp(1.6rem,4vw,4rem)); border-top: 0; }
+/* The FPGA bench, surface code and measurements follow the jacket tour. */
 .research-intro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spread-gap); align-items: center; }
-.research-intro h1 { font: 740 clamp(3.3rem,6.5vw,6.45rem)/.98 var(--display); letter-spacing: -.08em; }
-.research-intro h1 span { color: #614c91; }
+.research-intro-copy { min-width: 0; }
+.research-title { max-width: 15ch; font: 680 clamp(2.65rem,5vw,5rem)/1.02 var(--display); letter-spacing: -.064em; text-wrap: balance; overflow-wrap: anywhere; }
+.research-title span { color: #614c91; }
+.surface-copy { overflow-anchor: none; }
 .research-role { margin: .9rem 0 1.2rem; font: 500 1rem/1.45 var(--body); color: #585142; }
 .research-lead { max-width: 47ch; font-size: clamp(1.05rem,1.45vw,1.3rem); line-height: 1.5; }
 .intro-links { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem 1rem; margin-top: 1.25rem; }
@@ -486,4 +487,49 @@ html:not(.scripted) .story-copy{background:#fff9eff5;padding:24px}
 @container (max-width: 23rem) {
   /* Show the first four cycles at a size where the clock edges are distinguishable. */
   .course-wave img { aspect-ratio: 2.2; object-fit: cover; object-position: left center; }
+}
+
+@media screen {
+  .hero-research, .next-research {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+    max-width: 100%; min-height: 42px; padding: .45rem .8rem;
+    color: #36284e; background: #fff4bd; border: 1px solid #685077; border-radius: 3px;
+    box-shadow: 2px 2px 0 #574267; font: 650 .92rem/1.3 var(--body); text-decoration: none;
+  }
+  .hero-research span, .next-research span { font-size: 1.18em; }
+  :is(.hero-research, .next-research):is(:hover, :focus-visible) { background: #ffeb99; }
+  .story-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; margin-top: 1.1rem; }
+  .story-links .ink-link { display: inline-flex; align-items: center; min-height: 42px; margin: 0; }
+  html:not(.scripted) .story-copy .story-links { grid-area: link; }
+  html:not(.scripted) .story-links .ink-link { margin-top: 0; }
+  .story-world + .research { border-top: 1px solid #b8b1a7; padding-top: clamp(2.3rem,5vw,4.5rem); scroll-margin-top: -4px; }
+}
+
+@media screen and (max-width: 670px) and (min-height: 461px), screen and (max-width: 559px) {
+  .opening { height: auto; min-height: 100svh; }
+  .opening-inner {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0,1fr) auto auto;
+    container-type: inline-size;
+    align-items: end; column-gap: .5rem; min-height: 100svh; height: auto;
+  }
+  .hero-blurb { position: relative; inset: auto; grid-area: 2 / 1 / 3 / 3; padding: 1rem var(--margin) .3rem; }
+  .hero-research { min-height: 40px; margin-top: .6rem; }
+  .opening .orbit-toggle, .opening .scroll-link {
+    position: static; grid-row: 3; align-self: center; min-height: 40px;
+    margin-bottom: max(.3rem, env(safe-area-inset-bottom)); padding: .25rem .4rem;
+    font: 600 .76rem/1.2 var(--body); transform: none; white-space: normal;
+  }
+  .opening .orbit-toggle { grid-column: 1; justify-self: end; background: none; border-color: transparent; }
+  .opening .scroll-link { grid-column: 2; justify-self: start; }
+  .opening .orbit-toggle[hidden] + .scroll-link { grid-column: 1 / -1; justify-self: center; }
+  .story-links { gap: .15rem .9rem; margin-top: .65rem; }
+  .story-links .ink-link { margin: 0; }
+}
+@media screen and (max-width: 670px) and (min-height: 461px) and (max-height: 740px) {
+  .scene-space { bottom: calc(var(--mobile-bottom,16%) + var(--art-opacity) * clamp(20px, 220px - 24svh, 95px)); }
+}
+@container (max-width: 14em) {
+  /* With enlarged text the introduction can continue below the portrait. */
+  .hero-blurb { margin-top: 74svh; background: var(--lav); opacity: 1; }
+  .opening .scroll-link { opacity: 1; }
 }

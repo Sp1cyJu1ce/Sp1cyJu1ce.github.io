@@ -137,13 +137,11 @@
     frame = 0;
     if (!geometry) return;
     const y = Math.max(0, window.scrollY);
-    const scrollingUp = y < lastScroll;
     lastScroll = y;
     const height = geometry.inner;
     const tourY = y - geometry.start;
     const tourVisible = y + height > geometry.start && y + height * .25 < geometry.end;
-    const approachingFromBelow = scrollingUp && y >= geometry.end && y < geometry.end + height;
-    if (deferredPhotos?.isConnected && (tourVisible || approachingFromBelow)) {
+    if (deferredPhotos?.isConnected && tourVisible) {
       deferredPhotos.replaceWith(deferredPhotos.content);
       positionPins();
     }
@@ -358,7 +356,7 @@
     // The illustrated example can still be read if the interactive module is unavailable.
     import("./lattice.js").catch(() => {});
   }
-  if (!("IntersectionObserver" in window)) { loadPatch(); return; }
+  if (location.hash === "#surface-code" || !("IntersectionObserver" in window)) { loadPatch(); return; }
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     observer.disconnect();

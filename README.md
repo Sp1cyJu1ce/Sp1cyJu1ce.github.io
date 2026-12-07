@@ -2,7 +2,9 @@
 
 [Open the portfolio](https://sp1cyju1ce.github.io/)
 
-The homepage opens with FPGA measurements and quantum-memory results, with links to the CV, thesis notes and code. The jacket tour is an optional part of the page. Scrolling through it moves the camera from Mohit’s portrait to five pins. The chip introduces the IBM Quantum Hub and his FPGA thesis, the apple core his food-waste project, the radio dish his Caltech pulsar research, the rosette the VicGov win, and the oscilloscope his Moku tutorial. Each jacket pin links directly to its chapter. “Turn the portrait” opens a separate model that can be rotated with a pointer or arrow keys. Home resets the view and Escape returns to the story.
+The homepage opens with Mohit’s jacket. Scrolling moves the camera from his portrait to five pins. The chip introduces the IBM Quantum Hub and his FPGA thesis, the apple core his food-waste project, the radio dish his Caltech pulsar research, the rosette the VicGov win, and the oscilloscope his Moku tutorial. Each jacket pin links directly to its chapter. “Turn the portrait” opens a separate model that can be rotated with a pointer or arrow keys. Home resets the view and Escape returns to the story.
+
+After the pins, the thesis section pairs the FPGA board clip with an interactive surface code, followed by the board measurements and quantum-memory results. The Research link goes straight there from the opening.
 
 ## Run locally
 

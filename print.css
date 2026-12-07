@@ -104,8 +104,13 @@ footer::after { content: "sp1cyju1ce.github.io"; display: block; margin-top: 1.5
 
 .story-world, .intro-links, .research-heading > a, .course-feature .project-caption > span { display: none !important; }
 .research-intro { display: grid; grid-template-columns: minmax(0,1fr) 57mm; gap: 7mm; align-items: start; }
-.research-intro h1 { font: bold 27pt/1.1 Arial, sans-serif; letter-spacing: normal; }
-.research-role { margin: 1mm 0; font-size: 9pt; }
+.research-intro-copy { display: flex; flex-direction: column; }
+.research-intro .print-name {
+  display: block !important; order: -2; margin: 0; color: #242033;
+  font: bold 25pt/1.08 Arial, sans-serif; letter-spacing: normal;
+}
+.research-role { order: -1; margin: 1mm 0 2.5mm; font-size: 9pt; }
+.research-intro .research-title { max-width: none; margin: 0; font: bold 14pt/1.17 Arial, sans-serif; letter-spacing: normal; }
 .surface-study, .lattice-jump { display:none !important; }
 .settings-result { margin:2mm 0; padding:0; border:0; }
 .settings-result figcaption, .settings-result li { font:9pt/1.35 Arial,sans-serif; }
@@ -113,7 +118,7 @@ footer::after { content: "sp1cyju1ce.github.io"; display: block; margin-top: 1.5
 .settings-strip i { background: none; border-bottom: 2mm solid #895742; }
 .settings-strip i + i { height: auto; background: none; border-bottom: 1mm dashed #70667a; }
 .research-lead { margin-top: 2mm; font-size: 10pt; }
-.research-heading { margin: 4mm 0 2mm; padding-bottom: 1mm; }
+.research-heading { margin: 3mm 0 2mm; padding-bottom: 1mm; }
 .research-heading h2 { font: bold 15pt/1.2 Arial, sans-serif; letter-spacing: normal; }
 .thesis-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; break-inside: avoid; }
 .course-feature {
@@ -124,3 +129,4 @@ footer::after { content: "sp1cyju1ce.github.io"; display: block; margin-top: 1.5
 .course-feature .project-caption p { color: inherit; }
 .course-wave { padding: 0; }
 .course-feature img { aspect-ratio: auto; max-height: 16mm; object-fit: contain; }
+.research, .work { margin-bottom: 3mm; }
